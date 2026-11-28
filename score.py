@@ -110,6 +110,18 @@ LOG_NUMBERS = ["time_to_address_seconds", "backup_seconds", "help_steps"]
 LOG_HEADER_FIELDS = ["tester", "date", "device_os", "app_version", "store_product_name", "test_order",
                      "total_minutes"]
 
+# Optional notes from the tester. They are shown in the results but earn no points.
+NOTED_ALLOWED = {
+    "backup_options_offered": ["manual_words", "encrypted_cloud", "both", "other", "none"],
+    "backup_option_pushed": ["manual_words", "encrypted_cloud", "neither", "other"],
+    "backup_method_used": ["manual_words", "encrypted_cloud", "both", "other", "none"],
+}
+# Coins the tester looks for under "Receive": symbol, network, names the public network list may use.
+RECEIVE_COINS = [("BTC", "Bitcoin", ["bitcoin"]), ("ETH", "Ethereum", ["ethereum"]), ("SOL", "Solana", ["solana"]),
+                 ("XRP", "XRP Ledger", ["xrp ledger", "xrp", "ripple"]), ("XLM", "Stellar", ["stellar"]),
+                 ("DOGE", "Dogecoin", ["dogecoin"]), ("LTC", "Litecoin", ["litecoin"])]
+RECEIVE_SYMBOLS = [symbol for symbol, _network, _aliases in RECEIVE_COINS]
+
 FACT_COLUMNS = ["wallet", "platform", "criterion", "item", "value", "evidence_type", "status", "source_url",
                 "access_date", "notes"]
 FACT_ALLOWED = {
@@ -245,6 +257,25 @@ def read_log(wallet, platform):
         value = scored.get(field)
         if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
             raise InputError("logs/%s: scored.%s must be a whole number of 0 or more, or null." % (name, field))
+    receive = scored.get("receive_list")
+    if receive is not None:
+        if not isinstance(receive, dict):
+            raise InputError("logs/%s: scored.receive_list must be an object such as {\"BTC\": \"yes\"}." % name)
+        for symbol, value in receive.items():
+            if symbol not in RECEIVE_SYMBOLS:
+                raise InputError("logs/%s: scored.receive_list has unknown coin '%s'. Allowed: %s."
+                                 % (name, symbol, ", ".join(RECEIVE_SYMBOLS)))
+            if value not in ("yes", "no", None):
+                raise InputError("logs/%s: scored.receive_list.%s must be yes, no or null." % (name, symbol))
+    noted = log.get("noted")
+    if noted is not None:
+        if not isinstance(noted, dict):
+            raise InputError("logs/%s: 'noted' must be an object (see logs/LOG_FORM.json)." % name)
+        for field, allowed in NOTED_ALLOWED.items():
+            value = noted.get(field)
+            if value is not None and value not in allowed:
+                raise InputError("logs/%s: noted.%s is '%s'. Allowed: %s, or null."
+                                 % (name, field, value, ", ".join(allowed)))
     problems = []
     for field in LOG_HEADER_FIELDS:
         if log.get(field) in (None, ""):
@@ -319,10 +350,15 @@ def from_fact(criterion, label, maximum, facts, wallet, platform, fact_criterion
 
 
 def observation_then_fact(criterion, label, maximum, log, facts, wallet, platform, field, obs_map,
-                          fact_criterion, item, fact_map):
+                          fact_criterion, item, fact_map, conflicts):
     value = observed(log, field)
     if value is not None and value != BLOCKED:
         points, outcome = obs_map[value]
+        row = facts.get(wallet, platform, fact_criterion, item)
+        if row is not None and row["usable"] and row["value"] != value:
+            conflicts.append("%s %s: the tester saw \"%s\", the public source says \"%s\" (%s). "
+                             "The observation is scored." % (criterion, label, words(value), words(row["value"]),
+                                                             fact_ref(row)))
         return part(criterion, label, maximum, points, outcome, OBS, log_ref(wallet, platform, field), words(value))
     note = "tester: blocked, empty wallet" if value == BLOCKED else "no observation"
     return from_fact(criterion, label, maximum, facts, wallet, platform, fact_criterion, item, fact_map, note)
@@ -341,7 +377,9 @@ def band(value, bands, above):
 
 
 def score_card(wallet, platform, log, facts, assets):
+    """Return (parts, conflicts) for one wallet on one platform."""
     parts = []
+    conflicts = []
 
     seconds = observed(log, "time_to_address_seconds")
     if seconds is None:
@@ -355,24 +393,57 @@ def score_card(wallet, platform, log, facts, assets):
                                   MAP_BACKUP_VERIFICATION))
     parts.append(from_observation("U4", CRITERION_NAME["U4"], 5, log, wallet, platform, "ui_clarity", MAP_UI))
     parts.append(observation_then_fact("U5", CRITERION_NAME["U5"], 5, log, facts, wallet, platform, "german_ui",
-                                       MAP_GERMAN_UI, "U5", "german_ui", MAP_GERMAN_UI))
+                                       MAP_GERMAN_UI, "U5", "german_ui", MAP_GERMAN_UI, conflicts))
     for item, label in PLATFORM_ITEMS:
         parts.append(yes_no_fact("U6", label, 1, facts, wallet, platform, item))
 
+    # What the tester saw under "Receive" comes before the public list (MATRIX.md, evidence rules).
+    receive = observed(log, "receive_list") or {}
+    receive_ref = log_ref(wallet, platform, "receive_list")
     networks = facts.networks(wallet, platform)
     if not networks:
         parts.append(part("N1", CRITERION_NAME["N1"], 10, None, NV, NV, "no official network list established",
                           "not verified"))
     else:
         sources = sorted({fact_ref(row) for row in networks})
-        names = ", ".join(row["item"] for row in networks)
-        parts.append(part("N1", CRITERION_NAME["N1"], 10, band(len(networks), NETWORK_BANDS, 10), SCORED, FACT,
-                          "; ".join(sources), "%d networks: %s" % (len(networks), names)))
+        names = {row["item"].lower(): row["item"] for row in networks}
+        added, removed = [], []
+        for symbol, network, aliases in RECEIVE_COINS:
+            listed = [alias for alias in aliases if alias in names]
+            if receive.get(symbol) == "yes" and not listed:
+                names[network.lower()] = network
+                added.append(network)
+                conflicts.append("N1 %s: the tester saw %s under Receive, the public network list does not name "
+                                 "it. Counted as a network (observation)." % (network, symbol))
+            elif receive.get(symbol) == "no" and listed:
+                for alias in listed:
+                    del names[alias]
+                removed.append(network)
+                conflicts.append("N1 %s: the public network list names it, the tester did not find %s under "
+                                 "Receive. Not counted (observation)." % (network, symbol))
+        reference = "; ".join(sources)
+        if added or removed:
+            reference += "; corrected by observation (%s):%s%s" % (
+                receive_ref, " added " + ", ".join(added) if added else "",
+                " removed " + ", ".join(removed) if removed else "")
+        ordered = [names[key] for key in sorted(names)]
+        parts.append(part("N1", CRITERION_NAME["N1"], 10, band(len(ordered), NETWORK_BANDS, 10) if ordered else 0,
+                          SCORED, FACT, reference, "%d networks: %s" % (len(ordered), ", ".join(ordered))))
     for asset in assets:
         symbol = asset["symbol"]
         label = "%s (%s)" % (asset["name"], symbol)
         row = facts.get(wallet, platform, "N2", symbol)
-        if row is None or not row["usable"]:
+        seen = receive.get(symbol)
+        if seen in ("yes", "no"):
+            fact_says = None if row is None or not row["usable"] else ("yes" if row["value"] == "native" else "no")
+            if fact_says is not None and fact_says != seen:
+                conflicts.append("N2 %s: under Receive the tester saw \"%s\", the public source says \"%s\" (%s). "
+                                 "The observation is scored." % (label, seen, words(row["value"]), fact_ref(row)))
+            if seen == "yes":
+                parts.append(part("N2", label, 0.5, 0.5, SCORED, OBS, receive_ref, "covered"))
+            else:
+                parts.append(part("N2", label, 0.5, 0, ABSENT, OBS, receive_ref, "not covered"))
+        elif row is None or not row["usable"]:
             parts.append(part("N2", label, 0.5, None, NV, NV, "no public source established", "not verified"))
         elif row["value"] == "native":
             parts.append(part("N2", label, 0.5, 0.5, SCORED, FACT, fact_ref(row), "covered"))
@@ -382,10 +453,11 @@ def score_card(wallet, platform, log, facts, assets):
             parts.append(part("N2", label, 0.5, 0, ABSENT, FACT, fact_ref(row), "not covered"))
 
     parts.append(observation_then_fact("F1", CRITERION_NAME["F1"], 10, log, facts, wallet, platform,
-                                       "send_fee_display", MAP_SEND_FEE, "F1", "send_fee_display", MAP_SEND_FEE))
+                                       "send_fee_display", MAP_SEND_FEE, "F1", "send_fee_display", MAP_SEND_FEE,
+                                       conflicts))
     swap_display = observation_then_fact("F2", "Fee display in the swap quote", 6, log, facts, wallet, platform,
                                          "swap_fee_display", MAP_SWAP_DISPLAY, "F2b", "swap_fee_display",
-                                         MAP_SWAP_DISPLAY)
+                                         MAP_SWAP_DISPLAY, conflicts)
     if swap_display["outcome"] == NA:
         parts.append(part("F2", "Published wallet swap fee", 4, None, NA, swap_display["evidence"],
                           swap_display["ref"], "no swap function"))
@@ -394,7 +466,7 @@ def score_card(wallet, platform, log, facts, assets):
                                "wallet_swap_fee", MAP_SWAP_PUBLISHED))
     parts.append(swap_display)
     parts.append(observation_then_fact("F3", CRITERION_NAME["F3"], 5, log, facts, wallet, platform, "custom_fee",
-                                       MAP_CUSTOM_FEE, "F3", "custom_fee", MAP_CUSTOM_FEE))
+                                       MAP_CUSTOM_FEE, "F3", "custom_fee", MAP_CUSTOM_FEE, conflicts))
 
     for item, label, points in CHANNEL_ITEMS:
         parts.append(yes_no_fact("S1", label, points, facts, wallet, platform, item))
@@ -408,7 +480,7 @@ def score_card(wallet, platform, log, facts, assets):
     total = sum(p["max"] for p in parts)
     if abs(total - 100) > 1e-9:
         raise AssertionError("internal error: parts add up to %s, not 100" % total)
-    return parts
+    return parts, conflicts
 
 
 def totals(parts):
@@ -449,7 +521,7 @@ def adjusted_text(t):
 
 # ---------------------------------------------------------------- report
 
-def build_report(cards, logs, problems, facts, assets):
+def build_report(cards, logs, problems, facts, assets, conflicts):
     out = []
     add = out.append
 
@@ -620,7 +692,42 @@ def build_report(cards, logs, problems, facts, assets):
                 add("- Nothing. Every criterion was checked.")
             add("")
 
-    add("## 5. Missing evidence")
+    add("## 5. Where observation and public source disagree")
+    add("")
+    add("When a tester saw something different from what an official page says, the observation is scored and "
+        "the disagreement is listed here.")
+    add("")
+    listed = False
+    for wallet, wallet_name in WALLETS:
+        for platform, platform_name in PLATFORMS:
+            for line in conflicts[(wallet, platform)]:
+                add("- %s, %s: %s" % (wallet_name, platform_name.lower(), line))
+                listed = True
+    if not listed:
+        add("- None found.")
+    add("")
+
+    add("## 6. Not scored: where the backup is stored")
+    add("")
+    add("Some wallets offer an encrypted cloud backup, for example in iCloud with a password, next to or instead "
+        "of writing down the recovery words. A cloud backup is easier for a beginner. It also moves the recovery "
+        "secret into the cloud, where it depends on the cloud account and the password. Whether that is a good "
+        "trade belongs in a security section, which this matrix does not have. It earns and costs no points here.")
+    add("")
+    add("| Wallet and platform | Wallet created with | Backup options offered | Option the wallet pushed | "
+        "Backup method used |")
+    add("|---|---|---|---|---|")
+    for wallet, wallet_name in WALLETS:
+        for platform, platform_name in PLATFORMS:
+            log = logs[(wallet, platform)]
+            noted = {} if log is None else (log.get("noted") or {})
+            method = None if log is None else log["scored"].get("onboarding_method")
+            cells = [method] + [noted.get(field) for field in NOTED_ALLOWED]
+            add("| %s, %s | %s |" % (wallet_name, platform_name.lower(), " | ".join(
+                "not recorded" if value is None else words(value) for value in cells)))
+    add("")
+
+    add("## 7. Missing evidence")
     add("")
     if problems:
         for line in problems:
@@ -629,7 +736,7 @@ def build_report(cards, logs, problems, facts, assets):
         add("- None. All six logs are present and complete.")
     add("")
 
-    add("## 6. Sources")
+    add("## 8. Sources")
     add("")
     add("Every public fact used above, with the date we opened the page. Full table: `data/public_facts.csv`.")
     add("")
@@ -647,7 +754,7 @@ def build_report(cards, logs, problems, facts, assets):
     add("Asset list: %s (snapshot %s)" % (assets[0]["source_url"], assets[0]["snapshot_utc"]))
     add("")
 
-    add("## 7. Limits of this pilot")
+    add("## 9. Limits of this pilot")
     add("")
     add("- Three wallets, one timed run per wallet and platform. One run is an example, not an average.")
     add("- One tester per platform. Results inside a platform are comparable; results across platforms are not.")
@@ -818,6 +925,10 @@ def observation_summary(wallet, platform, log):
          None if s.get("backup_seconds") is None else mmss(s["backup_seconds"]) + " min")
     show("could the backup be skipped", s.get("backup_skip_offered"))
     show("interruptions", s.get("interruptions"))
+    receive = s.get("receive_list") or {}
+    if any(value in ("yes", "no") for value in receive.values()):
+        show("seen under Receive", ", ".join("%s %s" % (symbol, receive[symbol]) for symbol in RECEIVE_SYMBOLS
+                                              if receive.get(symbol) in ("yes", "no")))
     lines = [" · ".join(bits)]
     impression = log.get("impression") or {}
     for key, label in (("worked_well", "What worked well"), ("beginner_struggle", "What a beginner would struggle with"),
@@ -831,18 +942,19 @@ def main():
     try:
         assets = read_assets()
         facts = Facts(read_facts({asset["symbol"] for asset in assets}))
-        cards, logs, problems = {}, {}, []
+        cards, logs, problems, conflicts = {}, {}, [], {}
         for wallet, _name in WALLETS:
             for platform, _pname in PLATFORMS:
                 log, issues = read_log(wallet, platform)
                 logs[(wallet, platform)] = log
                 problems.extend(issues)
-                cards[(wallet, platform)] = score_card(wallet, platform, log, facts, assets)
+                cards[(wallet, platform)], conflicts[(wallet, platform)] = score_card(
+                    wallet, platform, log, facts, assets)
     except InputError as error:
         print("Cannot score: %s" % error, file=sys.stderr)
         return 1
 
-    report = build_report(cards, logs, problems, facts, assets)
+    report = build_report(cards, logs, problems, facts, assets, conflicts)
     OUT_FILE.parent.mkdir(exist_ok=True)
     with open(OUT_FILE, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(report)
@@ -850,8 +962,14 @@ def main():
     print("Wrote results/results.md")
     blocks = {"overview": overview_table(cards), "compact": compact_table(cards),
               "observations": observations_table(cards, logs, facts), "minutes": minutes_table(logs)}
-    for target in (ROOT / "SUBMISSION.md", ROOT / "pitch" / "deck.md"):
-        if inject(target, blocks):
+    if any(log is None for log in logs.values()):
+        missing = sum(1 for log in logs.values() if log is None)
+        deck_blocks = {"compact": ["**[PLACEHOLDER: results table. `python score.py` fills it in when all six "
+                                   "hands-on logs are present. Logs still missing: %d of 6.]**" % missing]}
+    else:
+        deck_blocks = blocks
+    for target, target_blocks in ((ROOT / "SUBMISSION.md", blocks), (ROOT / "pitch" / "deck.md", deck_blocks)):
+        if inject(target, target_blocks):
             print("Updated the result tables in %s" % target.relative_to(ROOT).as_posix())
     for wallet, wallet_name in WALLETS:
         for platform, platform_name in PLATFORMS:

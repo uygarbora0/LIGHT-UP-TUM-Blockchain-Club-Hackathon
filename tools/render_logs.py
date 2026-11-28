@@ -37,7 +37,16 @@ ANSWERS = [
     ("in_app_help", "Help or support inside the app"),
     ("help_steps", "Number of taps or clicks to reach help"),
 ]
+RECEIVE_COINS = [("BTC", "Bitcoin (BTC)"), ("ETH", "Ethereum (ETH)"), ("SOL", "Solana (SOL)"), ("XRP", "XRP"),
+                 ("XLM", "Stellar (XLM)"), ("DOGE", "Dogecoin (DOGE)"), ("LTC", "Litecoin (LTC)")]
+NOTES = [
+    ("backup_options_offered", "Backup options the wallet offered"),
+    ("backup_option_pushed", "Backup option the wallet pushed"),
+    ("backup_method_used", "Backup method used"),
+]
 READABLE = {
+    "manual_words": "manual words",
+    "encrypted_cloud": "encrypted cloud backup",
     "blocked_empty_wallet": "blocked: empty wallet",
     "shown_on_confirm": "shown on confirm screen",
     "only_in_details": "only in details",
@@ -115,6 +124,24 @@ def render(log):
         value = scored.get(field)
         text = mmss(value) if field in ("time_to_address_seconds", "backup_seconds") else show(value)
         add("| %s | %s |" % (question, text))
+    add("")
+    add("## Coins offered under \"Receive\"")
+    add("")
+    add("An observation. It comes before what the provider's website says.")
+    add("")
+    add("| Coin | Offered under Receive? |")
+    add("|---|---|")
+    receive = scored.get("receive_list") or {}
+    for symbol, coin in RECEIVE_COINS:
+        add("| %s | %s |" % (coin, show(receive.get(symbol))))
+    add("")
+    add("## Extra notes (not scored)")
+    add("")
+    add("| Question | Answer |")
+    add("|---|---|")
+    noted = log.get("noted") or {}
+    for field, question in NOTES:
+        add("| %s | %s |" % (question, show(noted.get(field))))
     add("")
     add("## Overall impression")
     add("")

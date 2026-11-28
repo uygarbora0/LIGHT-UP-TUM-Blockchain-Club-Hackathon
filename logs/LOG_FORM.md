@@ -70,6 +70,28 @@ Pick exactly one option per line.
 | Help or support inside the app | found in 3 steps or fewer / found with more steps or only a website / not found in 2 minutes | |
 | Number of taps or clicks to reach help | number | |
 
+## Coins offered under "Receive"
+
+Open "Receive" and look for each coin. What you see here is an observation and comes before what the provider's website says.
+
+| Coin | Offered under Receive? (yes / no) |
+|---|---|
+| Bitcoin (BTC) | |
+| Ethereum (ETH) | |
+| Solana (SOL) | |
+| XRP | |
+| Stellar (XLM) | |
+| Dogecoin (DOGE) | |
+| Litecoin (LTC) | |
+
+## Extra notes (optional, not scored)
+
+| Question | Options | Your answer |
+|---|---|---|
+| Backup options the wallet offered | manual words / encrypted cloud backup / both / other / none | |
+| Backup option the wallet pushed | manual words / encrypted cloud backup / neither / other | |
+| Backup method you used | manual words / encrypted cloud backup / both / other / none | |
+
 Backup guidance, in short: **enforced** = you could not reach the address without it · **prompted** = a full screen asked, but you could postpone · **skippable** = only an optional link or setting · **none** = you saw nothing about backup.
 
 ## Overall impression

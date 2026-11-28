@@ -39,7 +39,13 @@
     "german_ui": null,
     "german_how": null,
     "in_app_help": null,
-    "help_steps": null
+    "help_steps": null,
+    "receive_list": {"BTC": null, "ETH": null, "SOL": null, "XRP": null, "XLM": null, "DOGE": null, "LTC": null}
+  },
+  "noted": {
+    "backup_options_offered": null,
+    "backup_option_pushed": null,
+    "backup_method_used": null
   },
   "impression": {
     "worked_well": null,
@@ -62,6 +68,11 @@
     "swap_fee_display": ["itemized", "total_only", "not_shown", "no_swap_function", "blocked_empty_wallet"],
     "german_ui": ["full", "partly", "not_available"],
     "in_app_help": ["found_3_or_fewer", "found_more_or_website", "not_found_2min"],
+    "receive_list": "per coin: yes, no or null. An observation; it comes before public facts for N1 and N2.",
+    "backup_options_offered": ["manual_words", "encrypted_cloud", "both", "other", "none"],
+    "backup_option_pushed": ["manual_words", "encrypted_cloud", "neither", "other"],
+    "backup_method_used": ["manual_words", "encrypted_cloud", "both", "other", "none"],
+    "noted": "optional notes, shown in the results, never scored",
     "missing": "null means: not observed. It is scored as NOT VERIFIED, never as a guess."
   }
 }

@@ -112,6 +112,8 @@ Does the wallet check that you really saved your recovery phrase, for example by
 
 Evidence: OBSERVATION only. The tester completes the backup to see this step. Recovery words are never written into a log.
 
+**Note, not scored: where the backup is stored.** Some wallets offer an encrypted cloud backup, for example in iCloud with a password, next to or instead of writing down the recovery words. A cloud backup is easier for a beginner. It also moves the recovery secret into the cloud, where it depends on the cloud account and the password. Whether that is a good trade belongs in a future security section. Here it earns and costs no points. The testers note which backup options a wallet offered, which one it pushed and which one they used, and the results show these notes.
+
 **U4 · User interface clarity · 5**
 
 The tester's overall judgement, on the scale of LIGHT UP's hands-on log.
@@ -162,7 +164,7 @@ Count the distinct blockchain networks the wallet supports out of the box on the
 | more than 50 | 10 |
 
 These are the bands of the hardware wallet matrix, scaled from 8 to 10 points.
-Evidence: PUBLIC FACT (official supported-networks page). No official list found: NOT VERIFIED.
+Evidence: PUBLIC FACT (official supported-networks page). No official list found: NOT VERIFIED. For Bitcoin, Ethereum, Solana, XRP Ledger, Stellar, Dogecoin and Litecoin, the tester also looks under "Receive". That OBSERVATION comes first: a network the tester found is counted even if the public list does not name it, and a network the tester did not find is not counted. Each such correction is listed in the results.
 
 **N2 · Coverage of the top 20 assets · 10**
 
@@ -172,7 +174,7 @@ Evidence: PUBLIC FACT (official supported-networks page). No official list found
 - 0.5 points per covered asset. Support only through a plug-in or another app is listed but earns nothing.
 - Each asset is verified separately. An asset we could not verify earns nothing and lowers evidence coverage by its 0.5 points.
 
-Evidence: PUBLIC FACT.
+Evidence: PUBLIC FACT. For BTC, ETH, SOL, XRP, XLM and DOGE, what the tester saw under "Receive" comes first and is recorded as an OBSERVATION.
 
 ### Fees · 25 points
 
@@ -329,4 +331,6 @@ Scoring rules and points are not changed after wallet results are known. Any lat
 |---|---|---|
 | 2026-11-28 13:44 | Version 1.0-pilot fixed. | First version. |
 | 2026-11-28 13:55 | Clarification for N2, no change to points: for the asset HYPE, the network "Hyperliquid" includes HyperEVM. Applied to all three wallets. | The public sources name HyperEVM, not "Hyperliquid". Made after the public facts were collected and before any hands-on result was known. |
+| 2026-11-28 14:15 | Evidence rule for N1 and N2 extended, no change to points: the tester's "Receive" list (seven coins) is an OBSERVATION and comes before the public network list. | Follows the general rule in section 3 that an observation comes before a public fact. Asked for by the team while the hands-on tests were still running, before any hands-on result reached the scoring. |
+| 2026-11-28 14:15 | Unscored note on encrypted cloud backup added under U3. Three optional, unscored fields added to the log form (backup options offered, option pushed, method used). | The testers met cloud backups. The topic belongs to security and gets no points here. |
 | 2026-11-28 13:55 | Clarification for U5, no change to points: the language list in an app store is not treated as a complete list. "English only" in a store listing is NOT VERIFIED, not FEATURE ABSENT. Applied to all three wallets. | For one wallet the store listed English only while its official code repository ships a German translation. Made before any hands-on result was known. |

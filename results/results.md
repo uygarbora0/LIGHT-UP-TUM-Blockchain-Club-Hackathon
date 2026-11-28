@@ -752,7 +752,26 @@ Hands-on log: **missing**. No observation was recorded for this scorecard, so ev
 - F2 Fee display in the swap quote (6 points): no public source established
 - S4 Help reachable from inside the app (5 points): no observation recorded
 
-## 5. Missing evidence
+## 5. Where observation and public source disagree
+
+When a tester saw something different from what an official page says, the observation is scored and the disagreement is listed here.
+
+- None found.
+
+## 6. Not scored: where the backup is stored
+
+Some wallets offer an encrypted cloud backup, for example in iCloud with a password, next to or instead of writing down the recovery words. A cloud backup is easier for a beginner. It also moves the recovery secret into the cloud, where it depends on the cloud account and the password. Whether that is a good trade belongs in a security section, which this matrix does not have. It earns and costs no points here.
+
+| Wallet and platform | Wallet created with | Backup options offered | Option the wallet pushed | Backup method used |
+|---|---|---|---|---|
+| Coinbase Wallet, mobile app | not recorded | not recorded | not recorded | not recorded |
+| Coinbase Wallet, chrome extension | not recorded | not recorded | not recorded | not recorded |
+| MetaMask, mobile app | not recorded | not recorded | not recorded | not recorded |
+| MetaMask, chrome extension | not recorded | not recorded | not recorded | not recorded |
+| Phantom, mobile app | not recorded | not recorded | not recorded | not recorded |
+| Phantom, chrome extension | not recorded | not recorded | not recorded | not recorded |
+
+## 7. Missing evidence
 
 - logs/coinbase-wallet-mobile.json is missing: no hands-on test recorded for this scorecard.
 - logs/coinbase-wallet-extension.json is missing: no hands-on test recorded for this scorecard.
@@ -761,7 +780,7 @@ Hands-on log: **missing**. No observation was recorded for this scorecard, so ev
 - logs/phantom-mobile.json is missing: no hands-on test recorded for this scorecard.
 - logs/phantom-extension.json is missing: no hands-on test recorded for this scorecard.
 
-## 6. Sources
+## 8. Sources
 
 Every public fact used above, with the date we opened the page. Full table: `data/public_facts.csv`.
 
@@ -834,7 +853,7 @@ Every public fact used above, with the date we opened the page. Full table: `dat
 
 Asset list: https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1 (snapshot 2026-11-28T12:42:48Z)
 
-## 7. Limits of this pilot
+## 9. Limits of this pilot
 
 - Three wallets, one timed run per wallet and platform. One run is an example, not an average.
 - One tester per platform. Results inside a platform are comparable; results across platforms are not.
