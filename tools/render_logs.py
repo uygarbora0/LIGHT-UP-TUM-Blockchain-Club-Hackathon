@@ -107,6 +107,9 @@ def render(log):
     add("| Start and end time of the whole test | %s to %s |" % (show(log.get("start_time")),
                                                                show(log.get("end_time"))))
     add("| Total minutes for this wallet | %s |" % show(log.get("total_minutes")))
+    if log.get("entry_source"):
+        add("")
+        add("How this log was entered: %s" % show(log["entry_source"]))
     add("")
     add("## Steps")
     add("")
@@ -142,6 +145,21 @@ def render(log):
     noted = log.get("noted") or {}
     for field, question in NOTES:
         add("| %s | %s |" % (question, show(noted.get(field))))
+    second = log.get("second_route")
+    if isinstance(second, dict):
+        add("")
+        add("## Second route (observation, not scored)")
+        add("")
+        add("The score follows the route the wallet offers first. The tester also tried a second route.")
+        add("")
+        add("| Question | Answer |")
+        add("|---|---|")
+        add("| How the second wallet was created | %s |" % show(second.get("created_with")))
+        add("| Backup guidance | %s |" % show(second.get("backup_guidance")))
+        add("| Backup options the wallet offered | %s |" % show(second.get("backup_options_offered")))
+        add("| Backup option the wallet pushed | %s |" % show(second.get("backup_option_pushed")))
+        add("| Did the wallet check the backup with a word quiz? | %s |" % show(second.get("backup_verification")))
+        add("| Note | %s |" % show(second.get("note")))
     add("")
     add("## Overall impression")
     add("")

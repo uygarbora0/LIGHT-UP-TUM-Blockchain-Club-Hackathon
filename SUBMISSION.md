@@ -38,7 +38,7 @@ Every data point also carries one evidence type: OBSERVATION (a tester saw it, i
 <!-- score.py:observations:start -->
 | Product and version | Evidence and date | Observation | Result | Limitation |
 |---|---|---|---|---|
-| Coinbase Wallet, mobile app | No hands-on log | [TODO — HUMAN OBSERVATION REQUIRED] | Raw 43.25 of 100 · adjusted 77.2 (not reliable: low coverage) · coverage 56% | 9 items not verified (44 points). One timed run, one tester. |
+| Coinbase Wallet, mobile app, version 30.22.4 | Hands-on log [logs/coinbase-wallet-mobile.md](logs/coinbase-wallet-mobile.md), 2026-11-28 | first receiving address after time not recorded; backup: none; backup checked: not applicable; interface: not recorded; sending fee: not recorded; swap costs: blocked empty wallet; German: partly; help: found more or website | Raw 48.75 of 97 · adjusted 66.8 · coverage 75% | 5 items not verified (24 points). One timed run, one tester. |
 | Coinbase Wallet, chrome extension | No hands-on log | [TODO — HUMAN OBSERVATION REQUIRED] | Raw 27.75 of 100 · adjusted 76.0 (not reliable: low coverage) · coverage 36% | 20 items not verified (63.5 points). One timed run, one tester. |
 | Coinbase Wallet, public facts | 47 facts from 14 official pages, opened 2026-11-28 ([data/public_facts.csv](data/public_facts.csv)) | mobile app: 12 built-in networks, 10 of 20 top assets covered; chrome extension: 11 built-in networks, 9 of 20 top assets covered | Feeds criteria U5, U6, N1, N2, F1 to F3, S1 to S3 | 17 facts could not be verified |
 | MetaMask, mobile app | No hands-on log | [TODO — HUMAN OBSERVATION REQUIRED] | Raw 52.25 of 100 · adjusted 85.7 · coverage 61% | 12 items not verified (39 points). One timed run, one tester. |
@@ -58,7 +58,7 @@ Details for every criterion, with the evidence behind each number: [results/resu
 <!-- score.py:overview:start -->
 | Wallet | Platform | Raw score | Coverage-adjusted score | Evidence coverage | Usability | Networks and coins | Fees | Support |
 |---|---|---:|---:|---:|---|---|---|---|
-| Coinbase Wallet | Mobile app | 43.25 of 100 | 77.2 (not reliable: low coverage) | 56% | 3 of 5 checked | 13.75 of 20 checked | 17 of 19 checked | 9.5 of 12 checked |
+| Coinbase Wallet | Mobile app | 48.75 of 97 | 66.8 | 75% | 5.5 of 17 checked | 13.75 of 20 checked | 17 of 19 checked | 12.5 of 17 checked |
 | Coinbase Wallet | Chrome extension | 27.75 of 100 | 76.0 (not reliable: low coverage) | 36% | 3 of 5 checked | 13.25 of 15.5 checked | 2 of 4 checked | 9.5 of 12 checked |
 | MetaMask | Mobile app | 52.25 of 100 | 85.7 | 61% | 6.5 of 10 checked | 15.25 of 17 checked | 19 of 19 checked | 11.5 of 15 checked |
 | MetaMask | Chrome extension | 52.25 of 100 | 85.7 | 61% | 6.5 of 10 checked | 15.25 of 17 checked | 19 of 19 checked | 11.5 of 15 checked |

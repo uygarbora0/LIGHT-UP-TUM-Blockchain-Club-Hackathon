@@ -377,9 +377,10 @@ def band(value, bands, above):
 
 
 def score_card(wallet, platform, log, facts, assets):
-    """Return (parts, conflicts) for one wallet on one platform."""
+    """Return (parts, conflicts, agreed) for one wallet on one platform."""
     parts = []
     conflicts = []
+    agreed = []
 
     seconds = observed(log, "time_to_address_seconds")
     if seconds is None:
@@ -421,6 +422,8 @@ def score_card(wallet, platform, log, facts, assets):
                 removed.append(network)
                 conflicts.append("N1 %s: the public network list names it, the tester did not find %s under "
                                  "Receive. Not counted (observation)." % (network, symbol))
+            elif receive.get(symbol) in ("yes", "no"):
+                agreed.append(symbol)
         reference = "; ".join(sources)
         if added or removed:
             reference += "; corrected by observation (%s):%s%s" % (
@@ -480,7 +483,7 @@ def score_card(wallet, platform, log, facts, assets):
     total = sum(p["max"] for p in parts)
     if abs(total - 100) > 1e-9:
         raise AssertionError("internal error: parts add up to %s, not 100" % total)
-    return parts, conflicts
+    return parts, conflicts, agreed
 
 
 def totals(parts):
@@ -521,7 +524,7 @@ def adjusted_text(t):
 
 # ---------------------------------------------------------------- report
 
-def build_report(cards, logs, problems, facts, assets, conflicts):
+def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
     out = []
     add = out.append
 
@@ -706,6 +709,20 @@ def build_report(cards, logs, problems, facts, assets, conflicts):
     if not listed:
         add("- None found.")
     add("")
+    add("Where the tester's Receive list and the official network list say the same:")
+    add("")
+    listed = False
+    for wallet, wallet_name in WALLETS:
+        for platform, platform_name in PLATFORMS:
+            symbols = agreed[(wallet, platform)]
+            if symbols:
+                add("- %s, %s: observation and official page agree for %s (%d of %d coins the tester looked for)."
+                    % (wallet_name, platform_name.lower(), ", ".join(symbols), len(symbols),
+                       len(symbols) + sum(1 for line in conflicts[(wallet, platform)] if line.startswith("N1 "))))
+                listed = True
+    if not listed:
+        add("- No Receive list recorded yet.")
+    add("")
 
     add("## 6. Not scored: where the backup is stored")
     add("")
@@ -725,6 +742,12 @@ def build_report(cards, logs, problems, facts, assets, conflicts):
             cells = [method] + [noted.get(field) for field in NOTED_ALLOWED]
             add("| %s, %s | %s |" % (wallet_name, platform_name.lower(), " | ".join(
                 "not recorded" if value is None else words(value) for value in cells)))
+            second = None if log is None else log.get("second_route")
+            if isinstance(second, dict):
+                cells = [second.get("created_with"), second.get("backup_options_offered"),
+                         second.get("backup_option_pushed"), second.get("backup_method_used")]
+                add("| %s, %s, second route (not scored) | %s |" % (wallet_name, platform_name.lower(), " | ".join(
+                    "not recorded" if value is None else words(value) for value in cells)))
     add("")
 
     add("## 7. Missing evidence")
@@ -930,6 +953,10 @@ def observation_summary(wallet, platform, log):
         show("seen under Receive", ", ".join("%s %s" % (symbol, receive[symbol]) for symbol in RECEIVE_SYMBOLS
                                               if receive.get(symbol) in ("yes", "no")))
     lines = [" · ".join(bits)]
+    second = log.get("second_route")
+    if isinstance(second, dict) and second.get("note"):
+        lines.append("- Second route, also tried by the tester (OBSERVATION, not scored; the score follows the "
+                     "route the wallet offers first): %s" % cell(second["note"]))
     impression = log.get("impression") or {}
     for key, label in (("worked_well", "What worked well"), ("beginner_struggle", "What a beginner would struggle with"),
                        ("problems", "Problems"), ("could_not_test", "Could not be tested")):
@@ -942,19 +969,18 @@ def main():
     try:
         assets = read_assets()
         facts = Facts(read_facts({asset["symbol"] for asset in assets}))
-        cards, logs, problems, conflicts = {}, {}, [], {}
+        cards, logs, problems, conflicts, agreed = {}, {}, [], {}, {}
         for wallet, _name in WALLETS:
             for platform, _pname in PLATFORMS:
                 log, issues = read_log(wallet, platform)
                 logs[(wallet, platform)] = log
                 problems.extend(issues)
-                cards[(wallet, platform)], conflicts[(wallet, platform)] = score_card(
-                    wallet, platform, log, facts, assets)
+                cards[(wallet, platform)], conflicts[(wallet, platform)], agreed[(wallet, platform)] =                     score_card(wallet, platform, log, facts, assets)
     except InputError as error:
         print("Cannot score: %s" % error, file=sys.stderr)
         return 1
 
-    report = build_report(cards, logs, problems, facts, assets, conflicts)
+    report = build_report(cards, logs, problems, facts, assets, conflicts, agreed)
     OUT_FILE.parent.mkdir(exist_ok=True)
     with open(OUT_FILE, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(report)

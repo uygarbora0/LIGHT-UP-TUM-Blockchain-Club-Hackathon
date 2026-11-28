@@ -1,0 +1,65 @@
+{
+  "form_version": "1.0",
+  "track": "Software Wallets (Track 2)",
+  "wallet": "coinbase-wallet",
+  "platform": "mobile",
+  "tester": "mobile tester",
+  "date": "2026-11-28",
+  "device_os": "iPhone 12, iOS 27.2.1",
+  "browser_version": null,
+  "app_version": "30.22.4",
+  "store_product_name": "Coinbase Wallet: Trade to Win",
+  "test_order": null,
+  "start_time": null,
+  "end_time": null,
+  "total_minutes": null,
+  "entry_source": "Entered from the tester's notes as passed on by the team. The tester's full log text was not available when this file was written, so every field the notes do not state is left open.",
+  "steps": [
+    {"step": "Download", "minutes": null, "observation": "Store name is \"Coinbase Wallet: Trade to Win\". Before the wallet test, about 14 minutes went into opening a Coinbase exchange account, including an ID and tax ID check. That is the exchange, not the wallet, and is not part of the timed run.", "stuck": "Exchange app and wallet app are easy to mix up."},
+    {"step": "Installation", "minutes": null, "observation": null, "stuck": null},
+    {"step": "Wallet creation", "minutes": null, "observation": "Two wallets were created. Route offered first: e-mail login. Second route: recovery phrase, found under \"More Options\".", "stuck": "The recovery-phrase route is hidden under \"More Options\". With e-mail login it is unclear who holds the keys."},
+    {"step": "Backup guidance", "minutes": null, "observation": "E-mail login route: no backup guidance seen. Recovery-phrase route: backup was enforced, iCloud backup was pushed over writing the words down, it was confirmed with a password, and there was no word quiz.", "stuck": null},
+    {"step": "First receiving address", "minutes": null, "observation": "Reached on the e-mail login route after about 3 minutes. The exact stopwatch reading is still open. Receive offers BTC, ETH and SOL. It does not offer XRP, XLM, DOGE or LTC.", "stuck": null},
+    {"step": "Finding the sending fee display", "minutes": null, "observation": null, "stuck": null},
+    {"step": "Finding the swap fee", "minutes": null, "observation": "Blocked: empty wallet. A referral offer mentions a \"10% discount on swap fees\" and there is a Trader Status page. So swap fees exist, but no amount was visible.", "stuck": "No fee amount visible without a balance."},
+    {"step": "Switching the interface to German", "minutes": null, "observation": "German is only partly translated.", "stuck": null},
+    {"step": "Finding customer support", "minutes": null, "observation": "Help only links out to help.coinbase.com.", "stuck": null}
+  ],
+  "scored": {
+    "time_to_address_seconds": null,
+    "backup_seconds": null,
+    "interruptions": null,
+    "onboarding_method": "email_or_social_login",
+    "backup_guidance": "none",
+    "backup_skip_offered": null,
+    "backup_verification": "not_applicable",
+    "ui_clarity": null,
+    "send_fee_display": null,
+    "custom_fee": null,
+    "swap_fee_display": "blocked_empty_wallet",
+    "german_ui": "partly",
+    "german_how": null,
+    "in_app_help": "found_more_or_website",
+    "help_steps": null,
+    "receive_list": {"BTC": "yes", "ETH": "yes", "SOL": "yes", "XRP": "no", "XLM": "no", "DOGE": "no", "LTC": "no"}
+  },
+  "noted": {
+    "backup_options_offered": null,
+    "backup_option_pushed": null,
+    "backup_method_used": null
+  },
+  "second_route": {
+    "created_with": "recovery_phrase",
+    "backup_guidance": "enforced",
+    "backup_options_offered": "both",
+    "backup_option_pushed": "encrypted_cloud",
+    "backup_verification": "no",
+    "note": "A second wallet was created with a recovery phrase (under \"More Options\"). On that route the backup was enforced, the iCloud backup was pushed over writing the words down, it was confirmed with a password, and there was no word quiz."
+  },
+  "impression": {
+    "worked_well": null,
+    "beginner_struggle": "Exchange and wallet are easy to confuse: the tester first opened a Coinbase exchange account with an ID and tax ID check (about 14 minutes) before reaching the wallet. The store name \"Trade to Win\" does not say wallet first. The recovery phrase is hidden under \"More Options\". With e-mail login it is unclear who holds the keys. The app is strongly focused on trading: perpetuals with up to 40x, predictions, meme coins. German is only partly translated. Help only links out to help.coinbase.com.",
+    "problems": "About 14 minutes spent on the Coinbase exchange account before the wallet test. Not part of the timed run.",
+    "could_not_test": "Swap fee amount: blocked by the empty wallet. Fees exist (referral offer of a \"10% discount on swap fees\", Trader Status page), but no amount was visible."
+  }
+}
