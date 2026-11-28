@@ -912,8 +912,8 @@ def pitch_lines(cards, logs):
     minutes = [logs[(wallet, platform)].get("total_minutes") for wallet, platform, _label in tested]
     minutes = [value for value in minutes if isinstance(value, (int, float)) and not isinstance(value, bool)]
     if minutes:
-        blocks["effort"] = ["about %s minutes on average (recorded for %d of 6 tests)" % (
-            fmt(sum(minutes) / len(minutes)), len(minutes))]
+        blocks["effort"] = ["about %d minutes on average (recorded for %d of 6 tests)" % (
+            int(sum(minutes) / len(minutes) + 0.5), len(minutes))]
     return blocks
 
 

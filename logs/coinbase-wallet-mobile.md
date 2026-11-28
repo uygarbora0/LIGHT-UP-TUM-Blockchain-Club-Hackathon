@@ -83,6 +83,7 @@ The score follows the route the wallet offers first. The tester also tried a sec
 | Backup guidance | enforced |
 | Backup options the wallet offered | both |
 | Backup option the wallet pushed | encrypted cloud backup |
+| Backup method used | [TODO — HUMAN OBSERVATION REQUIRED] |
 | Did the wallet check the backup with a word quiz? | no |
 | Note | A second wallet was created with a recovery phrase (under "More Options"). On that route the backup was enforced, the iCloud backup was pushed over writing the words down, it was confirmed with a password, and there was no word quiz. |
 

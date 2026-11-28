@@ -41,7 +41,7 @@ Every data point also carries one evidence type: OBSERVATION (a tester saw it, i
 | Coinbase Wallet, mobile app, version 30.22.4 | Hands-on log [logs/coinbase-wallet-mobile.md](logs/coinbase-wallet-mobile.md), 2026-11-28 | first receiving address after time not recorded; backup: none; backup checked: not applicable; interface: not recorded; sending fee: not recorded; swap costs: blocked empty wallet; German: partly; help: found more or website | Raw 48.75 of 97 · adjusted 66.8 · coverage 75% | 5 items not verified (24 points). One timed run, one tester. |
 | Coinbase Wallet, desktop browser (web app), version web app in the browser, no version number | Hands-on log [logs/coinbase-wallet-webapp.md](logs/coinbase-wallet-webapp.md), 2026-11-28 | first receiving address after time not recorded; backup: not recorded; backup checked: not recorded; interface: acceptable; sending fee: blocked empty wallet; swap costs: blocked empty wallet; German: not found by tester; help: found more or website | Raw 33.25 of 100 · adjusted 71.5 (not reliable: low coverage) · coverage 46% | 18 items not verified (53.5 points). One timed run, one tester. |
 | Coinbase Wallet, public facts | 47 facts from 14 official pages, opened 2026-11-28 ([data/public_facts.csv](data/public_facts.csv)) | mobile app: 12 built-in networks, 10 of 20 top assets covered; desktop browser (web app): 11 built-in networks, 9 of 20 top assets covered | Feeds criteria U5, U6, N1, N2, F1 to F3, S1 to S3 | 17 facts could not be verified |
-| MetaMask, mobile app | No hands-on log | [TODO — HUMAN OBSERVATION REQUIRED] | Raw 52.25 of 100 · adjusted 85.7 · coverage 61% | 12 items not verified (39 points). One timed run, one tester. |
+| MetaMask, mobile app, version 8.21.0 | Hands-on log [logs/metamask-mobile.md](logs/metamask-mobile.md), 2026-11-28 | first receiving address after time not recorded; backup: not recorded; backup checked: not recorded; interface: clear; sending fee: blocked empty wallet; swap costs: blocked empty wallet; German: full; help: found more or website | Raw 62.75 of 100 · adjusted 87.8 · coverage 72% | 9 items not verified (28.5 points). One timed run, one tester. |
 | MetaMask, Chrome extension, version not recorded | Hands-on log [logs/metamask-extension.md](logs/metamask-extension.md), 2026-11-28 | first receiving address after about 10 min (clock times 14:50 to 15:00, no stopwatch) (estimate); backup: enforced; backup checked: yes; interface: clear; sending fee: not recorded; swap costs: not recorded; German: not found by tester; help: found more or website | Raw 74.25 of 100 · adjusted 81.1 · coverage 92% | 6 items not verified (8.5 points). One timed run, one tester. |
 | MetaMask, public facts | 53 facts from 18 official pages, opened 2026-11-28 ([data/public_facts.csv](data/public_facts.csv)) | mobile app: 20 built-in networks, 13 of 20 top assets covered; Chrome extension: 20 built-in networks, 13 of 20 top assets covered | Feeds criteria U5, U6, N1, N2, F1 to F3, S1 to S3 | 7 facts could not be verified |
 | Phantom, mobile app, version 26.43.1 | Hands-on log [logs/phantom-mobile.md](logs/phantom-mobile.md), 2026-11-28 | first receiving address after about 5 min (clock times about 14:05 to about 14:10, taken slowly, no stopwatch) (estimate); backup: none; backup checked: not applicable; interface: not recorded; sending fee: blocked empty wallet; swap costs: blocked empty wallet; German: not recorded; help: not recorded | Raw 51 of 97 · adjusted 62.2 · coverage 85% | 3 items not verified (15 points). One timed run, one tester. |
@@ -60,7 +60,7 @@ Details for every criterion, with the evidence behind each number: [results/resu
 |---|---|---:|---:|---:|---|---|---|---|
 | Coinbase Wallet | Mobile app | 48.75 of 97 | 66.8 | 75% | 5.5 of 17 checked | 13.75 of 20 checked | 17 of 19 checked | 12.5 of 17 checked |
 | Coinbase Wallet | Desktop browser (web app) | 33.25 of 100 | 71.5 (not reliable: low coverage) | 46% | 5.5 of 10 checked | 13.25 of 15.5 checked | 2 of 4 checked | 12.5 of 17 checked |
-| MetaMask | Mobile app | 52.25 of 100 | 85.7 | 61% | 6.5 of 10 checked | 15.25 of 17 checked | 19 of 19 checked | 11.5 of 15 checked |
+| MetaMask | Mobile app | 62.75 of 100 | 87.8 | 72% | 14 of 15 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
 | MetaMask | Chrome extension | 74.25 of 100 | 81.1 | 92% | 25.5 of 35 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
 | Phantom | Mobile app | 51 of 97 | 62.2 | 85% | 9 of 22 checked | 13 of 20 checked | 20 of 25 checked | 9 of 15 checked |
 | Phantom | Chrome extension | 42 of 100 | 71.2 (not reliable: low coverage) | 59% | 3 of 5 checked | 13 of 20 checked | 17 of 19 checked | 9 of 15 checked |
@@ -87,10 +87,10 @@ Details for every criterion, with the evidence behind each number: [results/resu
 | Wallet | Mobile app: minutes | Desktop browser: minutes |
 |---|---:|---:|
 | Coinbase Wallet | [TODO — HUMAN OBSERVATION REQUIRED] | [TODO — HUMAN OBSERVATION REQUIRED] |
-| MetaMask | [TODO — HUMAN OBSERVATION REQUIRED] | 10 |
+| MetaMask | 5 | 10 |
 | Phantom | 5 | [TODO — HUMAN OBSERVATION REQUIRED] |
 
-Recorded: 2 of 6 tests, 15 minutes in total, 7.5 minutes per test on average.
+Recorded: 3 of 6 tests, 20 minutes in total, 6.67 minutes per test on average.
 <!-- score.py:minutes:end -->
 
 - **Estimated effort for a full update and assumptions (ESTIMATE):** per wallet, two hands-on tests (mobile and extension) at the average time above, about 7 minutes of unattended agent research, about 15 minutes for a person to open and check the sources behind anything that changed, and under 1 minute to run `python score.py`. Assumptions: the matrix stays as it is, the tester already has the phone and browser ready, and one person checks the sources. Checking sources was faster today (about 5 minutes for all three) because it was done by the same tool that had just collected them; a careful person will need longer.

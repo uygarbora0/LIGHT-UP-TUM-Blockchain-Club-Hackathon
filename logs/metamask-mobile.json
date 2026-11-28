@@ -1,0 +1,78 @@
+{
+  "form_version": "1.0",
+  "track": "Software Wallets (Track 2)",
+  "wallet": "metamask",
+  "platform": "mobile",
+  "tester": "mobile tester",
+  "date": "2026-11-28",
+  "device_os": "iPhone 12, iOS 27.2.1",
+  "browser_version": null,
+  "app_version": "8.21.0",
+  "store_product_name": "MetaMask (as written by the tester; version read in the menu under About MetaMask)",
+  "test_order": 3,
+  "start_time": "exact start not noted; the timed new wallet started at about 15:25",
+  "end_time": "about 15:30",
+  "total_minutes": 5,
+  "entry_source": "From the tester's full log. Scoring follows the route the wallet offers first, which here is the social login. The tester timed the other route (recovery phrase), so setup time, backup guidance and backup check of the scored route are left open (NOT VERIFIED), and the recovery-phrase route is recorded below as an observation without points.",
+  "steps": [
+    {"step": "Download", "minutes": null, "observation": null, "stuck": "Nowhere."},
+    {"step": "Installation", "minutes": null, "observation": null, "stuck": "Nowhere."},
+    {"step": "Wallet creation", "minutes": null, "observation": "Clear start: \"Create a new wallet\" or \"I have an existing wallet\". After \"Create a new wallet\": Continue with Google, Apple or Telegram as three large white buttons, then \"or\", then a grey button \"Use Secret Recovery Phrase\". Two wallets were created: a first account earlier, then, after locking the app, a new wallet with a recovery phrase. The second one was timed.", "stuck": "Nowhere."},
+    {"step": "Backup guidance", "minutes": null, "observation": "Recovery-phrase route: the recovery phrase screen appears during setup, with the words hidden until \"Tap to reveal\", a warning that no one should watch the screen and an explanation \"What is a Secret Recovery Phrase?\". \"Remind me later\" allows postponing. The 12 words were written down. Check: a quiz with 3 empty slots and 3 words to put in the right order; on a mistake it resets and the words are shuffled again. With the social login, the recovery phrase can be viewed later in the app.", "stuck": "Nowhere."},
+    {"step": "First receiving address", "minutes": null, "observation": "Recovery-phrase route: about 5 minutes from clock times of about 15:25 to about 15:30, no stopwatch, including writing down the words and the quiz. Account 1, Addresses, each with copy and QR code: Ethereum, Bitcoin Native SegWit, Solana, Tron, Stellar, Linea, Arbitrum, Arc, BNB Chain, Base, Monad, OP, Polygon. All EVM networks share one address. Not offered: XRP, DOGE, LTC.", "stuck": "Nowhere."},
+    {"step": "Finding the sending fee display", "minutes": null, "observation": "Blocked: empty wallet. The network fee could not be seen either.", "stuck": null},
+    {"step": "Finding the swap fee", "minutes": null, "observation": "Blocked: empty wallet. Swap is available through the \"+\" button.", "stuck": null},
+    {"step": "Switching the interface to German", "minutes": null, "observation": "Full German. Switched in the app: menu, Settings, \"Preferences and display\", language, Deutsch. Many base currencies can be selected; prices are in US$ by default.", "stuck": "Nowhere."},
+    {"step": "Finding customer support", "minutes": null, "observation": "2 taps: menu, \"Contact support\". Also at the bottom of Home and in the Money \"More\" menu. It opens the external help website. Support channels seen in the app: the help centre link. No in-app chat, bot, ticket or e-mail form seen.", "stuck": "Nowhere."}
+  ],
+  "scored": {
+    "time_to_address_seconds": null,
+    "time_estimate_max_seconds": null,
+    "time_estimate_note": null,
+    "backup_seconds": null,
+    "interruptions": "none",
+    "onboarding_method": null,
+    "backup_guidance": null,
+    "backup_skip_offered": null,
+    "backup_verification": null,
+    "ui_clarity": "clear",
+    "send_fee_display": "blocked_empty_wallet",
+    "custom_fee": "blocked_empty_wallet",
+    "swap_fee_display": "blocked_empty_wallet",
+    "german_ui": "full",
+    "german_how": "In the app: menu, Settings, Preferences and display, language, Deutsch.",
+    "in_app_help": "found_more_or_website",
+    "help_steps": 2,
+    "receive_list": {"BTC": "yes", "ETH": "yes", "SOL": "yes", "XRP": "no", "XLM": "yes", "DOGE": "no", "LTC": "no"}
+  },
+  "noted": {
+    "backup_options_offered": "other",
+    "backup_option_pushed": "other",
+    "backup_method_used": "manual_words"
+  },
+  "second_route": {
+    "created_with": "recovery_phrase",
+    "backup_guidance": "prompted",
+    "backup_options_offered": "manual_words",
+    "backup_option_pushed": null,
+    "backup_method_used": "manual_words",
+    "backup_verification": "yes",
+    "note": "The tester timed the recovery-phrase route: \"Create a new wallet\", then \"Use Secret Recovery Phrase\". About 5 minutes from clock times of about 15:25 to about 15:30, no stopwatch, including writing down the 12 words and the quiz. It was the second wallet created in the app, so the time does not start at the install tap. Backup: prompted, the phrase screen appears during setup; \"Remind me later\" allows postponing. Backup check: yes, a word-order quiz that resets and reshuffles on a mistake."
+  },
+  "other_observations": [
+    "Backup options offered: the 12 words written down by hand, or a social login (Google, Apple, Telegram) where the recovery phrase can be viewed later in the app.",
+    "The option the wallet pushed was the social login: three large white buttons. \"Use Secret Recovery Phrase\" is a grey button below \"or\".",
+    "On the recovery-phrase route the backup can be postponed with \"Remind me later\".",
+    "The Addresses page is long, and the same address appears for 9 networks. The token list shows \"Ethereum\" several times, once per network.",
+    "The app contains trading and prediction features: a 5-minute BTC \"Up or Down\" prediction, perpetuals, RWAs and sports. Home shows \"Fund your wallet\", top traders with \"Follow\" and meme coins. The setup survey lists perpetuals and prediction markets next to sending and receiving.",
+    "A \"Money\" account shows yield offers (up to 5.7% APY in mUSD, \"Earn 12% APR\"), a card and a rewards opt-in for partner campaigns.",
+    "Prices are shown in US$ by default. Other base currencies can be selected.",
+    "German is full on the mobile app and was switched in the app. The tester of the Chrome extension of the same wallet did not find a language option."
+  ],
+  "impression": {
+    "worked_well": "Clear start: \"Create a new wallet\" or \"I have an existing wallet\". The 12-word recovery phrase is hidden until you tap to reveal, with a warning that no one should watch your screen and a \"What is a Secret Recovery Phrase?\" explanation. The backup is checked with a word-order quiz that resets and reshuffles on a mistake. Setup takes about 5 minutes. The interface can be switched fully to German in the app, and many base currencies can be chosen. Besides BTC, ETH and SOL it also offers Stellar (XLM), Tron and many EVM networks, all on one Addresses page with copy and QR buttons. \"Contact support\" is easy to find in several places. Settings are well structured.",
+    "beginner_struggle": "The app pushes social login over the recovery phrase, and with social login the phrase is only visible later, so it is easy never to write it down. Even on the recovery-phrase route the backup can be postponed with \"Remind me later\". If the quiz is wrong it resets and reshuffles, which can be frustrating. The Addresses page is long, and the same address appears for 9 networks. The app shows a lot beyond a simple wallet: trading, predictions, yield offers and rewards. Prices default to US$, not euros. Contact support only links out to the website.",
+    "problems": "None. The tester got stuck nowhere.",
+    "could_not_test": "Sending fee, network fee and swap costs, because the wallet was empty."
+  }
+}

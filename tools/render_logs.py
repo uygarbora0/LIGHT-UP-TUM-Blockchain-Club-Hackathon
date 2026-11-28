@@ -163,6 +163,7 @@ def render(log):
         add("| Backup guidance | %s |" % show(second.get("backup_guidance")))
         add("| Backup options the wallet offered | %s |" % show(second.get("backup_options_offered")))
         add("| Backup option the wallet pushed | %s |" % show(second.get("backup_option_pushed")))
+        add("| Backup method used | %s |" % show(second.get("backup_method_used")))
         add("| Did the wallet check the backup with a word quiz? | %s |" % show(second.get("backup_verification")))
         add("| Note | %s |" % show(second.get("note")))
     if log.get("other_observations"):
