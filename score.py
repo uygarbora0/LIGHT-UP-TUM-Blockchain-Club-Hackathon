@@ -33,9 +33,28 @@ OUT_FILE = ROOT / "results" / "results.md"
 
 MATRIX_VERSION = "1.0-pilot"
 WALLETS = [("coinbase-wallet", "Coinbase Wallet"), ("metamask", "MetaMask"), ("phantom", "Phantom")]
-PLATFORMS = [("mobile", "Mobile app"), ("extension", "Chrome extension")]
+# Every wallet has two scorecards: the mobile app and what was tested in the desktop browser.
+# For Coinbase Wallet the tester used the web app in the browser, not the Chrome extension.
+# The Chrome extension exists (Chrome Web Store) but was not tested.
+DESKTOP = {
+    "coinbase-wallet": ("webapp", "Desktop browser (web app)"),
+    "metamask": ("extension", "Chrome extension"),
+    "phantom": ("extension", "Chrome extension"),
+}
+NOT_TESTED_NOTE = ("Coinbase Wallet was tested in the desktop browser as the web app. Its Chrome extension exists "
+                   "in the Chrome Web Store but was not tested.")
+
+
+def platforms_of(wallet):
+    return [("mobile", "Mobile app"), DESKTOP[wallet]]
+
+
+def low(label):
+    """Label for the middle of a sentence: 'mobile app', 'desktop browser (web app)', 'Chrome extension'."""
+    return label if label.startswith("Chrome") else label[0].lower() + label[1:]
+
+
 WALLET_NAME = dict(WALLETS)
-PLATFORM_NAME = dict(PLATFORMS)
 
 SCORED = "Scored"
 ABSENT = "FEATURE ABSENT"
@@ -194,8 +213,8 @@ def read_facts(asset_symbols):
             row[column] = (row[column] or "").strip()
         if row["wallet"] not in WALLET_NAME:
             raise InputError("%s: unknown wallet '%s'." % (where, row["wallet"]))
-        if row["platform"] not in ("all", "mobile", "extension"):
-            raise InputError("%s: platform must be all, mobile or extension." % where)
+        if row["platform"] not in ("all", "mobile", "extension", "webapp"):
+            raise InputError("%s: platform must be all, mobile, extension or webapp." % where)
         if row["criterion"] not in FACT_CRITERIA:
             raise InputError("%s: unknown criterion '%s'." % (where, row["criterion"]))
         if not row["item"]:
@@ -560,8 +579,9 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
     add("")
     add("- Scoring rules: [MATRIX.md](../MATRIX.md), version %s" % MATRIX_VERSION)
     add("- Test date and access date of all sources: 2026-11-28")
-    add("- Three wallets, each on two platforms. Every wallet and platform has its own scorecard. "
-        "Mobile and extension are never merged into one number.")
+    add("- Three wallets, each on two platforms: the iPhone app and the desktop browser. Every wallet and "
+        "platform has its own scorecard. The two are never merged into one number.")
+    add("- %s" % NOT_TESTED_NOTE)
     add("")
     add("**This is not a security rating and not a recommendation.** A higher score means a wallet did better "
         "on these usability, network, fee and support criteria. It does not mean the wallet is safer or better "
@@ -586,14 +606,20 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
     add("")
 
     add("## 2. Criterion by criterion")
-    for platform, platform_name in PLATFORMS:
+    for slot, slot_name in ((0, "Mobile app"), (1, "Desktop browser")):
         add("")
-        add("### %s" % platform_name)
+        add("### %s" % slot_name)
         add("")
-        add("| Criterion | Max. | %s |" % " | ".join(name for _w, name in WALLETS))
+        if slot == 1:
+            add(NOT_TESTED_NOTE)
+            add("")
+        heads = [name if slot == 0 else "%s, %s" % (name, low(platforms_of(wallet)[1][1]))
+                 for wallet, name in WALLETS]
+        add("| Criterion | Max. | %s |" % " | ".join(heads))
         add("|---|---:|%s" % ("---|" * len(WALLETS)))
         for criterion, name, maximum in CRITERIA:
-            cells = [criterion_cell(cards[(wallet, platform)], criterion) for wallet, _n in WALLETS]
+            cells = [criterion_cell(cards[(wallet, platforms_of(wallet)[slot][0])], criterion)
+                     for wallet, _n in WALLETS]
             add("| %s %s | %s | %s |" % (criterion, name, maximum, " | ".join(cells)))
     add("")
 
@@ -602,14 +628,14 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
     add("Asset list: `data/asset_universe.csv` (CoinGecko, top 20 by market capitalisation, snapshot 2026-11-28). "
         "\"yes\" means the wallet natively supports the asset's network. Sources are listed in each scorecard.")
     add("")
-    heads = ["%s %s" % (name, PLATFORM_NAME[platform].split()[0].lower()) for _w, name in WALLETS
-             for platform, _p in PLATFORMS]
+    heads = ["%s, %s" % (name, low(label)) for wallet, name in WALLETS
+             for _platform, label in platforms_of(wallet)]
     add("| Asset | Counted on | %s |" % " | ".join(heads))
     add("|---|---|%s" % ("---|" * len(heads)))
     for index, asset in enumerate(assets):
         cells = []
         for wallet, _n in WALLETS:
-            for platform, _p in PLATFORMS:
+            for platform, _p in platforms_of(wallet):
                 p = by_criterion(cards[(wallet, platform)], "N2")[index]
                 cells.append({"covered": "yes", "not covered": "no", "not seen under Receive": "not seen"}.get(
                     p["value"], p["value"]))
@@ -622,24 +648,25 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
         add("")
         add("### %s" % wallet_name)
         add("")
-        add("| | Mobile app | Chrome extension |")
+        add("| | %s |" % " | ".join(label for _platform, label in platforms_of(wallet)))
         add("|---|---|---|")
-        both = [totals(cards[(wallet, platform)]) for platform, _p in PLATFORMS]
+        both = [totals(cards[(wallet, platform)]) for platform, _p in platforms_of(wallet)]
         add("| Raw score | %s |" % " | ".join("%s of %s" % (fmt(t["earned"]), fmt(t["applicable"])) for t in both))
         add("| Coverage-adjusted score | %s |" % " | ".join(adjusted_text(t) for t in both))
         add("| Evidence coverage | %s |" % " | ".join("%.0f%%" % t["coverage"] for t in both))
         for criterion, name, _maximum in CRITERIA:
             add("| %s %s | %s |" % (criterion, name, " | ".join(
-                criterion_cell(cards[(wallet, platform)], criterion) for platform, _p in PLATFORMS)))
+                criterion_cell(cards[(wallet, platform)], criterion) for platform, _p in platforms_of(wallet))))
         add("")
 
         add("**How the two platforms differ**")
         add("")
-        mobile, extension = cards[(wallet, "mobile")], cards[(wallet, "extension")]
+        second_key, second_label = platforms_of(wallet)[1]
+        mobile, extension = cards[(wallet, "mobile")], cards[(wallet, second_key)]
         differences = []
         for a, b in zip(mobile, extension):
             if (a["points"], a["outcome"], a["value"]) != (b["points"], b["outcome"], b["value"]):
-                differences.append("- %s %s: mobile %s · extension %s" % (
+                differences.append(("- %s %s: mobile app %s · " + low(second_label) + " %s") % (
                     a["criterion"], a["label"] if a["label"] != CRITERION_NAME.get(a["criterion"]) else
                     CRITERION_NAME[a["criterion"]], describe(a), describe(b)))
         if differences:
@@ -663,7 +690,7 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
                                                        cell(row["notes"]) or "-"))
             add("")
 
-        for platform, platform_name in PLATFORMS:
+        for platform, platform_name in platforms_of(wallet):
             parts = cards[(wallet, platform)]
             log = logs[(wallet, platform)]
             add("#### %s · %s" % (wallet_name, platform_name))
@@ -728,9 +755,9 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
     add("")
     listed = False
     for wallet, wallet_name in WALLETS:
-        for platform, platform_name in PLATFORMS:
+        for platform, platform_name in platforms_of(wallet):
             for line in conflicts[(wallet, platform)]:
-                add("- %s, %s: %s" % (wallet_name, platform_name.lower(), line))
+                add("- %s, %s: %s" % (wallet_name, low(platform_name), line))
                 listed = True
     if not listed:
         add("- None found.")
@@ -739,11 +766,11 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
     add("")
     listed = False
     for wallet, wallet_name in WALLETS:
-        for platform, platform_name in PLATFORMS:
+        for platform, platform_name in platforms_of(wallet):
             symbols = agreed[(wallet, platform)]
             if symbols:
                 add("- %s, %s: observation and official page agree for %s (%d of %d coins the tester looked for)."
-                    % (wallet_name, platform_name.lower(), ", ".join(symbols), len(symbols),
+                    % (wallet_name, low(platform_name), ", ".join(symbols), len(symbols),
                        len(symbols) + sum(1 for line in conflicts[(wallet, platform)] if line.startswith("N1 "))))
                 listed = True
     if not listed:
@@ -761,18 +788,18 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
         "Backup method used |")
     add("|---|---|---|---|---|")
     for wallet, wallet_name in WALLETS:
-        for platform, platform_name in PLATFORMS:
+        for platform, platform_name in platforms_of(wallet):
             log = logs[(wallet, platform)]
             noted = {} if log is None else (log.get("noted") or {})
             method = None if log is None else log["scored"].get("onboarding_method")
             cells = [method] + [noted.get(field) for field in NOTED_ALLOWED]
-            add("| %s, %s | %s |" % (wallet_name, platform_name.lower(), " | ".join(
+            add("| %s, %s | %s |" % (wallet_name, low(platform_name), " | ".join(
                 "not recorded" if value is None else words(value) for value in cells)))
             second = None if log is None else log.get("second_route")
             if isinstance(second, dict):
                 cells = [second.get("created_with"), second.get("backup_options_offered"),
                          second.get("backup_option_pushed"), second.get("backup_method_used")]
-                add("| %s, %s, second route (not scored) | %s |" % (wallet_name, platform_name.lower(), " | ".join(
+                add("| %s, %s, second route (not scored) | %s |" % (wallet_name, low(platform_name), " | ".join(
                     "not recorded" if value is None else words(value) for value in cells)))
     add("")
 
@@ -822,7 +849,7 @@ def overview_table(cards):
              "Networks and coins | Fees | Support |",
              "|---|---|---:|---:|---:|---|---|---|---|"]
     for wallet, wallet_name in WALLETS:
-        for platform, platform_name in PLATFORMS:
+        for platform, platform_name in platforms_of(wallet):
             parts = cards[(wallet, platform)]
             t = totals(parts)
             cats = []
@@ -838,16 +865,14 @@ def overview_table(cards):
 
 def compact_table(cards):
     """Small table for slides: one row per wallet, both platforms side by side."""
-    lines = ["| Wallet | Mobile: raw | Mobile: adjusted | Mobile: coverage | Extension: raw | "
-             "Extension: adjusted | Extension: coverage |",
-             "|---|---:|---:|---:|---:|---:|---:|"]
+    lines = ["| Wallet | Platform | Raw score | Adjusted | Evidence coverage |",
+             "|---|---|---:|---:|---:|"]
     for wallet, wallet_name in WALLETS:
-        cells = []
-        for platform, _name in PLATFORMS:
+        for platform, label in platforms_of(wallet):
             t = totals(cards[(wallet, platform)])
-            cells += ["%s / %s" % (fmt(t["earned"]), fmt(t["applicable"])),
-                      "-" if t["adjusted"] is None else "%.1f" % t["adjusted"], "%.0f%%" % t["coverage"]]
-        lines.append("| %s | %s |" % (wallet_name, " | ".join(cells)))
+            lines.append("| %s | %s | %s / %s | %s | %.0f%% |" % (
+                wallet_name, label, fmt(t["earned"]), fmt(t["applicable"]),
+                "-" if t["adjusted"] is None else "%.1f" % t["adjusted"], t["coverage"]))
     return lines
 
 
@@ -856,7 +881,7 @@ def observations_table(cards, logs, facts):
     lines = ["| Product and version | Evidence and date | Observation | Result | Limitation |",
              "|---|---|---|---|---|"]
     for wallet, wallet_name in WALLETS:
-        for platform, platform_name in PLATFORMS:
+        for platform, platform_name in platforms_of(wallet):
             parts = cards[(wallet, platform)]
             log = logs[(wallet, platform)]
             t = totals(parts)
@@ -868,7 +893,7 @@ def observations_table(cards, logs, facts):
                 fmt(t["earned"]), fmt(t["applicable"]), adjusted_text(t), t["coverage"])
             if log is None:
                 lines.append("| %s, %s | No hands-on log | [TODO — HUMAN OBSERVATION REQUIRED] | %s | %s |" % (
-                    wallet_name, platform_name.lower(), result, limit))
+                    wallet_name, low(platform_name), result, limit))
                 continue
             s = log["scored"]
 
@@ -889,17 +914,17 @@ def observations_table(cards, logs, facts):
                 said("ui_clarity", "interface"), said("send_fee_display", "sending fee"),
                 said("swap_fee_display", "swap costs"), said("german_ui", "German"), said("in_app_help", "help")])
             lines.append("| %s, %s, version %s | Hands-on log [logs/%s.md](logs/%s.md), %s | %s | %s | %s |" % (
-                wallet_name, platform_name.lower(), cell(log.get("app_version") or "not recorded"), name, name,
+                wallet_name, low(platform_name), cell(log.get("app_version") or "not recorded"), name, name,
                 cell(log.get("date") or "date not recorded"), cell(observation), result, limit))
         rows = [row for row in facts.rows if row["wallet"] == wallet and row["criterion"] != "INFO"]
         usable = [row for row in rows if row["usable"]]
         sources = {row["source_url"] for row in usable}
         counts = []
-        for platform, platform_name in PLATFORMS:
+        for platform, platform_name in platforms_of(wallet):
             parts = cards[(wallet, platform)]
             n2 = totals(by_criterion(parts, "N2"))
             counts.append("%s: %d built-in networks, %d of 20 top assets covered" % (
-                platform_name.lower(), len(facts.networks(wallet, platform)), round(n2["earned"] / 0.5)))
+                low(platform_name), len(facts.networks(wallet, platform)), round(n2["earned"] / 0.5)))
         lines.append("| %s, public facts | %d facts from %d official pages, opened 2026-11-28 "
                      "([data/public_facts.csv](data/public_facts.csv)) | %s | Feeds criteria U5, U6, N1, N2, F1 to "
                      "F3, S1 to S3 | %d facts could not be verified |" % (
@@ -909,11 +934,11 @@ def observations_table(cards, logs, facts):
 
 def minutes_table(logs):
     """Hands-on minutes per wallet and platform, as the testers recorded them."""
-    lines = ["| Wallet | Mobile app: minutes | Chrome extension: minutes |", "|---|---:|---:|"]
+    lines = ["| Wallet | Mobile app: minutes | Desktop browser: minutes |", "|---|---:|---:|"]
     recorded = []
     for wallet, wallet_name in WALLETS:
         cells = []
-        for platform, _name in PLATFORMS:
+        for platform, _name in platforms_of(wallet):
             log = logs[(wallet, platform)]
             value = None if log is None else log.get("total_minutes")
             if isinstance(value, (int, float)) and not isinstance(value, bool):
@@ -970,7 +995,7 @@ def observation_summary(wallet, platform, log):
 
     show("tester", log.get("tester"))
     show("device", log.get("device_os"))
-    if platform == "extension":
+    if platform != "mobile":
         show("browser", log.get("browser_version"))
     show("version", log.get("app_version"))
     show("store name", log.get("store_product_name"))
@@ -1005,7 +1030,7 @@ def main():
         facts = Facts(read_facts({asset["symbol"] for asset in assets}))
         cards, logs, problems, conflicts, agreed = {}, {}, [], {}, {}
         for wallet, _name in WALLETS:
-            for platform, _pname in PLATFORMS:
+            for platform, _pname in platforms_of(wallet):
                 log, issues = read_log(wallet, platform)
                 logs[(wallet, platform)] = log
                 problems.extend(issues)
@@ -1032,7 +1057,7 @@ def main():
         if inject(target, target_blocks):
             print("Updated the result tables in %s" % target.relative_to(ROOT).as_posix())
     for wallet, wallet_name in WALLETS:
-        for platform, platform_name in PLATFORMS:
+        for platform, platform_name in platforms_of(wallet):
             t = totals(cards[(wallet, platform)])
             print("  %-16s %-17s raw %5s of %-5s adjusted %-6s coverage %3.0f%%" % (
                 wallet_name, platform_name, fmt(t["earned"]), fmt(t["applicable"]),

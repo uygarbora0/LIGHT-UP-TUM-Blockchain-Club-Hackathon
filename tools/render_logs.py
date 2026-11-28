@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 LOG_DIR = ROOT / "logs"
 TODO = "[TODO — HUMAN OBSERVATION REQUIRED]"
 WALLET_NAME = {"coinbase-wallet": "Coinbase Wallet", "metamask": "MetaMask", "phantom": "Phantom"}
-PLATFORM_NAME = {"mobile": "mobile app", "extension": "Chrome browser extension"}
+PLATFORM_NAME = {"mobile": "mobile app", "extension": "Chrome browser extension",
+                 "webapp": "desktop browser (web app, not the Chrome extension)"}
 
 ANSWERS = [
     ("time_to_address_seconds", "Time from install tap to first receiving address"),
@@ -100,7 +101,7 @@ def render(log):
     add("| Field | Entry |")
     add("|---|---|")
     add("| Tester | %s |" % show(log.get("tester")))
-    if log.get("platform") == "extension":
+    if log.get("platform") != "mobile":
         add("| Browser and version | %s |" % show(log.get("browser_version")))
     add("| App or extension version | %s |" % show(log.get("app_version")))
     add("| Exact product name in the store | %s |" % show(log.get("store_product_name")))

@@ -8,7 +8,7 @@ LIGHT UP × TUM Blockchain Club Hackathon · 28 November 2026
 
 ## What this is
 
-LIGHT UP rates hardware wallets but has no comparison of software wallets yet, although many beginners start with an app or a browser extension. We wrote a 100-point rating matrix for software wallets that covers usability, networks and coins, fees and support, and tried it on three wallets: Coinbase Wallet, MetaMask and Phantom. Each wallet was tested by a person on two platforms, the iPhone app and the Chrome extension, which gives six scorecards. Public facts were collected from the providers' own pages, each with a source and date. A small script turns the test logs and the public facts into the results, so every displayed rating can be traced back to an observation or a source. It is not a security rating and not a recommendation.
+LIGHT UP rates hardware wallets but has no comparison of software wallets yet, although many beginners start with an app or a browser extension. We wrote a 100-point rating matrix for software wallets that covers usability, networks and coins, fees and support, and tried it on three wallets: Coinbase Wallet, MetaMask and Phantom. Each wallet was tested by a person on two platforms, the iPhone app and the desktop browser, which gives six scorecards. In the browser, MetaMask and Phantom were tested as Chrome extensions and Coinbase Wallet as its web app; the Coinbase Wallet extension exists but was not tested. Public facts were collected from the providers' own pages, each with a source and date. A small script turns the test logs and the public facts into the results, so every displayed rating can be traced back to an observation or a source. It is not a security rating and not a recommendation.
 
 ## Where to find what
 

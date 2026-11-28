@@ -1,0 +1,63 @@
+{
+  "form_version": "1.0",
+  "track": "Software Wallets (Track 2)",
+  "wallet": "coinbase-wallet",
+  "platform": "webapp",
+  "tester": "desktop browser tester (the same person as the extension tester)",
+  "date": "2026-11-28",
+  "device_os": "MacBook Pro M4 Pro, macOS Sequoia 15.7.4",
+  "browser_version": "Chrome (version not recorded)",
+  "app_version": "web app in the browser, no version number",
+  "store_product_name": "Coinbase Wallet web app. Not the Chrome extension: the extension exists in the Chrome Web Store but was not tested.",
+  "test_order": null,
+  "start_time": null,
+  "end_time": null,
+  "total_minutes": null,
+  "entry_source": "Coinbase Wallet was tested in the desktop browser as the web app, not as the Chrome extension. Only fresh observations of the web app are recorded. The time to the first address, the way the wallet was created and the backup were carried over from a test of the Coinbase exchange website and do not count for this product, so they are left open (NOT VERIFIED).",
+  "steps": [
+    {"step": "Download", "minutes": null, "observation": "Nothing was installed: this is a web app in the browser.", "stuck": null},
+    {"step": "Installation", "minutes": null, "observation": null, "stuck": null},
+    {"step": "Wallet creation", "minutes": null, "observation": null, "stuck": null},
+    {"step": "Backup guidance", "minutes": null, "observation": null, "stuck": null},
+    {"step": "First receiving address", "minutes": null, "observation": "No dedicated Receive tab. There is an Explore section with meme coins and tokenized stocks, and a separate address page with a QR code. The time to reach it was not measured for this product.", "stuck": "No dedicated Receive tab."},
+    {"step": "Finding the sending fee display", "minutes": null, "observation": "Blocked: empty wallet. The network fee could not be seen either.", "stuck": null},
+    {"step": "Finding the swap fee", "minutes": null, "observation": "Blocked: empty wallet.", "stuck": null},
+    {"step": "Switching the interface to German", "minutes": null, "observation": "No language option found.", "stuck": "No language option found."},
+    {"step": "Finding customer support", "minutes": null, "observation": "Help Center reached in 3 to 4 clicks. It has a virtual assistant and categories.", "stuck": null}
+  ],
+  "scored": {
+    "time_to_address_seconds": null,
+    "time_estimate_max_seconds": null,
+    "time_estimate_note": null,
+    "backup_seconds": null,
+    "interruptions": null,
+    "onboarding_method": null,
+    "backup_guidance": null,
+    "backup_skip_offered": null,
+    "backup_verification": null,
+    "ui_clarity": "acceptable",
+    "send_fee_display": "blocked_empty_wallet",
+    "custom_fee": "blocked_empty_wallet",
+    "swap_fee_display": "blocked_empty_wallet",
+    "german_ui": "not_found_by_tester",
+    "german_how": "Looked for a language option, could not find one.",
+    "in_app_help": "found_more_or_website",
+    "help_steps": null,
+    "receive_list": {"BTC": null, "ETH": null, "SOL": null, "XRP": null, "XLM": null, "DOGE": null, "LTC": null}
+  },
+  "noted": {
+    "backup_options_offered": null,
+    "backup_option_pushed": null,
+    "backup_method_used": null
+  },
+  "other_observations": [
+    "There is no dedicated Receive tab, so the list of coins offered under Receive could not be recorded.",
+    "The start area is an Explore section with meme coins and tokenized stocks."
+  ],
+  "impression": {
+    "worked_well": null,
+    "beginner_struggle": null,
+    "problems": null,
+    "could_not_test": "Sending fee, network fee and swap costs: blocked by the empty wallet. Setup time, wallet creation and backup: not tested freshly for this product."
+  }
+}

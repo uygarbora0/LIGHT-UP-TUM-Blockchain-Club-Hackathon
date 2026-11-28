@@ -8,7 +8,7 @@ This matrix rates how easy a software wallet is to start with, what it supports,
 
 ## 1. How the pilot is set up
 
-- Three wallets, each tested on two platforms: the mobile app (iPhone) and the Chrome browser extension.
+- Three wallets, each tested on two platforms: the mobile app (iPhone) and the Chrome browser extension. (Deviation, see change log 15:40: Coinbase Wallet was tested in the desktop browser as the web app, not as the extension.)
 - One tester does all mobile tests. One tester does all extension tests. So inside one platform, the same person on the same device tested all three wallets.
 - Each wallet gets **one scorecard per platform**: six scorecards in total. Mobile and extension are never merged into one number. They are shown side by side.
 - Public facts are collected once per wallet. If an official source says a fact differs by platform, it is recorded per platform.
@@ -333,6 +333,7 @@ Scoring rules and points are not changed after wallet results are known. Any lat
 |---|---|---|
 | 2026-11-28 13:44 | Version 1.0-pilot fixed. | First version. |
 | 2026-11-28 13:55 | Clarification for N2, no change to points: for the asset HYPE, the network "Hyperliquid" includes HyperEVM. Applied to all three wallets. | The public sources name HyperEVM, not "Hyperliquid". Made after the public facts were collected and before any hands-on result was known. |
+| 2026-11-28 15:40 | Deviation from the pilot set-up in section 1, no change to rules or points: Coinbase Wallet was tested in the desktop browser as the web app, not as the Chrome extension. Its second scorecard is labelled "desktop browser (web app)". The Chrome extension exists in the Chrome Web Store but was not tested. Public facts that were collected for the extension only are not used for the web app. | The tester used the web app. Reported as it happened. |
 | 2026-11-28 15:25 | Exception for U1, no change to points or bands: a setup time known only from clock times (no stopwatch) is labelled ESTIMATE and scored at the slowest time the clock times allow. | One tester noted 14:50 to 15:00 without a stopwatch. Decided by the team after that log arrived. Scoring the slowest possible time (11:00) cannot flatter the wallet, and here the whole range falls into one band. |
 | 2026-11-28 15:25 | Rule added for U5, no change to points: "not found by the tester" is recorded but not scored as "not available". The public fact scores and the gap is listed as a finding. Receive-list wording: a coin the tester did not see is shown as "not seen under Receive" (0 points for that asset), not as FEATURE ABSENT. | One tester could not find a language option although the official code repository ships a German translation. Decided after that log arrived. |
 | 2026-11-28 14:25 | Clarification for U1 to U3, no change to points: when a tester creates wallets on more than one route, U1, U2 and U3 are all scored on the route the wallet offers first, as U1 already said. A second route is recorded in the log and shown in the results as an OBSERVATION without points. | One tester created two wallets (e-mail login first, recovery phrase second). The rule was applied as written. It lowers that scorecard's backup score, because the first route showed no backup guidance. |
