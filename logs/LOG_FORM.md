@@ -54,7 +54,7 @@ Pick exactly one option per line.
 
 | Question | Options | Your answer |
 |---|---|---|
-| Time from install tap to first receiving address | minutes:seconds, for example 4:35 | |
+| Time from install tap to first receiving address | minutes:seconds, for example 4:35. If you had no stopwatch, give the clock times instead | |
 | Of that, time spent on the backup step | minutes:seconds | |
 | Interruptions not caused by the wallet (already left out of the time) | free text or "none" | |
 | How the new wallet was created | recovery phrase / passkey / e-mail or social login / other | |
@@ -65,7 +65,7 @@ Pick exactly one option per line.
 | Sending fee before confirming | shown on confirm screen / only in details / not shown / blocked: empty wallet | |
 | Changing the network fee | own value / presets only / not possible / blocked: empty wallet | |
 | Swap costs before confirming | wallet fee listed separately / only a total / not shown / no swap function / blocked: empty wallet | |
-| German interface | full / partly / not available | |
+| German interface | full / partly / not available / looked but could not find the option | |
 | How you switched to German | free text, for example "in-app setting" or "follows phone language" | |
 | Help or support inside the app | found in 3 steps or fewer / found with more steps or only a website / not found in 2 minutes | |
 | Number of taps or clicks to reach help | number | |

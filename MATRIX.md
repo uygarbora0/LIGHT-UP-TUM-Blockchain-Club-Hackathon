@@ -45,7 +45,7 @@ Every data point has exactly one evidence type:
 |---|---|
 | OBSERVATION | A tester saw it and wrote it in a hands-on log. |
 | PUBLIC FACT | An official source states it. Stored with URL and access date in `data/public_facts.csv`. |
-| ESTIMATE | Calculated or approximated, with the assumptions written down. Estimates never earn points. |
+| ESTIMATE | Calculated or approximated, with the assumptions written down. Estimates never earn points, with one exception under U1 (see change log, 15:25). |
 | NOT VERIFIED | We could not establish it. |
 
 Every result has exactly one of these outcomes:
@@ -85,6 +85,7 @@ Missing information is never proof that a feature is absent. "Absent" needs a so
 | over 20:00 | 0 |
 
 Evidence: OBSERVATION only. No time recorded: NOT VERIFIED.
+Exception (change log, 15:25): if a tester had no stopwatch and only noted clock times, the time is shown as an ESTIMATE and scored at the slowest time the clock times allow (end minus start, plus one minute).
 Limit: one timed run per wallet and platform. Times are comparable only inside the same platform, because each platform had a different tester and device.
 
 **U2 · Backup guidance · 7**
@@ -135,6 +136,7 @@ Evidence: OBSERVATION only.
 | Not available in German | 0 |
 
 Evidence: OBSERVATION first. Fallback: PUBLIC FACT (official language list or store listing).
+If a tester looked for a language option and could not find it, that is recorded as "not found by the tester". It is not scored as "not available". The public fact scores, and the gap between "it exists" and "a beginner can find it" is listed in the results (change log, 15:25).
 
 **U6 · Platforms · 5**
 
@@ -331,6 +333,8 @@ Scoring rules and points are not changed after wallet results are known. Any lat
 |---|---|---|
 | 2026-11-28 13:44 | Version 1.0-pilot fixed. | First version. |
 | 2026-11-28 13:55 | Clarification for N2, no change to points: for the asset HYPE, the network "Hyperliquid" includes HyperEVM. Applied to all three wallets. | The public sources name HyperEVM, not "Hyperliquid". Made after the public facts were collected and before any hands-on result was known. |
+| 2026-11-28 15:25 | Exception for U1, no change to points or bands: a setup time known only from clock times (no stopwatch) is labelled ESTIMATE and scored at the slowest time the clock times allow. | One tester noted 14:50 to 15:00 without a stopwatch. Decided by the team after that log arrived. Scoring the slowest possible time (11:00) cannot flatter the wallet, and here the whole range falls into one band. |
+| 2026-11-28 15:25 | Rule added for U5, no change to points: "not found by the tester" is recorded but not scored as "not available". The public fact scores and the gap is listed as a finding. Receive-list wording: a coin the tester did not see is shown as "not seen under Receive" (0 points for that asset), not as FEATURE ABSENT. | One tester could not find a language option although the official code repository ships a German translation. Decided after that log arrived. |
 | 2026-11-28 14:25 | Clarification for U1 to U3, no change to points: when a tester creates wallets on more than one route, U1, U2 and U3 are all scored on the route the wallet offers first, as U1 already said. A second route is recorded in the log and shown in the results as an OBSERVATION without points. | One tester created two wallets (e-mail login first, recovery phrase second). The rule was applied as written. It lowers that scorecard's backup score, because the first route showed no backup guidance. |
 | 2026-11-28 14:15 | Evidence rule for N1 and N2 extended, no change to points: the tester's "Receive" list (seven coins) is an OBSERVATION and comes before the public network list. | Follows the general rule in section 3 that an observation comes before a public fact. Asked for by the team while the hands-on tests were still running, before any hands-on result reached the scoring. |
 | 2026-11-28 14:15 | Unscored note on encrypted cloud backup added under U3. Three optional, unscored fields added to the log form (backup options offered, option pushed, method used). | The testers met cloud backups. The topic belongs to security and gets no points here. |

@@ -26,6 +26,8 @@
   ],
   "scored": {
     "time_to_address_seconds": null,
+    "time_estimate_max_seconds": null,
+    "time_estimate_note": null,
     "backup_seconds": null,
     "interruptions": null,
     "onboarding_method": null,
@@ -66,7 +68,8 @@
     "send_fee_display": ["shown_on_confirm", "only_in_details", "not_shown", "blocked_empty_wallet"],
     "custom_fee": ["own_value", "presets_only", "not_possible", "blocked_empty_wallet"],
     "swap_fee_display": ["itemized", "total_only", "not_shown", "no_swap_function", "blocked_empty_wallet"],
-    "german_ui": ["full", "partly", "not_available"],
+    "german_ui": ["full", "partly", "not_available", "not_found_by_tester"],
+    "time_estimate_max_seconds": "only if no stopwatch was used: the slowest time the clock times allow, in seconds. Shown as ESTIMATE.",
     "in_app_help": ["found_3_or_fewer", "found_more_or_website", "not_found_2min"],
     "receive_list": "per coin: yes, no or null. An observation; it comes before public facts for N1 and N2.",
     "backup_options_offered": ["manual_words", "encrypted_cloud", "both", "other", "none"],

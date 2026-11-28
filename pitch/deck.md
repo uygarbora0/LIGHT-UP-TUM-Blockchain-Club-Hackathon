@@ -60,7 +60,7 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 # Results: three wallets, two platforms, six scorecards
 
 <!-- score.py:compact:start -->
-**[PLACEHOLDER: results table. `python score.py` fills it in when all six hands-on logs are present. Logs still missing: 5 of 6.]**
+**[PLACEHOLDER: results table. `python score.py` fills it in when all six hands-on logs are present. Logs still missing: 4 of 6.]**
 <!-- score.py:compact:end -->
 
 - **[PLACEHOLDER: key observation 1, from the logs, for example the fastest and slowest setup inside one platform]**

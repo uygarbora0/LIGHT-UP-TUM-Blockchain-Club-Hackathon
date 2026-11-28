@@ -87,6 +87,8 @@ MAP_GERMAN_SUPPORT = {"stated": (5, SCORED), "articles_only": (2.5, SCORED), "no
 MAP_IN_APP_HELP = {"found_3_or_fewer": (5, SCORED), "found_more_or_website": (3, SCORED),
                    "not_found_2min": (0, SCORED)}
 BLOCKED = "blocked_empty_wallet"
+NOT_FOUND = "not_found_by_tester"   # the tester looked and could not find it: recorded, never scored as absent
+ESTIMATE = "ESTIMATE"
 
 PLATFORM_ITEMS = [("ios", "iOS app"), ("android", "Android app"), ("chrome_extension", "Chrome extension"),
                   ("other_browser_extension", "Extension for another browser"), ("desktop_app", "Desktop program")]
@@ -103,10 +105,10 @@ LOG_ALLOWED = {
     "send_fee_display": list(MAP_SEND_FEE) + [BLOCKED],
     "custom_fee": list(MAP_CUSTOM_FEE) + [BLOCKED],
     "swap_fee_display": list(MAP_SWAP_DISPLAY) + [BLOCKED],
-    "german_ui": list(MAP_GERMAN_UI),
+    "german_ui": list(MAP_GERMAN_UI) + [NOT_FOUND],
     "in_app_help": list(MAP_IN_APP_HELP),
 }
-LOG_NUMBERS = ["time_to_address_seconds", "backup_seconds", "help_steps"]
+LOG_NUMBERS = ["time_to_address_seconds", "time_estimate_max_seconds", "backup_seconds", "help_steps"]
 LOG_HEADER_FIELDS = ["tester", "date", "device_os", "app_version", "store_product_name", "test_order",
                      "total_minutes"]
 
@@ -281,7 +283,10 @@ def read_log(wallet, platform):
         if log.get(field) in (None, ""):
             problems.append("logs/%s: header field '%s' is empty." % (name, field))
     for field in list(LOG_ALLOWED) + ["time_to_address_seconds"]:
-        if scored.get(field) is None:
+        if field == "time_to_address_seconds" and scored.get(field) is None \
+                and scored.get("time_estimate_max_seconds") is not None:
+            problems.append("logs/%s: no stopwatch time. The setup time is an estimate from clock times." % name)
+        elif scored.get(field) is None:
             problems.append("logs/%s: '%s' was not observed." % (name, field))
     return log, problems
 
@@ -352,6 +357,20 @@ def from_fact(criterion, label, maximum, facts, wallet, platform, fact_criterion
 def observation_then_fact(criterion, label, maximum, log, facts, wallet, platform, field, obs_map,
                           fact_criterion, item, fact_map, conflicts):
     value = observed(log, field)
+    if value == NOT_FOUND:
+        result = from_fact(criterion, label, maximum, facts, wallet, platform, fact_criterion, item, fact_map,
+                           "the tester looked and could not find it")
+        row = facts.get(wallet, platform, fact_criterion, item)
+        if result["outcome"] == NV:
+            conflicts.append("%s %s: the tester looked and could not find it (%s). No public source settles it, "
+                             "so it stays NOT VERIFIED." % (criterion, label, log_ref(wallet, platform, field)))
+        else:
+            conflicts.append("%s %s: the public source says \"%s\" (%s). The tester looked and could not find it "
+                             "(%s). Scored from the public source, not as absent. The gap between \"it exists\" "
+                             "and \"a beginner can find it\" is a finding of its own."
+                             % (criterion, label, words(row["value"]), fact_ref(row),
+                                log_ref(wallet, platform, field)))
+        return result
     if value is not None and value != BLOCKED:
         points, outcome = obs_map[value]
         row = facts.get(wallet, platform, fact_criterion, item)
@@ -383,7 +402,13 @@ def score_card(wallet, platform, log, facts, assets):
     agreed = []
 
     seconds = observed(log, "time_to_address_seconds")
-    if seconds is None:
+    slowest = observed(log, "time_estimate_max_seconds")
+    if seconds is None and slowest is not None:
+        note = observed(log, "time_estimate_note") or "from clock times, no stopwatch"
+        parts.append(part("U1", CRITERION_NAME["U1"], 10, band(slowest, TIME_BANDS, 0), SCORED, ESTIMATE,
+                          log_ref(wallet, platform, "time_estimate_max_seconds"),
+                          "%s; scored at the slowest time this allows, %s min" % (note, mmss(slowest))))
+    elif seconds is None:
         parts.append(part("U1", CRITERION_NAME["U1"], 10, None, NV, NV, "no observation recorded", "not observed"))
     else:
         parts.append(part("U1", CRITERION_NAME["U1"], 10, band(seconds, TIME_BANDS, 0), SCORED, OBS,
@@ -445,7 +470,7 @@ def score_card(wallet, platform, log, facts, assets):
             if seen == "yes":
                 parts.append(part("N2", label, 0.5, 0.5, SCORED, OBS, receive_ref, "covered"))
             else:
-                parts.append(part("N2", label, 0.5, 0, ABSENT, OBS, receive_ref, "not covered"))
+                parts.append(part("N2", label, 0.5, 0, SCORED, OBS, receive_ref, "not seen under Receive"))
         elif row is None or not row["usable"]:
             parts.append(part("N2", label, 0.5, None, NV, NV, "no public source established", "not verified"))
         elif row["value"] == "native":
@@ -586,7 +611,8 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
         for wallet, _n in WALLETS:
             for platform, _p in PLATFORMS:
                 p = by_criterion(cards[(wallet, platform)], "N2")[index]
-                cells.append({"covered": "yes", "not covered": "no"}.get(p["value"], p["value"]))
+                cells.append({"covered": "yes", "not covered": "no", "not seen under Receive": "not seen"}.get(
+                    p["value"], p["value"]))
         add("| %s (%s) | %s | %s |" % (asset["name"], asset["symbol"],
                                       asset["counted_networks"].replace("|", " or "), " | ".join(cells)))
     add("")
@@ -851,8 +877,14 @@ def observations_table(cards, logs, facts):
                 return "%s: %s" % (label, "not recorded" if value is None else words(value))
 
             seconds = s.get("time_to_address_seconds")
+            if seconds is not None:
+                timing = mmss(seconds) + " min"
+            elif s.get("time_estimate_max_seconds") is not None:
+                timing = "%s (estimate)" % (s.get("time_estimate_note") or "clock times")
+            else:
+                timing = "time not recorded"
             observation = "; ".join([
-                "first receiving address after %s" % ("time not recorded" if seconds is None else mmss(seconds) + " min"),
+                "first receiving address after %s" % timing,
                 said("backup_guidance", "backup"), said("backup_verification", "backup checked"),
                 said("ui_clarity", "interface"), said("send_fee_display", "sending fee"),
                 said("swap_fee_display", "swap costs"), said("german_ui", "German"), said("in_app_help", "help")])

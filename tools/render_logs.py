@@ -62,6 +62,7 @@ READABLE = {
     "not_found_2min": "not found in 2 minutes",
     "not_applicable": "not applicable (no recovery phrase)",
     "not_clear": "not clear",
+    "not_found_by_tester": "not found by the tester (looked, could not find the option)",
     "not_available": "not available",
     "recovery_phrase": "recovery phrase",
     "email_or_social_login": "e-mail or social login",
@@ -126,6 +127,9 @@ def render(log):
     for field, question in ANSWERS:
         value = scored.get(field)
         text = mmss(value) if field in ("time_to_address_seconds", "backup_seconds") else show(value)
+        if field == "time_to_address_seconds" and value is None and scored.get("time_estimate_max_seconds") is not None:
+            text = "No stopwatch time. ESTIMATE: %s. Scored at the slowest time this allows, %s." % (
+                show(scored.get("time_estimate_note")), mmss(scored["time_estimate_max_seconds"]))
         add("| %s | %s |" % (question, text))
     add("")
     add("## Coins offered under \"Receive\"")
