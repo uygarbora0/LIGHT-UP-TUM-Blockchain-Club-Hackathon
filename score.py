@@ -904,17 +904,16 @@ def overview_table(cards):
 
 def compact_table(cards, logs):
     """Small table for slides. A scorecard without a hands-on log shows no numbers."""
-    lines = ["| Wallet | Platform | Raw score | Rating out of 10 | Adjusted | Evidence coverage |",
-             "|---|---|---:|---:|---:|---:|"]
+    lines = ["| Wallet | Platform | Points | Rating (÷10) | Coverage |",
+             "|---|---|---:|---:|---:|"]
     for wallet, wallet_name in WALLETS:
         for platform, label in platforms_of(wallet):
             if logs[(wallet, platform)] is None:
-                lines.append("| %s | %s | hands-on test not in yet | - | - | - |" % (wallet_name, label))
+                lines.append("| %s | %s | hands-on test not in yet | - | - |" % (wallet_name, label))
                 continue
             t = totals(cards[(wallet, platform)])
-            lines.append("| %s | %s | %s of %s | %s | %s | %.0f%% |" % (
-                wallet_name, label, fmt(t["earned"]), fmt(t["applicable"]), rating_text(t),
-                "-" if t["adjusted"] is None else "%.1f" % t["adjusted"], t["coverage"]))
+            lines.append("| %s | %s | %s of %s | %s | %.0f%% |" % (
+                wallet_name, label, fmt(t["earned"]), fmt(t["applicable"]), rating_text(t), t["coverage"]))
     return lines
 
 

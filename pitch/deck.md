@@ -22,6 +22,9 @@ style: |
   section table th, section table td { border:0; border-bottom:1px solid #2a2a2a; }
   section table th { border-bottom:2px solid #F2703A; }
   h1 strong { color:#F2703A; }
+  .cards.lg .card { font-size:30px; font-weight:600; text-align:center; padding:30px 20px; }
+  .cards.lg .big { display:block; margin-bottom:10px; }
+  .cards { margin:18px 0; }
   section.dense .card { font-size:20px; padding:14px 18px; }
   section.tight { font-size:19px; padding:26px 64px 44px; }
   section.tight h1 { font-size:34px; margin-bottom:6px; }
@@ -47,170 +50,97 @@ footer: 'ClaudesPlan · LIGHT UP × TUM Blockchain Club Hackathon · 28 Nov 2026
 
 ###### Opening
 
-# One real setup, from our test log
+# Five minutes. No backup.
 
-<span class="sub">Software Wallets · Focus B: Usability, features and pilot</span>
+<span class="big">~5 min</span>
 
-**Phantom, iPhone app:**
+> Phantom gave us a receiving address — and never asked us to back up.
 
-<span class="big">about 5 minutes</span> from install to the first receiving address.
-
-> Backup step during setup: **none**. A 24-word recovery phrase exists. The tester only found it later, under Account.
-
-<span class="small">Source: hands-on log logs/phantom-mobile.md, 2026-11-28. Time from clock times, no stopwatch. A software wallet comparison, built from scratch. Team ClaudesPlan: Luka, Fırat, Uygar.</span>
+<span class="small">MetaMask made us pass a word quiz first.</span>
 
 ---
 
 ###### The gap
 
-# The problem
+# No software wallet comparison yet
 
-<div class="cards">
-<div class="card">
-
-Many beginners start with an **app or a browser extension**, not with a device.
-
+<div class="cards lg">
+<div class="card"><span class="big">44</span>hardware wallets tested</div>
+<div class="card"><span class="big">0</span>software wallets</div>
+<div class="card">Beginners start with an app</div>
 </div>
-<div class="card">
-
-LIGHT UP tests <span class="big">44</span> hardware wallets. There is **no software wallet comparison** yet.
-
-</div>
-<div class="card">
-
-The hardware matrix gives **60 of 100 points to security**, and part of it needs a device: secure element, touchscreen, cable.
-
-</div>
-</div>
-
-> So a beginner cannot yet look up: how fast am I set up, does the app make me back up, what will it cost me, who helps me?
 
 ---
-
-<!-- _class: dense -->
 
 ###### How we rate
 
-# Our method: **100 points**, every one traceable
+# 100 points, rules set before testing
 
-| Usability | Networks and coins | Fees | Support |
-|:---:|:---:|:---:|:---:|
-| **35** | **20** | **25** | **20** |
-| setup time, backup, clarity, German, platforms | built-in networks, top 20 assets | sending fee shown, swap fee, adjustable fee | channels, German, help articles, in-app help |
-
-<div class="cards">
-<div class="card">
-
-From LIGHT UP's 24 hardware criteria: **6 kept, 11 adapted, 7 dropped**. Security stays a separate topic.
-
-</div>
-<div class="card">
-
-**People test, agents collect.** Each result is an *observation*, a *public fact* with source and date, or *not verified*. "Not verified" never counts as "missing".
-
-</div>
+<div class="cards lg">
+<div class="card"><span class="big">35</span>Usability</div>
+<div class="card"><span class="big">20</span>Networks & coins</div>
+<div class="card"><span class="big">25</span>Fees</div>
+<div class="card"><span class="big">20</span>Support</div>
 </div>
 
-> **Why source and date?** A second check read a different network list for Coinbase Wallet than our data. We re-opened the exact URL, quoted the live page and settled it in minutes.
+> Every point traces to an observation or a dated source.
 
 ---
 
-<!-- _class: tight -->
+###### The pilot
+
+# 3 wallets × 2 platforms
+
+<div class="cards lg">
+<div class="card">Coinbase Wallet</div>
+<div class="card">MetaMask</div>
+<div class="card">Phantom</div>
+</div>
+
+<span class="small">iPhone (Luka) · Chrome (Uygar) — same tester per platform</span>
+
+---
 
 ###### Results
 
-# Results: three wallets, two platforms
+# The six scorecards
 
 <!-- score.py:compact:start -->
-| Wallet | Platform | Raw score | Rating out of 10 | Adjusted | Evidence coverage |
-|---|---|---:|---:|---:|---:|
-| Coinbase Wallet | Mobile app | 48.75 of 97 | 5.0 | 66.8 | 75% |
-| Coinbase Wallet | Chrome extension | 48.75 of 100 | 4.9 | 84.8 | 58% |
-| MetaMask | Mobile app | 62.75 of 100 | 6.3 | 87.8 | 72% |
-| MetaMask | Chrome extension | 74.25 of 100 | 7.4 | 81.1 | 92% |
-| Phantom | Mobile app | 51 of 97 | 5.3 | 62.2 | 85% |
-| Phantom | Chrome extension | 58.5 of 97 | 6.0 | 64.3 | 94% |
+| Wallet | Platform | Points | Rating (÷10) | Coverage |
+|---|---|---:|---:|---:|
+| Coinbase Wallet | Mobile app | 48.75 of 97 | 5.0 | 75% |
+| Coinbase Wallet | Chrome extension | 48.75 of 100 | 4.9 | 58% |
+| MetaMask | Mobile app | 62.75 of 100 | 6.3 | 72% |
+| MetaMask | Chrome extension | 74.25 of 100 | 7.4 | 92% |
+| Phantom | Mobile app | 51 of 97 | 5.3 | 85% |
+| Phantom | Chrome extension | 58.5 of 97 | 6.0 | 94% |
 <!-- score.py:compact:end -->
 
-- **Backup:** the Chrome extensions of MetaMask and Coinbase Wallet enforced it and checked the words. Coinbase Wallet and Phantom on the iPhone, and Phantom in Chrome, showed no backup step.
-- **Receive lists** matched the official pages in 5 of 6 tests. The Coinbase Wallet extension still offers Dogecoin and Litecoin, which the app dropped in August.
-<!-- score.py:weak_each:start -->
-- **Every wallet loses points.** Coinbase Wallet: backup guidance, mobile app (0 of 7). MetaMask: setup time, Chrome extension (4 of 10). Phantom: backup guidance, mobile app (0 of 7). Highest raw score: MetaMask, Chrome extension, 74.25 of 100.
-<!-- score.py:weak_each:end -->
-
-<span class="small">Raw: unchecked items earn nothing. Rating: raw score as points ÷ 10 of the maximum, LIGHT UP format. Adjusted: result on what was checked. Scores apply to our criteria only. Evidence: results/results.md.</span>
+> Read score and coverage together.
 
 ---
 
-<!-- _class: dense -->
+###### What we found
+
+# Three findings
+
+<div class="cards lg">
+<div class="card">Backup: from enforced + quiz to none at all</div>
+<div class="card">Same wallet, different platform, different features</div>
+<div class="card">Wallets that look like trading apps</div>
+</div>
+
+---
 
 ###### For LIGHT UP
 
-# What LIGHT UP can use on Monday
+# Ready to reuse
 
-<div class="cards">
-<div class="card">
-
-**The matrix** (MATRIX.md): criteria, time bands, points, evidence rules.
-
-</div>
-<div class="card">
-
-**The log form** and **one script**: `python score.py` turns logs and sources into the results page.
-
-</div>
-<div class="card">
-
-**Effort per wallet:** a hands-on test took <!-- score.py:effort:start --> about 9 minutes on average (recorded for 4 of 6 tests) <!-- score.py:effort:end --> plus about 7 minutes of unattended fact collection and a source check by a person.
-
-</div>
+<div class="cards lg">
+<div class="card">Matrix</div>
+<div class="card">Log form</div>
+<div class="card">score.py</div>
+<div class="card">Facts with source + date</div>
 </div>
 
-**Update triggers we found in today's sources:**
-- Phantom ended Monad and Sui support in August and September 2026.
-- Coinbase Wallet became "Base App" and then Coinbase Wallet again, and dropped Dogecoin and Litecoin.
-
-> A tool can flag such changes. A person checks the screens.
-
----
-
-<!-- _class: dense -->
-
-###### Limits
-
-# Limits: what this pilot does not show
-
-- **Three wallets, one run each.** An example, not an average.
-- **Clock times, not a stopwatch.** Estimates are scored at the slowest time the clock times allow. <!-- score.py:times:start --> 3 of 6 setup times are scored, all as estimates. 3 are not scored at all. <!-- score.py:times:end -->
-- **One tester per platform.** Fair inside a platform, not across platforms.
-- **Empty wallets: no tester saw a fee screen.** Fee results rest on the providers' help pages or stay "not verified".
-- **Coinbase Wallet extension:** tested, but its setup time was not measured.
-- **Not tested:** support response time, Android, security.
-<!-- score.py:limits:start -->
-- **Hands-on logs received: 6 of 6.** Evidence coverage of the tested scorecards runs from 58% (Coinbase Wallet, Chrome extension) to 94% (Phantom, Chrome extension). The rest is not verified.
-<!-- score.py:limits:end -->
-
----
-
-###### Next steps
-
-# Conclusion
-
-<div class="cards">
-<div class="card">
-
-**Adopt now**
-- A software wallet matrix with measured criteria: setup time and backup guidance.
-- Three numbers per scorecard: raw score, evidence coverage, adjusted score.
-- A log form and a script, so every rating links to a log or a dated source.
-
-</div>
-<div class="card">
-
-**Improve in the next round**
-- Three timed runs per wallet, different testers, Android too.
-- Fee screens with a small balance. Support response time.
-- A security section, including where the backup is stored. Then the weights go to the community.
-
-</div>
-</div>
+<span class="small">Limits: empty wallets, clock-time estimates, one run each → next pilot adds a small balance and Android.</span>
