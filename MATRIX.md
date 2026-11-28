@@ -264,7 +264,7 @@ For each scorecard:
 
 - **Applicable maximum** = 100 minus the points of NOT APPLICABLE items.
 - **Verified maximum** = applicable maximum minus the points of NOT VERIFIED items.
-- **Raw score** = points earned. Unverified items earn nothing, so this is the lowest the score can be. Shown as "points out of applicable maximum".
+- **Raw score** = points earned. Unverified items earn nothing, so this is the lowest the score can be. Shown as "points out of applicable maximum", and as a rating out of 10 in LIGHT UP's format (points ÷ 10; with a maximum of 97, points ÷ 9.7).
 - **Evidence coverage** = verified maximum ÷ applicable maximum, in percent.
 - **Coverage-adjusted score** = points earned ÷ verified maximum × 100.
 
@@ -333,6 +333,7 @@ Scoring rules and points are not changed after wallet results are known. Any lat
 |---|---|---|
 | 2026-11-28 13:44 | Version 1.0-pilot fixed. | First version. |
 | 2026-11-28 13:55 | Clarification for N2, no change to points: for the asset HYPE, the network "Hyperliquid" includes HyperEVM. Applied to all three wallets. | The public sources name HyperEVM, not "Hyperliquid". Made after the public facts were collected and before any hands-on result was known. |
+| 2026-11-28 16:30 | Presentation only: the overview tables also show the raw score as a rating out of 10, LIGHT UP's format (points ÷ 10; with a maximum of 97, points ÷ 9.7). No change to rules or points. | LIGHT UP shows ratings as points ÷ 10. |
 | 2026-11-28 16:20 | The Coinbase Wallet Chrome extension was tested after all. Its log replaces the web-app scorecard of 15:40, so all three wallets are again scored on the mobile app and the Chrome extension. The web-app notes are kept as an unscored reference. No change to rules or points. | The log arrived late. For this extension the setup time was not measured and stays NOT VERIFIED. |
 | 2026-11-28 16:10 | Rule added for U5, no change to points: if a tester reports that German is available but does not say whether every screen is German, it is scored as "partly" (2.5), the lower of the two possible results. | One log said "available" without the extent. Decided after that log arrived; the lower result cannot flatter the wallet. |
 | 2026-11-28 16:05 | Route rule applied to MetaMask on the iPhone, no change to rules or points: the route offered first is the social login (Google, Apple, Telegram as three large buttons; the recovery phrase is a grey button below "or"). The tester timed the recovery-phrase route. So U1, U2 and U3 of this scorecard are NOT VERIFIED, and the recovery-phrase route (prompted backup, "Remind me later" possible, word-order quiz, about 5 minutes) is shown as an OBSERVATION without points. This is the same rule as for Coinbase Wallet and Phantom on the iPhone. Open point: the log for the MetaMask Chrome extension does not say whether a social login was offered there first; that scorecard is scored on the route its tester ran. | Applied as written, although it leaves 20 points of this scorecard unverified. |

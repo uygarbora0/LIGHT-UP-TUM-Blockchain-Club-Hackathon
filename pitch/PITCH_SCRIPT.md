@@ -55,7 +55,7 @@ The rule was: people test, agents collect. Every result is an observation, a pub
 **Say:**
 "Three wallets, each on the iPhone and as a Chrome extension: six hands-on tests, six scorecards.
 
-Each scorecard has three numbers: the raw score, where anything unchecked earns nothing; the evidence coverage; and the adjusted score, how the wallet did on what we checked. We show all three, because the adjusted score alone can flatter a wallet we know little about.
+Each scorecard has three numbers: the raw score, where anything unchecked earns nothing, also shown as a rating out of ten, the way LIGHT UP shows it; the evidence coverage; and the adjusted score, how the wallet did on what we checked. We show all three, because the adjusted score alone can flatter a wallet we know little about.
 
 The Chrome extensions of MetaMask and Coinbase Wallet enforced the backup and checked the words. Coinbase Wallet and Phantom on the iPhone, and Phantom in Chrome, showed no backup step. And the Coinbase Wallet extension still offers Dogecoin and Litecoin, which the app dropped in August.
 

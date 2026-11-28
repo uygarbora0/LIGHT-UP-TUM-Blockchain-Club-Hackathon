@@ -65,14 +65,14 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 # Results: three wallets, two platforms
 
 <!-- score.py:compact:start -->
-| Wallet | Platform | Raw score | Adjusted | Evidence coverage |
-|---|---|---:|---:|---:|
-| Coinbase Wallet | Mobile app | 48.75 of 97 | 66.8 | 75% |
-| Coinbase Wallet | Chrome extension | 48.75 of 100 | 84.8 | 58% |
-| MetaMask | Mobile app | 62.75 of 100 | 87.8 | 72% |
-| MetaMask | Chrome extension | 74.25 of 100 | 81.1 | 92% |
-| Phantom | Mobile app | 51 of 97 | 62.2 | 85% |
-| Phantom | Chrome extension | 58.5 of 97 | 64.3 | 94% |
+| Wallet | Platform | Raw score | Rating out of 10 | Adjusted | Evidence coverage |
+|---|---|---:|---:|---:|---:|
+| Coinbase Wallet | Mobile app | 48.75 of 97 | 5.0 | 66.8 | 75% |
+| Coinbase Wallet | Chrome extension | 48.75 of 100 | 4.9 | 84.8 | 58% |
+| MetaMask | Mobile app | 62.75 of 100 | 6.3 | 87.8 | 72% |
+| MetaMask | Chrome extension | 74.25 of 100 | 7.4 | 81.1 | 92% |
+| Phantom | Mobile app | 51 of 97 | 5.3 | 62.2 | 85% |
+| Phantom | Chrome extension | 58.5 of 97 | 6.0 | 64.3 | 94% |
 <!-- score.py:compact:end -->
 
 - **Backup:** the Chrome extensions of MetaMask and Coinbase Wallet enforced it and checked the words. Coinbase Wallet and Phantom on the iPhone, and Phantom in Chrome, showed no backup step.
@@ -81,7 +81,7 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 - **Every wallet loses points.** Coinbase Wallet: backup guidance, mobile app (0 of 7). MetaMask: setup time, Chrome extension (4 of 10). Phantom: backup guidance, mobile app (0 of 7). Highest raw score: MetaMask, Chrome extension, 74.25 of 100.
 <!-- score.py:weak_each:end -->
 
-<span class="small">Raw: unchecked items earn nothing. Adjusted: result on what was checked. Scores apply to our criteria only. Evidence: results/results.md.</span>
+<span class="small">Raw: unchecked items earn nothing. Rating: raw score as points ÷ 10 of the maximum, LIGHT UP format. Adjusted: result on what was checked. Scores apply to our criteria only. Evidence: results/results.md.</span>
 
 ---
 

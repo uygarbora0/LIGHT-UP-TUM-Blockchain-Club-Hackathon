@@ -563,6 +563,14 @@ def criterion_cell(parts, criterion):
     return text
 
 
+def rating_text(t):
+    """LIGHT UP format: rating = points / 10. With a smaller maximum the divisor shrinks with it
+    (LIGHT UP: 80 points -> points / 8), so the rating is always out of 10. Presentation only."""
+    if not t["applicable"]:
+        return "-"
+    return "%.1f" % (t["earned"] * 10.0 / t["applicable"])
+
+
 def adjusted_text(t):
     if t["adjusted"] is None:
         return "none (nothing verified)"
@@ -602,6 +610,9 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed, refere
     add("")
     add("- **Raw score:** points earned out of the points that apply. Anything we could not check earns nothing "
         "here, so this is the lowest the score can be.")
+    add("- **Rating out of 10:** the raw score in LIGHT UP's format, points ÷ 10. Where an item is not applicable "
+        "and the maximum is 97, it is points ÷ 9.7, as LIGHT UP divides by 8 for its 80-point series. "
+        "It is the same information as the raw score, not a new score.")
     add("- **Evidence coverage:** the share of points we could actually check, by observation or public source.")
     add("- **Coverage-adjusted score:** points earned as a share of the points we could check, on a scale of 100. "
         "It answers \"how did the wallet do on what we checked?\". It can flatter a wallet with little evidence, "
@@ -873,9 +884,9 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed, refere
 
 
 def overview_table(cards):
-    lines = ["| Wallet | Platform | Raw score | Coverage-adjusted score | Evidence coverage | Usability | "
-             "Networks and coins | Fees | Support |",
-             "|---|---|---:|---:|---:|---|---|---|---|"]
+    lines = ["| Wallet | Platform | Raw score | Rating out of 10 | Coverage-adjusted score | Evidence coverage | "
+             "Usability | Networks and coins | Fees | Support |",
+             "|---|---|---:|---:|---:|---:|---|---|---|---|"]
     for wallet, wallet_name in WALLETS:
         for platform, platform_name in platforms_of(wallet):
             parts = cards[(wallet, platform)]
@@ -885,24 +896,24 @@ def overview_table(cards):
                 ct = totals([p for p in parts if p["criterion"].startswith(prefix)])
                 cats.append("%s of %s checked" % (fmt(ct["earned"]), fmt(ct["verified"]))
                             if ct["verified"] else "nothing checked")
-            lines.append("| %s | %s | %s of %s | %s | %.0f%% | %s |" % (
-                wallet_name, platform_name, fmt(t["earned"]), fmt(t["applicable"]), adjusted_text(t),
-                t["coverage"], " | ".join(cats)))
+            lines.append("| %s | %s | %s of %s | %s | %s | %.0f%% | %s |" % (
+                wallet_name, platform_name, fmt(t["earned"]), fmt(t["applicable"]), rating_text(t),
+                adjusted_text(t), t["coverage"], " | ".join(cats)))
     return lines
 
 
 def compact_table(cards, logs):
     """Small table for slides. A scorecard without a hands-on log shows no numbers."""
-    lines = ["| Wallet | Platform | Raw score | Adjusted | Evidence coverage |",
-             "|---|---|---:|---:|---:|"]
+    lines = ["| Wallet | Platform | Raw score | Rating out of 10 | Adjusted | Evidence coverage |",
+             "|---|---|---:|---:|---:|---:|"]
     for wallet, wallet_name in WALLETS:
         for platform, label in platforms_of(wallet):
             if logs[(wallet, platform)] is None:
-                lines.append("| %s | %s | hands-on test not in yet | - | - |" % (wallet_name, label))
+                lines.append("| %s | %s | hands-on test not in yet | - | - | - |" % (wallet_name, label))
                 continue
             t = totals(cards[(wallet, platform)])
-            lines.append("| %s | %s | %s of %s | %s | %.0f%% |" % (
-                wallet_name, label, fmt(t["earned"]), fmt(t["applicable"]),
+            lines.append("| %s | %s | %s of %s | %s | %s | %.0f%% |" % (
+                wallet_name, label, fmt(t["earned"]), fmt(t["applicable"]), rating_text(t),
                 "-" if t["adjusted"] is None else "%.1f" % t["adjusted"], t["coverage"]))
     return lines
 

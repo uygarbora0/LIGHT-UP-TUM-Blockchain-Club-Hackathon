@@ -122,17 +122,18 @@ The full list of open items per log is in [results/results.md, section 8](result
 **The overview table.** One row per wallet and platform. This table is filled in by `score.py`.
 
 <!-- score.py:overview:start -->
-| Wallet | Platform | Raw score | Coverage-adjusted score | Evidence coverage | Usability | Networks and coins | Fees | Support |
-|---|---|---:|---:|---:|---|---|---|---|
-| Coinbase Wallet | Mobile app | 48.75 of 97 | 66.8 | 75% | 5.5 of 17 checked | 13.75 of 20 checked | 17 of 19 checked | 12.5 of 17 checked |
-| Coinbase Wallet | Chrome extension | 48.75 of 100 | 84.8 (not reliable: low coverage) | 58% | 18 of 20 checked | 14.25 of 16.5 checked | 2 of 4 checked | 14.5 of 17 checked |
-| MetaMask | Mobile app | 62.75 of 100 | 87.8 | 72% | 14 of 15 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
-| MetaMask | Chrome extension | 74.25 of 100 | 81.1 | 92% | 25.5 of 35 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
-| Phantom | Mobile app | 51 of 97 | 62.2 | 85% | 9 of 22 checked | 13 of 20 checked | 20 of 25 checked | 9 of 15 checked |
-| Phantom | Chrome extension | 58.5 of 97 | 64.3 | 94% | 14.5 of 32 checked | 13 of 20 checked | 17 of 19 checked | 14 of 20 checked |
+| Wallet | Platform | Raw score | Rating out of 10 | Coverage-adjusted score | Evidence coverage | Usability | Networks and coins | Fees | Support |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| Coinbase Wallet | Mobile app | 48.75 of 97 | 5.0 | 66.8 | 75% | 5.5 of 17 checked | 13.75 of 20 checked | 17 of 19 checked | 12.5 of 17 checked |
+| Coinbase Wallet | Chrome extension | 48.75 of 100 | 4.9 | 84.8 (not reliable: low coverage) | 58% | 18 of 20 checked | 14.25 of 16.5 checked | 2 of 4 checked | 14.5 of 17 checked |
+| MetaMask | Mobile app | 62.75 of 100 | 6.3 | 87.8 | 72% | 14 of 15 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
+| MetaMask | Chrome extension | 74.25 of 100 | 7.4 | 81.1 | 92% | 25.5 of 35 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
+| Phantom | Mobile app | 51 of 97 | 5.3 | 62.2 | 85% | 9 of 22 checked | 13 of 20 checked | 20 of 25 checked | 9 of 15 checked |
+| Phantom | Chrome extension | 58.5 of 97 | 6.0 | 64.3 | 94% | 14.5 of 32 checked | 13 of 20 checked | 17 of 19 checked | 14 of 20 checked |
 <!-- score.py:overview:end -->
 
 - **Raw score:** points earned. What we could not check earns nothing.
+- **Rating out of 10:** the raw score in LIGHT UP's format, points ÷ 10. Where an item is not applicable and the maximum is 97, it is points ÷ 9.7, as LIGHT UP divides by 8 for its 80-point series.
 - **Evidence coverage:** the share of points we could check.
 - **Coverage-adjusted score:** how the wallet did on what we checked. It can flatter a wallet with little evidence, so it is always shown next to the coverage.
 
