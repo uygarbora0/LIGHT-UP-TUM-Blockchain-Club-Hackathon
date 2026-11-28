@@ -1,0 +1,21 @@
+rank,coingecko_id,symbol,name,market_cap_usd,counted_networks,network_note,source_url,snapshot_utc
+1,bitcoin,BTC,Bitcoin,1190953436852,Bitcoin,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+2,ethereum,ETH,Ethereum,201502900509,Ethereum,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+3,tether,USDT,Tether,173574760848,Ethereum|Tron|Solana,Issued on several networks; counts if at least one is supported.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+4,binancecoin,BNB,BNB,72253525202,BNB Smart Chain,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+5,usd-coin,USDC,USDC,69423920902,Ethereum|Solana|Base,Issued on several networks; counts if at least one is supported.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+6,ripple,XRP,XRP,59733020625,XRP Ledger,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+7,solana,SOL,Solana,41964409592,Solana,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+8,tron,TRX,TRON,28525612274,Tron,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+9,figure-heloc,FIGR_HELOC,Figure Heloc,27566462469,Provenance,Network assigned by the team; not confirmed from an issuer source.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+10,hyperliquid,HYPE,Hyperliquid,14939795598,Hyperliquid,Network assigned by the team; not confirmed from an issuer source.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+11,zcash,ZEC,Zcash,12279415462,Zcash,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+12,dogecoin,DOGE,Dogecoin,8890096999,Dogecoin,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+13,monero,XMR,Monero,8381020873,Monero,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+14,leo-token,LEO,LEO Token,8341877869,Ethereum,Token on Ethereum.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+15,whitebit,WBT,WhiteBIT Coin,7066575702,Whitechain,Network assigned by the team; not confirmed from an issuer source.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+16,chainlink,LINK,Chainlink,7035552002,Ethereum,Token on Ethereum.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+17,usds,USDS,USDS,6268508885,Ethereum,Token on Ethereum.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+18,cardano,ADA,Cardano,5499165958,Cardano,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+19,ethena-usde,USDE,Ethena USDe,4911677331,Ethereum,Token on Ethereum.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+20,stellar,XLM,Stellar,4399639566,Stellar,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
