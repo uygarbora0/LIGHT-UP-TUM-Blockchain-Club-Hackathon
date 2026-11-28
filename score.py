@@ -9,8 +9,14 @@ Inputs (all local files, no network, no external services):
     data/public_facts.csv                   public facts with source and date
     data/asset_universe.csv                 fixed top-20 asset list
 
+Output:
+    results/results.md                      the full comparison
+    SUBMISSION.md and pitch/deck.md         only the result tables between the
+                                            "score.py" marker comments are refreshed,
+                                            so those files never show stale numbers
+
 The scoring rules are those of MATRIX.md, version 1.0-pilot. No score is typed
-in by hand. The same inputs always give the same output file.
+in by hand. The same inputs always give the same output files.
 """
 
 import csv
@@ -464,20 +470,7 @@ def build_report(cards, logs, problems, facts, assets):
 
     add("## 1. Overview: six scorecards")
     add("")
-    add("| Wallet | Platform | Raw score | Coverage-adjusted score | Evidence coverage | Usability | Networks and coins | Fees | Support |")
-    add("|---|---|---:|---:|---:|---|---|---|---|")
-    for wallet, wallet_name in WALLETS:
-        for platform, platform_name in PLATFORMS:
-            parts = cards[(wallet, platform)]
-            t = totals(parts)
-            cats = []
-            for prefix, _name in CATEGORIES:
-                ct = totals([p for p in parts if p["criterion"].startswith(prefix)])
-                cats.append("%s of %s checked" % (fmt(ct["earned"]), fmt(ct["verified"]))
-                            if ct["verified"] else "nothing checked")
-            add("| %s | %s | %s of %s | %s | %.0f%% | %s |" % (
-                wallet_name, platform_name, fmt(t["earned"]), fmt(t["applicable"]), adjusted_text(t),
-                t["coverage"], " | ".join(cats)))
+    out.extend(overview_table(cards))
     add("")
     add("How to read the three numbers:")
     add("")
@@ -668,6 +661,110 @@ def build_report(cards, logs, problems, facts, assets):
     return "\n".join(out)
 
 
+def overview_table(cards):
+    lines = ["| Wallet | Platform | Raw score | Coverage-adjusted score | Evidence coverage | Usability | "
+             "Networks and coins | Fees | Support |",
+             "|---|---|---:|---:|---:|---|---|---|---|"]
+    for wallet, wallet_name in WALLETS:
+        for platform, platform_name in PLATFORMS:
+            parts = cards[(wallet, platform)]
+            t = totals(parts)
+            cats = []
+            for prefix, _name in CATEGORIES:
+                ct = totals([p for p in parts if p["criterion"].startswith(prefix)])
+                cats.append("%s of %s checked" % (fmt(ct["earned"]), fmt(ct["verified"]))
+                            if ct["verified"] else "nothing checked")
+            lines.append("| %s | %s | %s of %s | %s | %.0f%% | %s |" % (
+                wallet_name, platform_name, fmt(t["earned"]), fmt(t["applicable"]), adjusted_text(t),
+                t["coverage"], " | ".join(cats)))
+    return lines
+
+
+def compact_table(cards):
+    """Small table for slides: one row per wallet, both platforms side by side."""
+    lines = ["| Wallet | Mobile: raw | Mobile: adjusted | Mobile: coverage | Extension: raw | "
+             "Extension: adjusted | Extension: coverage |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    for wallet, wallet_name in WALLETS:
+        cells = []
+        for platform, _name in PLATFORMS:
+            t = totals(cards[(wallet, platform)])
+            cells += ["%s / %s" % (fmt(t["earned"]), fmt(t["applicable"])),
+                      "-" if t["adjusted"] is None else "%.1f" % t["adjusted"], "%.0f%%" % t["coverage"]]
+        lines.append("| %s | %s |" % (wallet_name, " | ".join(cells)))
+    return lines
+
+
+def observations_table(cards, logs, facts):
+    """The 'Test observations' table of LIGHT UP's submission template."""
+    lines = ["| Product and version | Evidence and date | Observation | Result | Limitation |",
+             "|---|---|---|---|---|"]
+    for wallet, wallet_name in WALLETS:
+        for platform, platform_name in PLATFORMS:
+            parts = cards[(wallet, platform)]
+            log = logs[(wallet, platform)]
+            t = totals(parts)
+            name = "%s-%s" % (wallet, platform)
+            unverified = [p for p in parts if p["outcome"] == NV]
+            limit = "%d items not verified (%s points). One timed run, one tester." % (
+                len(unverified), fmt(sum(p["max"] for p in unverified)))
+            result = "Raw %s of %s · adjusted %s · coverage %.0f%%" % (
+                fmt(t["earned"]), fmt(t["applicable"]), adjusted_text(t), t["coverage"])
+            if log is None:
+                lines.append("| %s, %s | No hands-on log | [TODO — HUMAN OBSERVATION REQUIRED] | %s | %s |" % (
+                    wallet_name, platform_name.lower(), result, limit))
+                continue
+            s = log["scored"]
+
+            def said(field, label):
+                value = s.get(field)
+                return "%s: %s" % (label, "not recorded" if value is None else words(value))
+
+            seconds = s.get("time_to_address_seconds")
+            observation = "; ".join([
+                "first receiving address after %s" % ("time not recorded" if seconds is None else mmss(seconds) + " min"),
+                said("backup_guidance", "backup"), said("backup_verification", "backup checked"),
+                said("ui_clarity", "interface"), said("send_fee_display", "sending fee"),
+                said("swap_fee_display", "swap costs"), said("german_ui", "German"), said("in_app_help", "help")])
+            lines.append("| %s, %s, version %s | Hands-on log [logs/%s.md](logs/%s.md), %s | %s | %s | %s |" % (
+                wallet_name, platform_name.lower(), cell(log.get("app_version") or "not recorded"), name, name,
+                cell(log.get("date") or "date not recorded"), cell(observation), result, limit))
+        rows = [row for row in facts.rows if row["wallet"] == wallet and row["criterion"] != "INFO"]
+        usable = [row for row in rows if row["usable"]]
+        sources = {row["source_url"] for row in usable}
+        counts = []
+        for platform, platform_name in PLATFORMS:
+            parts = cards[(wallet, platform)]
+            n2 = totals(by_criterion(parts, "N2"))
+            counts.append("%s: %d built-in networks, %d of 20 top assets covered" % (
+                platform_name.lower(), len(facts.networks(wallet, platform)), round(n2["earned"] / 0.5)))
+        lines.append("| %s, public facts | %d facts from %d official pages, opened 2026-11-28 "
+                     "([data/public_facts.csv](data/public_facts.csv)) | %s | Feeds criteria U5, U6, N1, N2, F1 to "
+                     "F3, S1 to S3 | %d facts could not be verified |" % (
+                         wallet_name, len(usable), len(sources), "; ".join(counts), len(rows) - len(usable)))
+    return lines
+
+
+MARKER = "<!-- score.py:%s:%s -->"
+
+
+def inject(path, blocks):
+    """Replace the text between marker comments in a hand-written file with generated tables."""
+    if not path.exists():
+        return False
+    text = original = path.read_text(encoding="utf-8")
+    for name, lines in blocks.items():
+        start, end = MARKER % (name, "start"), MARKER % (name, "end")
+        if start in text and end in text:
+            head, rest = text.split(start, 1)
+            _old, tail = rest.split(end, 1)
+            text = head + start + "\n" + "\n".join(lines) + "\n" + end + tail
+    if text != original:
+        with open(path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+    return text != original
+
+
 def describe(p):
     if p["outcome"] == NV:
         return "not verified"
@@ -729,6 +826,11 @@ def main():
         handle.write(report)
 
     print("Wrote results/results.md")
+    blocks = {"overview": overview_table(cards), "compact": compact_table(cards),
+              "observations": observations_table(cards, logs, facts)}
+    for target in (ROOT / "SUBMISSION.md", ROOT / "pitch" / "deck.md"):
+        if inject(target, blocks):
+            print("Updated the result tables in %s" % target.relative_to(ROOT).as_posix())
     for wallet, wallet_name in WALLETS:
         for platform, platform_name in PLATFORMS:
             t = totals(cards[(wallet, platform)])

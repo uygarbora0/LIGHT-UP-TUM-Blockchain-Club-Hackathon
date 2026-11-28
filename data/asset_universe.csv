@@ -8,7 +8,7 @@ rank,coingecko_id,symbol,name,market_cap_usd,counted_networks,network_note,sourc
 7,solana,SOL,Solana,41964409592,Solana,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
 8,tron,TRX,TRON,28525612274,Tron,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
 9,figure-heloc,FIGR_HELOC,Figure Heloc,27566462469,Provenance,Network assigned by the team; not confirmed from an issuer source.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
-10,hyperliquid,HYPE,Hyperliquid,14939795598,Hyperliquid,Network assigned by the team; not confirmed from an issuer source.,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
+10,hyperliquid,HYPE,Hyperliquid,14939795598,Hyperliquid,Network assigned by the team; not confirmed from an issuer source. HyperEVM counts as Hyperliquid (MATRIX.md change log).,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
 11,zcash,ZEC,Zcash,12279415462,Zcash,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
 12,dogecoin,DOGE,Dogecoin,8890096999,Dogecoin,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z
 13,monero,XMR,Monero,8381020873,Monero,,https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1,2026-11-28T12:42:48Z

@@ -328,3 +328,5 @@ Scoring rules and points are not changed after wallet results are known. Any lat
 | Date and time (CET) | Change | Reason |
 |---|---|---|
 | 2026-11-28 13:44 | Version 1.0-pilot fixed. | First version. |
+| 2026-11-28 14:00 | Clarification for N2, no change to points: for the asset HYPE, the network "Hyperliquid" includes HyperEVM. Applied to all three wallets. | The public sources name HyperEVM, not "Hyperliquid". Made after the public facts were collected and before any hands-on result was known. |
+| 2026-11-28 14:00 | Clarification for U5, no change to points: the language list in an app store is not treated as a complete list. "English only" in a store listing is NOT VERIFIED, not FEATURE ABSENT. Applied to all three wallets. | For one wallet the store listed English only while its official code repository ships a German translation. Made before any hands-on result was known. |
