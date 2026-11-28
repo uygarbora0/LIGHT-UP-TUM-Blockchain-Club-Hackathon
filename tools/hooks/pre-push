@@ -1,0 +1,7 @@
+#!/bin/sh
+# Blocks a push when the safety check finds something.
+# Turn it on once per clone:  git config core.hooksPath tools/hooks
+if command -v python >/dev/null 2>&1; then
+  exec python tools/prepush_check.py
+fi
+exec python3 tools/prepush_check.py

@@ -1,0 +1,9 @@
+# Secrets never belong in this repository
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
