@@ -22,6 +22,10 @@ style: |
   section table th, section table td { border:0; border-bottom:1px solid #2a2a2a; }
   section table th { border-bottom:2px solid #F2703A; }
   h1 strong { color:#F2703A; }
+  section.title h1 { font-size:80px; font-weight:600; line-height:1.08; margin:8px 0 22px; }
+  section.title h1 strong { font-weight:600; }
+  section.title .sub { font-size:28px; color:#f5f5f5; }
+  section.title blockquote { border:1px solid #F2703A; display:inline-block; font-size:20px; padding:12px 22px; margin-top:22px; }
   .cards.lg .card { font-size:30px; font-weight:600; text-align:center; padding:30px 20px; }
   .cards.lg .big { display:block; margin-bottom:10px; }
   .cards { margin:18px 0; }
@@ -48,15 +52,17 @@ style: |
 footer: 'ClaudesPlan · LIGHT UP × TUM Blockchain Club Hackathon · 28 Nov 2026 · not a security rating, not a recommendation'
 ---
 
-###### Opening
+<!-- _class: title -->
+<!-- _paginate: false -->
+<!-- _footer: 'Luka, Fırat, Uygar · LIGHT UP × TUM Blockchain Club · 28 Nov 2026' -->
 
-# Five minutes. No backup.
+###### Software Wallets · Focus B · Team ClaudesPlan
 
-<span class="big">~5 min</span>
+# Phantom: **5 minutes**<br>to first address
 
-> Phantom gave us a receiving address — and never asked us to back up.
+<span class="sub">One real iPhone setup, from our test log</span>
 
-<span class="small">MetaMask made us pass a word quiz first.</span>
+> Backup step during setup: **none**. The recovery phrase was only found later.
 
 ---
 
