@@ -22,6 +22,10 @@ style: |
   section table th, section table td { border:0; border-bottom:1px solid #2a2a2a; }
   section table th { border-bottom:2px solid #F2703A; }
   h1 strong { color:#F2703A; }
+  section.meme { padding:0; background:#000; align-items:center; justify-content:center; }
+  .memebox { position:relative; width:781px; height:640px; margin:0 auto; }
+  .memebox img { width:100%; height:100%; display:block; }
+  .memebox .cover { position:absolute; left:0; right:0; bottom:0; height:23%; background:linear-gradient(to bottom, rgba(8,8,8,0) 0, #080808 9%, #080808 100%); color:#fff; font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:138px; line-height:1; display:flex; align-items:center; justify-content:center; }
   section.title h1 { font-size:80px; font-weight:600; line-height:1.08; margin:8px 0 22px; }
   section.title h1 strong { font-weight:600; }
   section.title .sub { font-size:28px; color:#f5f5f5; }
@@ -150,3 +154,11 @@ footer: 'ClaudesPlan · LIGHT UP × TUM Blockchain Club Hackathon · 28 Nov 2026
 </div>
 
 <span class="small">Limits: empty wallets, clock-time estimates, one run each → next pilot adds a small balance and Android.</span>
+
+---
+
+<!-- _class: meme -->
+<!-- _paginate: false -->
+<!-- _footer: '' -->
+
+<div class="memebox"><img src="img/closing.webp" alt="Closing picture"><div class="cover">CLAUDE</div></div>
