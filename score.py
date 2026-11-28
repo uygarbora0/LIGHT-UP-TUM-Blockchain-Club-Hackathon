@@ -745,6 +745,28 @@ def observations_table(cards, logs, facts):
     return lines
 
 
+def minutes_table(logs):
+    """Hands-on minutes per wallet and platform, as the testers recorded them."""
+    lines = ["| Wallet | Mobile app: minutes | Chrome extension: minutes |", "|---|---:|---:|"]
+    recorded = []
+    for wallet, wallet_name in WALLETS:
+        cells = []
+        for platform, _name in PLATFORMS:
+            log = logs[(wallet, platform)]
+            value = None if log is None else log.get("total_minutes")
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                recorded.append(value)
+                cells.append(fmt(value))
+            else:
+                cells.append("[TODO — HUMAN OBSERVATION REQUIRED]")
+        lines.append("| %s | %s |" % (wallet_name, " | ".join(cells)))
+    if recorded:
+        lines.append("")
+        lines.append("Recorded: %d of 6 tests, %s minutes in total, %s minutes per test on average." % (
+            len(recorded), fmt(sum(recorded)), fmt(sum(recorded) / len(recorded))))
+    return lines
+
+
 MARKER = "<!-- score.py:%s:%s -->"
 
 
@@ -827,7 +849,7 @@ def main():
 
     print("Wrote results/results.md")
     blocks = {"overview": overview_table(cards), "compact": compact_table(cards),
-              "observations": observations_table(cards, logs, facts)}
+              "observations": observations_table(cards, logs, facts), "minutes": minutes_table(logs)}
     for target in (ROOT / "SUBMISSION.md", ROOT / "pitch" / "deck.md"):
         if inject(target, blocks):
             print("Updated the result tables in %s" % target.relative_to(ROOT).as_posix())
