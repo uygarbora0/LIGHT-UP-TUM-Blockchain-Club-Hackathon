@@ -863,17 +863,58 @@ def overview_table(cards):
     return lines
 
 
-def compact_table(cards):
-    """Small table for slides: one row per wallet, both platforms side by side."""
+def compact_table(cards, logs):
+    """Small table for slides. A scorecard without a hands-on log shows no numbers."""
     lines = ["| Wallet | Platform | Raw score | Adjusted | Evidence coverage |",
              "|---|---|---:|---:|---:|"]
     for wallet, wallet_name in WALLETS:
         for platform, label in platforms_of(wallet):
+            if logs[(wallet, platform)] is None:
+                lines.append("| %s | %s | hands-on test not in yet | - | - |" % (wallet_name, label))
+                continue
             t = totals(cards[(wallet, platform)])
-            lines.append("| %s | %s | %s / %s | %s | %.0f%% |" % (
+            lines.append("| %s | %s | %s of %s | %s | %.0f%% |" % (
                 wallet_name, label, fmt(t["earned"]), fmt(t["applicable"]),
                 "-" if t["adjusted"] is None else "%.1f" % t["adjusted"], t["coverage"]))
     return lines
+
+
+def pitch_lines(cards, logs):
+    """Sentences for the deck and the pitch script, always taken from the current results."""
+    tested = [(wallet, platform, label) for wallet, _n in WALLETS for platform, label in platforms_of(wallet)
+              if logs[(wallet, platform)] is not None]
+    blocks = {"topweak": ["- No hands-on test is in yet."], "limits": ["- No hands-on test is in yet."],
+              "effort": ["no hands-on time recorded yet"]}
+    if not tested:
+        return blocks
+    best = max(tested, key=lambda key: totals(cards[(key[0], key[1])])["earned"])
+    parts = cards[(best[0], best[1])]
+    t = totals(parts)
+    lost = []
+    for criterion, name, _maximum in CRITERIA:
+        ct = totals(by_criterion(parts, criterion))
+        if ct["verified"] and ct["earned"] < ct["verified"]:
+            lost.append((ct["verified"] - ct["earned"], criterion,
+                         "%s (%s of %s)" % (name if name.startswith("German") else name[0].lower() + name[1:],
+                                                   fmt(ct["earned"]), fmt(ct["verified"]))))
+    lost.sort(key=lambda item: (-item[0], item[1]))
+    weak = " and ".join(text for _lost, _criterion, text in lost[:2]) or "nothing we could check"
+    blocks["topweak"] = ["- **Highest raw score of the %d tested scorecards: %s, %s, %s of %s.** It still loses "
+                         "points on %s." % (len(tested), WALLET_NAME[best[0]], low(best[2]), fmt(t["earned"]),
+                                             fmt(t["applicable"]), weak)]
+    coverage = [(totals(cards[(wallet, platform)])["coverage"], WALLET_NAME[wallet], low(label))
+                for wallet, platform, label in tested]
+    lowest = min(coverage)
+    highest = max(coverage)
+    blocks["limits"] = ["- **Hands-on logs received: %d of 6.** Evidence coverage of the tested scorecards runs from "
+                        "%.0f%% (%s, %s) to %.0f%% (%s, %s). The rest is not verified." % (
+                            len(tested), lowest[0], lowest[1], lowest[2], highest[0], highest[1], highest[2])]
+    minutes = [logs[(wallet, platform)].get("total_minutes") for wallet, platform, _label in tested]
+    minutes = [value for value in minutes if isinstance(value, (int, float)) and not isinstance(value, bool)]
+    if minutes:
+        blocks["effort"] = ["about %s minutes on average (recorded for %d of 6 tests)" % (
+            fmt(sum(minutes) / len(minutes)), len(minutes))]
+    return blocks
 
 
 def observations_table(cards, logs, facts):
@@ -967,7 +1008,10 @@ def inject(path, blocks):
         if start in text and end in text:
             head, rest = text.split(start, 1)
             _old, tail = rest.split(end, 1)
-            text = head + start + "\n" + "\n".join(lines) + "\n" + end + tail
+            if "\n" in _old or not _old:
+                text = head + start + "\n" + "\n".join(lines) + "\n" + end + tail
+            else:
+                text = head + start + " " + " ".join(lines) + " " + end + tail
     if text != original:
         with open(path, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(text)
@@ -1045,17 +1089,12 @@ def main():
         handle.write(report)
 
     print("Wrote results/results.md")
-    blocks = {"overview": overview_table(cards), "compact": compact_table(cards),
+    blocks = {"overview": overview_table(cards), "compact": compact_table(cards, logs),
               "observations": observations_table(cards, logs, facts), "minutes": minutes_table(logs)}
-    if any(log is None for log in logs.values()):
-        missing = sum(1 for log in logs.values() if log is None)
-        deck_blocks = {"compact": ["**[PLACEHOLDER: results table. `python score.py` fills it in when all six "
-                                   "hands-on logs are present. Logs still missing: %d of 6.]**" % missing]}
-    else:
-        deck_blocks = blocks
-    for target, target_blocks in ((ROOT / "SUBMISSION.md", blocks), (ROOT / "pitch" / "deck.md", deck_blocks)):
-        if inject(target, target_blocks):
-            print("Updated the result tables in %s" % target.relative_to(ROOT).as_posix())
+    blocks.update(pitch_lines(cards, logs))
+    for target in (ROOT / "SUBMISSION.md", ROOT / "pitch" / "deck.md", ROOT / "pitch" / "PITCH_SCRIPT.md"):
+        if inject(target, blocks):
+            print("Updated the generated parts of %s" % target.relative_to(ROOT).as_posix())
     for wallet, wallet_name in WALLETS:
         for platform, platform_name in platforms_of(wallet):
             t = totals(cards[(wallet, platform)])

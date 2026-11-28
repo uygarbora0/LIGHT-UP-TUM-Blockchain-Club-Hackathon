@@ -13,20 +13,23 @@ style: |
   .small { font-size: 18px; color: #4a5a6a; }
   .box { background: #eef3f8; border-left: 6px solid #14324f; padding: 10px 18px; font-size: 22px; margin-top: 0.5em; }
   footer { font-size: 15px; color: #6b7785; }
+  section.dense { font-size: 21px; padding-top: 34px; }
+  section.dense h1 { font-size: 36px; margin-bottom: 0.2em; }
+  section.dense table { font-size: 18px; margin-top: 0.2em; }
+  section.dense td, section.dense th { padding: 3px 12px; }
+  section.dense .small { font-size: 16px; }
 footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-28 · not a security rating, not a recommendation"
 ---
-
-<!-- DRAFT. Every [PLACEHOLDER ...] must be replaced with a real result from the hands-on logs before this deck is exported. -->
 
 # One real setup, timed
 
 <div class="big">
 
-**[PLACEHOLDER: opening example. One real observation from a hands-on log, in the form "Wallet X, platform: minutes:seconds from install to the first receiving address. Backup: enforced / prompted / skippable."]**
+**Phantom, iPhone app:** about 5 minutes from install to the first receiving address. Backup step during setup: **none**. A 24-word recovery phrase exists. The tester only found it later, under Account.
 
 </div>
 
-<span class="small">Source: our hands-on log, 2026-11-28. A software wallet comparison, built from scratch. Team ClaudesPlan: Luka, Fırat, Uygar.</span>
+<span class="small">Source: hands-on log logs/phantom-mobile.md, 2026-11-28. Time from clock times, no stopwatch. A software wallet comparison, built from scratch. Team ClaudesPlan: Luka, Fırat, Uygar.</span>
 
 ---
 
@@ -57,17 +60,28 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 
 ---
 
-# Results: three wallets, two platforms, six scorecards
+<!-- _class: dense -->
+
+# Results: three wallets, two platforms
 
 <!-- score.py:compact:start -->
-**[PLACEHOLDER: results table. `python score.py` fills it in when all six hands-on logs are present. Logs still missing: 2 of 6.]**
+| Wallet | Platform | Raw score | Adjusted | Evidence coverage |
+|---|---|---:|---:|---:|
+| Coinbase Wallet | Mobile app | 48.75 of 97 | 66.8 | 75% |
+| Coinbase Wallet | Desktop browser (web app) | 33.25 of 100 | 71.5 | 46% |
+| MetaMask | Mobile app | hands-on test not in yet | - | - |
+| MetaMask | Chrome extension | 74.25 of 100 | 81.1 | 92% |
+| Phantom | Mobile app | 51 of 97 | 62.2 | 85% |
+| Phantom | Chrome extension | hands-on test not in yet | - | - |
 <!-- score.py:compact:end -->
 
-- **[PLACEHOLDER: key observation 1, from the logs, for example the fastest and slowest setup inside one platform]**
-- **[PLACEHOLDER: key observation 2, backup guidance: which wallets enforced, prompted or let the tester skip]**
-- **[PLACEHOLDER: key observation 3, one weakness of the highest-scoring scorecard]**
+- **Backup:** MetaMask in Chrome enforced it and quizzed the words. The login-based setups of Coinbase Wallet and Phantom on the iPhone showed no backup step.
+- **Receive lists** matched the official network pages for all 7 coins checked.
+<!-- score.py:topweak:start -->
+- **Highest raw score of the 4 tested scorecards: MetaMask, Chrome extension, 74.25 of 100.** It still loses points on time from download to first receiving address (4 of 10) and support in German (2.5 of 5).
+<!-- score.py:topweak:end -->
 
-<span class="small">Raw = points earned, unchecked items earn nothing. Coverage = share of points we could check. Adjusted = result on what we checked. Full evidence: results/results.md.</span>
+<span class="small">Raw: unchecked items earn nothing. Coverage: share of points checked. Adjusted: result on what was checked. Coinbase Wallet in the browser was tested as the web app, not the extension. Evidence: results/results.md.</span>
 
 ---
 
@@ -75,7 +89,7 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 
 - **The matrix** (MATRIX.md): criteria, time bands, points, evidence rules.
 - **The log form** and **one script**: `python score.py` turns logs and sources into the results page.
-- **Effort per wallet:** **[PLACEHOLDER: average hands-on minutes per test, from the logs]** per hands-on test, plus about 7 minutes of unattended fact collection and a source check by a person.
+- **Effort per wallet:** a hands-on test took <!-- score.py:effort:start --> about 7.5 minutes on average (recorded for 2 of 6 tests) <!-- score.py:effort:end -->, plus about 7 minutes of unattended fact collection and a source check by a person.
 - **Update triggers we found in today's sources:**
   - Phantom ended Monad and Sui support in August and September 2026.
   - Coinbase Wallet became "Base App" and then Coinbase Wallet again, and dropped Dogecoin and Litecoin.
@@ -89,7 +103,9 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 - **One tester per platform.** Fair inside a platform, not across platforms.
 - **Empty wallets.** Some fee screens would not open. Those results rest on the providers' help pages or stay "not verified".
 - **Not tested:** support response time, Android, security.
-- **[PLACEHOLDER: what stayed unverified, from the results: number of items and the lowest evidence coverage]**
+<!-- score.py:limits:start -->
+- **Hands-on logs received: 4 of 6.** Evidence coverage of the tested scorecards runs from 46% (Coinbase Wallet, desktop browser (web app)) to 92% (MetaMask, Chrome extension). The rest is not verified.
+<!-- score.py:limits:end -->
 
 ---
 
