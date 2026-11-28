@@ -34,15 +34,16 @@ OUT_FILE = ROOT / "results" / "results.md"
 MATRIX_VERSION = "1.0-pilot"
 WALLETS = [("coinbase-wallet", "Coinbase Wallet"), ("metamask", "MetaMask"), ("phantom", "Phantom")]
 # Every wallet has two scorecards: the mobile app and what was tested in the desktop browser.
-# For Coinbase Wallet the tester used the web app in the browser, not the Chrome extension.
-# The Chrome extension exists (Chrome Web Store) but was not tested.
+# Coinbase Wallet was first looked at as the web app in the browser. Those notes are an unscored reference.
 DESKTOP = {
-    "coinbase-wallet": ("webapp", "Desktop browser (web app)"),
+    "coinbase-wallet": ("extension", "Chrome extension"),
     "metamask": ("extension", "Chrome extension"),
     "phantom": ("extension", "Chrome extension"),
 }
-NOT_TESTED_NOTE = ("Coinbase Wallet was tested in the desktop browser as the web app. Its Chrome extension exists "
-                   "in the Chrome Web Store but was not tested.")
+# Logs that are kept for reference only and never scored: (wallet, file key, label).
+REFERENCE_LOGS = [("coinbase-wallet", "webapp", "Coinbase Wallet as the web app in the desktop browser")]
+REFERENCE_NOTE = ("Before the Chrome extension, Coinbase Wallet was looked at as the web app in the desktop "
+                  "browser. Those notes are kept as an unscored reference (logs/coinbase-wallet-webapp.md).")
 
 
 def platforms_of(wallet):
@@ -573,7 +574,7 @@ def adjusted_text(t):
 
 # ---------------------------------------------------------------- report
 
-def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
+def build_report(cards, logs, problems, facts, assets, conflicts, agreed, references):
     out = []
     add = out.append
 
@@ -586,7 +587,7 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
     add("- Test date and access date of all sources: 2026-11-28")
     add("- Three wallets, each on two platforms: the iPhone app and the desktop browser. Every wallet and "
         "platform has its own scorecard. The two are never merged into one number.")
-    add("- %s" % NOT_TESTED_NOTE)
+    add("- %s" % REFERENCE_NOTE)
     add("")
     add("**This is not a security rating and not a recommendation.** A higher score means a wallet did better "
         "on these usability, network, fee and support criteria. It does not mean the wallet is safer or better "
@@ -611,15 +612,12 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
     add("")
 
     add("## 2. Criterion by criterion")
-    for slot, slot_name in ((0, "Mobile app"), (1, "Desktop browser")):
+    for slot, slot_name in ((0, "Mobile app"), (1, "Chrome extension")):
         add("")
         add("### %s" % slot_name)
         add("")
-        if slot == 1:
-            add(NOT_TESTED_NOTE)
-            add("")
-        heads = [name if slot == 0 else "%s, %s" % (name, low(platforms_of(wallet)[1][1]))
-                 for wallet, name in WALLETS]
+        heads = [name if platforms_of(wallet)[slot][1] == slot_name
+                 else "%s, %s" % (name, low(platforms_of(wallet)[slot][1])) for wallet, name in WALLETS]
         add("| Criterion | Max. | %s |" % " | ".join(heads))
         add("|---|---:|%s" % ("---|" * len(WALLETS)))
         for criterion, name, maximum in CRITERIA:
@@ -810,7 +808,15 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
 
     add("## 7. Out of scope and not scored")
     add("")
-    add("- %s" % NOT_TESTED_NOTE)
+    for label, name, reference in references:
+        bits = []
+        scored = reference.get("scored") or {}
+        for field, title in (("ui_clarity", "interface"), ("in_app_help", "help"), ("german_ui", "German")):
+            if scored.get(field) is not None:
+                bits.append("%s: %s" % (title, words(scored[field])))
+        bits.extend(cell(text) for text in reference.get("other_observations") or [])
+        bits.extend(cell(text) for text in reference.get("out_of_scope") or [])
+        add("- Reference, not scored: %s ([notes](../logs/%s.md)). %s" % (label, name, " · ".join(bits)))
     for wallet, wallet_name in WALLETS:
         for platform, platform_name in platforms_of(wallet):
             log = logs[(wallet, platform)]
@@ -853,8 +859,8 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
         "are scored at the slowest time those allow. %d of 6 setup times are not scored at all." % unscored_times)
     add("- The route rule (score the route the wallet offers first) leaves backup results unverified where the "
         "tester ran a different route, and two extension logs do not say which route was offered first.")
-    add("- Coinbase Wallet in the desktop browser was checked only as the web app and only in part. Its Chrome "
-        "extension was not tested.")
+    add("- For the Coinbase Wallet Chrome extension the setup time was not measured. Its log arrived after the "
+        "other five.")
     add("- One tester per platform. Results inside a platform are comparable; results across platforms are not.")
     add("- Each tester set up three wallets in a row. Later setups can be faster because of practice. "
         "The order is in each log.")
@@ -1011,7 +1017,7 @@ def observations_table(cards, logs, facts):
 
 def minutes_table(logs):
     """Hands-on minutes per wallet and platform, as the testers recorded them."""
-    lines = ["| Wallet | Mobile app: minutes | Desktop browser: minutes |", "|---|---:|---:|"]
+    lines = ["| Wallet | Mobile app: minutes | Chrome extension: minutes |", "|---|---:|---:|"]
     recorded = []
     for wallet, wallet_name in WALLETS:
         cells = []
@@ -1142,7 +1148,17 @@ def main():
         print("Cannot score: %s" % error, file=sys.stderr)
         return 1
 
-    report = build_report(cards, logs, problems, facts, assets, conflicts, agreed)
+    references = []
+    for _wallet, key, label in REFERENCE_LOGS:
+        name = "%s-%s" % (_wallet, key)
+        path = LOG_DIR / (name + ".json")
+        if path.exists():
+            try:
+                references.append((label, name, json.loads(path.read_text(encoding="utf-8"))))
+            except ValueError as error:
+                print("Cannot score: logs/%s.json is not valid JSON: %s" % (name, error), file=sys.stderr)
+                return 1
+    report = build_report(cards, logs, problems, facts, assets, conflicts, agreed, references)
     OUT_FILE.parent.mkdir(exist_ok=True)
     with open(OUT_FILE, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(report)

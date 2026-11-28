@@ -1,22 +1,22 @@
-# Hands-on test log: Coinbase Wallet, desktop browser (web app, not the Chrome extension)
+# Hands-on test log: Coinbase Wallet, web app in the desktop browser (unscored reference; the Chrome extension has its own log)
 
 **Never write seed words, keys, PINs or full addresses here.**
 
 One log per wallet and platform, in the format of LIGHT UP's hands-on test log. It contains only what the tester saw. This file is generated from its twin `.json` file by `python tools/render_logs.py`.
 
-Software Wallets (Track 2) · Coinbase Wallet · 2026-11-28 · MacBook Pro M4 Pro, macOS Sequoia 15.7.4 · desktop browser (web app, not the Chrome extension)
+Software Wallets (Track 2) · Coinbase Wallet · 2026-11-28 · MacBook Pro M4 Pro, macOS Sequoia 15.7.4 · web app in the desktop browser (unscored reference; the Chrome extension has its own log)
 
 | Field | Entry |
 |---|---|
 | Tester | desktop browser tester (the same person as the extension tester) |
 | Browser and version | Chrome (version not recorded) |
 | App or extension version | web app in the browser, no version number |
-| Exact product name in the store | Coinbase Wallet web app. Not the Chrome extension: the extension exists in the Chrome Web Store but was not tested. |
+| Exact product name in the store | Coinbase Wallet web app. The Chrome extension was tested separately (logs/coinbase-wallet-extension.md). |
 | Order of testing today (1st, 2nd, 3rd) | [TODO — HUMAN OBSERVATION REQUIRED] |
 | Start and end time of the whole test | [TODO — HUMAN OBSERVATION REQUIRED] to [TODO — HUMAN OBSERVATION REQUIRED] |
 | Total minutes for this wallet | [TODO — HUMAN OBSERVATION REQUIRED] |
 
-How this log was entered: Coinbase Wallet was tested in the desktop browser as the web app, not as the Chrome extension. Only fresh observations of the web app are recorded. The time to the first address, the way the wallet was created and the backup were carried over from a test of the Coinbase exchange website and do not count for this product, so they are left open (NOT VERIFIED).
+How this log was entered: UNSCORED REFERENCE. Before the Chrome extension was tested, Coinbase Wallet was looked at as the web app in the desktop browser. Only fresh observations of the web app are recorded here. Nothing in this file is scored: the scorecard for the desktop is the Chrome extension.
 
 ## Steps
 
@@ -76,7 +76,7 @@ An observation. It comes before what the provider's website says.
 
 ## Out of scope (not scored)
 
-- Reference, not scored: setup time, wallet creation and backup were observed on the Coinbase exchange website, not in the wallet web app. They are not used for this scorecard and stay NOT VERIFIED.
+- Setup time, wallet creation and backup were observed on the Coinbase exchange website, not in the wallet web app, and are not recorded here.
 
 ## Other observations (not scored)
 

@@ -1,0 +1,67 @@
+{
+  "form_version": "1.0",
+  "track": "Software Wallets (Track 2)",
+  "wallet": "coinbase-wallet",
+  "platform": "extension",
+  "tester": "extension tester",
+  "date": "2026-11-28",
+  "device_os": "MacBook Pro M4 Pro, macOS Sequoia 15.7.4",
+  "browser_version": "Chrome (version not recorded)",
+  "app_version": null,
+  "store_product_name": null,
+  "test_order": 1,
+  "start_time": null,
+  "end_time": null,
+  "total_minutes": null,
+  "entry_source": "From the tester's log of the Chrome extension, which arrived after the other five. The time to the first address, the start and end time, the total minutes and the interruptions had been carried over from the tester's earlier test of the Coinbase exchange website. They do not count for this product and are left open (NOT VERIFIED).",
+  "steps": [
+    {"step": "Download", "minutes": null, "observation": null, "stuck": null},
+    {"step": "Installation", "minutes": null, "observation": null, "stuck": null},
+    {"step": "Wallet creation", "minutes": null, "observation": "Created with a Google sign-in. Then a 12-word recovery phrase was given to write down.", "stuck": null},
+    {"step": "Backup guidance", "minutes": null, "observation": "Backup was enforced and could not be skipped. Only the 12-word phrase was offered; it was written down by hand. Check: the wallet asked for the first word, the last word, and to confirm the randomized order of the words.", "stuck": null},
+    {"step": "First receiving address", "minutes": null, "observation": "Time not measured for this product. Receive list: Ethereum, Solana, Bitcoin, Dogecoin, Litecoin. Not seen: XRP, XLM.", "stuck": null},
+    {"step": "Finding the sending fee display", "minutes": null, "observation": "Blocked: empty wallet. The wallet says funds are needed to proceed. The network fee could not be seen either.", "stuck": null},
+    {"step": "Finding the swap fee", "minutes": null, "observation": "Blocked: empty wallet.", "stuck": null},
+    {"step": "Switching the interface to German", "minutes": null, "observation": "The tester could not find a language option.", "stuck": "Changing the language."},
+    {"step": "Finding customer support", "minutes": null, "observation": "2 clicks to the help section. Support channels beyond the help section were not noted.", "stuck": null}
+  ],
+  "scored": {
+    "time_to_address_seconds": null,
+    "time_estimate_max_seconds": null,
+    "time_estimate_note": null,
+    "backup_seconds": null,
+    "interruptions": null,
+    "onboarding_method": "email_or_social_login",
+    "backup_guidance": "enforced",
+    "backup_skip_offered": "no",
+    "backup_verification": "yes",
+    "ui_clarity": "clear",
+    "send_fee_display": "blocked_empty_wallet",
+    "custom_fee": "blocked_empty_wallet",
+    "swap_fee_display": "blocked_empty_wallet",
+    "german_ui": "not_found_by_tester",
+    "german_how": "Looked for a language option, could not find one.",
+    "in_app_help": "found_3_or_fewer",
+    "help_steps": 2,
+    "receive_list": {"BTC": "yes", "ETH": "yes", "SOL": "yes", "XRP": "no", "XLM": "no", "DOGE": "yes", "LTC": "yes"}
+  },
+  "noted": {
+    "backup_options_offered": "manual_words",
+    "backup_option_pushed": null,
+    "backup_method_used": "manual_words"
+  },
+  "other_observations": [
+    "The wallet was created with a Google sign-in and then gave a 12-word recovery phrase to write down. The log does not say whether another way to create the wallet was offered first. The scorecard is scored on the route the tester ran.",
+    "Mobile app and extension differ: the extension's Receive list still offers Dogecoin and Litecoin. The official page says the app dropped them on 15 August 2026, and the official article on unsupported assets says that change \"only affects the Coinbase Wallet app\". The observation and the official pages fit together.",
+    "Bitcoin is offered under Receive in the extension. The official network page names Bitcoin for the mobile app only, so for the extension this rests on the observation."
+  ],
+  "out_of_scope": [
+    "Reference, not scored: the time to the first address, the start and end time, the total minutes and the interruptions were carried over from the tester's earlier test of the Coinbase exchange website. The exchange is a different product. They are not used for this scorecard and stay NOT VERIFIED."
+  ],
+  "impression": {
+    "worked_well": "Opening an account.",
+    "beginner_struggle": "Changing the language.",
+    "problems": "Got stuck at changing the language.",
+    "could_not_test": "Sending, because the wallet had no balance. Network fee and swap costs for the same reason. Setup time: not measured for this product."
+  }
+}

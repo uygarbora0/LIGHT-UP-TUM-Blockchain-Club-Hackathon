@@ -53,11 +53,11 @@ The rule was: people test, agents collect. Every result is an observation, a pub
 ## Slide 4 · Results · 1:05
 
 **Say:**
-"Three wallets, on the iPhone and in the desktop browser: six scorecards. Five are full hands-on tests. One is partial, because Coinbase Wallet in the browser was only checked as the web app.
+"Three wallets, each on the iPhone and as a Chrome extension: six hands-on tests, six scorecards.
 
 Each scorecard has three numbers: the raw score, where anything unchecked earns nothing; the evidence coverage; and the adjusted score, how the wallet did on what we checked. We show all three, because the adjusted score alone can flatter a wallet we know little about.
 
-The login-based setups, Coinbase Wallet on the iPhone and Phantom on both platforms, showed no backup step. MetaMask in Chrome enforced the backup and quizzed the words.
+The Chrome extensions of MetaMask and Coinbase Wallet enforced the backup and checked the words. Coinbase Wallet and Phantom on the iPhone, and Phantom in Chrome, showed no backup step. And the Coinbase Wallet extension still offers Dogecoin and Litecoin, which the app dropped in August.
 
 <!-- score.py:say_top:start -->
 The highest raw score is MetaMask, Chrome extension, with 74.25 of 100. It still loses points on setup time and support in German.
@@ -85,7 +85,7 @@ And we found real reasons to re-check. Phantom ended support for two networks in
 ## Slide 6 · Limits · 0:35
 
 **Say:**
-"Three wallets, one run each: an example, not an average. Our testers noted clock times, not stopwatch readings. <!-- score.py:times:start --> 3 of 6 setup times are scored, all as estimates. 3 are not scored at all. <!-- score.py:times:end --> One tester per platform, so times compare inside a platform only. The wallets were empty, so no tester saw a fee screen. For Coinbase Wallet in the browser we checked only the web app, not the extension. <!-- score.py:say_coverage:start --> Evidence coverage runs from 46 to 94 percent. <!-- score.py:say_coverage:end --> Not tested: support response time, Android, security."
+"Three wallets, one run each: an example, not an average. Our testers noted clock times, not stopwatch readings. <!-- score.py:times:start --> 3 of 6 setup times are scored, all as estimates. 3 are not scored at all. <!-- score.py:times:end --> One tester per platform, so times compare inside a platform only. The wallets were empty, so no tester saw a fee screen. For the Coinbase Wallet extension, the setup time was not measured. <!-- score.py:say_coverage:start --> Evidence coverage runs from 58 to 94 percent. <!-- score.py:say_coverage:end --> Not tested: support response time, Android, security."
 
 **Key message:** We say what we do not know.
 

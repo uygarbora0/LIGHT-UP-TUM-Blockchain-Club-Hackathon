@@ -19,7 +19,7 @@ LOG_DIR = ROOT / "logs"
 TODO = "[TODO — HUMAN OBSERVATION REQUIRED]"
 WALLET_NAME = {"coinbase-wallet": "Coinbase Wallet", "metamask": "MetaMask", "phantom": "Phantom"}
 PLATFORM_NAME = {"mobile": "mobile app", "extension": "Chrome browser extension",
-                 "webapp": "desktop browser (web app, not the Chrome extension)"}
+                 "webapp": "web app in the desktop browser (unscored reference; the Chrome extension has its own log)"}
 
 ANSWERS = [
     ("time_to_address_seconds", "Time from install tap to first receiving address"),

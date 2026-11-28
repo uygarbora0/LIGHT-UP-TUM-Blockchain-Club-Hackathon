@@ -8,12 +8,12 @@
   "device_os": "MacBook Pro M4 Pro, macOS Sequoia 15.7.4",
   "browser_version": "Chrome (version not recorded)",
   "app_version": "web app in the browser, no version number",
-  "store_product_name": "Coinbase Wallet web app. Not the Chrome extension: the extension exists in the Chrome Web Store but was not tested.",
+  "store_product_name": "Coinbase Wallet web app. The Chrome extension was tested separately (logs/coinbase-wallet-extension.md).",
   "test_order": null,
   "start_time": null,
   "end_time": null,
   "total_minutes": null,
-  "entry_source": "Coinbase Wallet was tested in the desktop browser as the web app, not as the Chrome extension. Only fresh observations of the web app are recorded. The time to the first address, the way the wallet was created and the backup were carried over from a test of the Coinbase exchange website and do not count for this product, so they are left open (NOT VERIFIED).",
+  "entry_source": "UNSCORED REFERENCE. Before the Chrome extension was tested, Coinbase Wallet was looked at as the web app in the desktop browser. Only fresh observations of the web app are recorded here. Nothing in this file is scored: the scorecard for the desktop is the Chrome extension.",
   "steps": [
     {
       "step": "Download",
@@ -114,6 +114,6 @@
     "could_not_test": "Sending fee, network fee and swap costs: blocked by the empty wallet. Setup time, wallet creation and backup: not tested freshly for this product."
   },
   "out_of_scope": [
-    "Reference, not scored: setup time, wallet creation and backup were observed on the Coinbase exchange website, not in the wallet web app. They are not used for this scorecard and stay NOT VERIFIED."
+    "Setup time, wallet creation and backup were observed on the Coinbase exchange website, not in the wallet web app, and are not recorded here."
   ]
 }

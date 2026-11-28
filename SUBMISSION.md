@@ -2,11 +2,11 @@
 
 **Team name:** ClaudesPlan (Luka, Fırat, Uygar) · **Track:** Software Wallets (Track 2) · **Chosen topic:** Focus B, usability, features and pilot · **Test date:** 2026-11-28 · **Matrix version:** software wallet matrix 1.0-pilot ([MATRIX.md](MATRIX.md)), built from the LIGHT UP hardware wallet matrix in [brief/matrices/hardware-wallet.md](brief/matrices/hardware-wallet.md) · **Category and criteria you worked on:** usability (U1 to U6), networks and coins (N1, N2), fees for sending and swapping (F1 to F3), support (S1 to S4) · **AI tools used:** Claude Code, for collecting public facts, writing the scoring script and editing. All hands-on tests were done by people.
 
-**In one paragraph.** LIGHT UP has no software wallet comparison yet. We wrote a 100-point matrix for the part a beginner meets first: getting started, what the wallet supports, how clearly it shows costs, and where to get help. We tried it on Coinbase Wallet, MetaMask and Phantom, each on the iPhone app and in the desktop browser. That gives six scorecards. In the browser, MetaMask and Phantom were tested as Chrome extensions. Coinbase Wallet was tested as its web app; its Chrome extension exists but was not tested. Every rating is marked as a tester's observation or a public fact with source and date, and a small script calculates the scores, so no number is typed in by hand. This is not a security rating and not a recommendation.
+**In one paragraph.** LIGHT UP has no software wallet comparison yet. We wrote a 100-point matrix for the part a beginner meets first: getting started, what the wallet supports, how clearly it shows costs, and where to get help. We tried it on Coinbase Wallet, MetaMask and Phantom, each on the iPhone app and as a Chrome extension. That gives six scorecards. Every rating is marked as a tester's observation or a public fact with source and date, and a small script calculates the scores, so no number is typed in by hand. This is not a security rating and not a recommendation.
 
 **Scope.** Of the four items under "What to submit" in the track brief, items 2 and 3 apply to Focus B and are answered here. Item 1 (scope, inclusion rules and provider list, Focus C) and item 4 (explanation texts tested on a peer, Focus A) were not part of our topic and were not done. The three wallets were chosen by the team for the pilot. They are not the result of inclusion rules.
 
-**What was actually tested.** Five full hands-on tests: Coinbase Wallet on the iPhone, and MetaMask and Phantom each on the iPhone and as a Chrome extension. The sixth scorecard, Coinbase Wallet in the desktop browser, is a partial check of the web app; the Chrome extension of Coinbase Wallet was not tested. Two references to the Coinbase exchange (its app and its website) came up during testing. The exchange is a different product, and nothing from it is scored.
+**What was actually tested.** Six hands-on tests: Coinbase Wallet, MetaMask and Phantom, each on the iPhone and as a Chrome extension. Five of the six logs note a setup time; for the Coinbase Wallet extension it was not measured. Before the extension, Coinbase Wallet was also looked at as a web app in the browser; those notes are an unscored reference. Two references to the Coinbase exchange (its app and its website) came up during testing. The exchange is a different product, and nothing from it is scored.
 
 ## Proposed change
 
@@ -41,8 +41,8 @@ Every data point also carries one evidence type: OBSERVATION (a tester saw it, i
 | Product and version | Evidence and date | Observation | Result | Limitation |
 |---|---|---|---|---|
 | Coinbase Wallet, mobile app, version 30.22.4 | Hands-on log [logs/coinbase-wallet-mobile.md](logs/coinbase-wallet-mobile.md), 2026-11-28 | first receiving address after time not recorded; backup: none; backup checked: not applicable; interface: not recorded; sending fee: not recorded; swap costs: blocked empty wallet; German: partly; help: found more or website | Raw 48.75 of 97 · adjusted 66.8 · coverage 75% | 5 items not verified (24 points). One timed run, one tester. |
-| Coinbase Wallet, desktop browser (web app), version web app in the browser, no version number | Hands-on log [logs/coinbase-wallet-webapp.md](logs/coinbase-wallet-webapp.md), 2026-11-28 | first receiving address after time not recorded; backup: not recorded; backup checked: not recorded; interface: acceptable; sending fee: blocked empty wallet; swap costs: blocked empty wallet; German: not found by tester; help: found more or website | Raw 33.25 of 100 · adjusted 71.5 (not reliable: low coverage) · coverage 46% | 18 items not verified (53.5 points). One timed run, one tester. |
-| Coinbase Wallet, public facts | 47 facts from 14 official pages, opened 2026-11-28 ([data/public_facts.csv](data/public_facts.csv)) | mobile app: 12 built-in networks, 10 of 20 top assets covered; desktop browser (web app): 11 built-in networks, 9 of 20 top assets covered | Feeds criteria U5, U6, N1, N2, F1 to F3, S1 to S3 | 17 facts could not be verified |
+| Coinbase Wallet, Chrome extension, version not recorded | Hands-on log [logs/coinbase-wallet-extension.md](logs/coinbase-wallet-extension.md), 2026-11-28 | first receiving address after time not recorded; backup: enforced; backup checked: yes; interface: clear; sending fee: blocked empty wallet; swap costs: blocked empty wallet; German: not found by tester; help: found 3 or fewer | Raw 48.75 of 100 · adjusted 84.8 (not reliable: low coverage) · coverage 58% | 14 items not verified (42.5 points). One timed run, one tester. |
+| Coinbase Wallet, public facts | 47 facts from 14 official pages, opened 2026-11-28 ([data/public_facts.csv](data/public_facts.csv)) | mobile app: 12 built-in networks, 10 of 20 top assets covered; Chrome extension: 11 built-in networks, 11 of 20 top assets covered | Feeds criteria U5, U6, N1, N2, F1 to F3, S1 to S3 | 17 facts could not be verified |
 | MetaMask, mobile app, version 8.21.0 | Hands-on log [logs/metamask-mobile.md](logs/metamask-mobile.md), 2026-11-28 | first receiving address after time not recorded; backup: not recorded; backup checked: not recorded; interface: clear; sending fee: blocked empty wallet; swap costs: blocked empty wallet; German: full; help: found more or website | Raw 62.75 of 100 · adjusted 87.8 · coverage 72% | 9 items not verified (28.5 points). One timed run, one tester. |
 | MetaMask, Chrome extension, version not recorded | Hands-on log [logs/metamask-extension.md](logs/metamask-extension.md), 2026-11-28 | first receiving address after about 10 min (clock times 14:50 to 15:00, no stopwatch) (estimate); backup: enforced; backup checked: yes; interface: clear; sending fee: not recorded; swap costs: not recorded; German: not found by tester; help: found more or website | Raw 74.25 of 100 · adjusted 81.1 · coverage 92% | 6 items not verified (8.5 points). One timed run, one tester. |
 | MetaMask, public facts | 53 facts from 18 official pages, opened 2026-11-28 ([data/public_facts.csv](data/public_facts.csv)) | mobile app: 20 built-in networks, 13 of 20 top assets covered; Chrome extension: 20 built-in networks, 13 of 20 top assets covered | Feeds criteria U5, U6, N1, N2, F1 to F3, S1 to S3 | 7 facts could not be verified |
@@ -57,8 +57,8 @@ Details for every criterion, with the evidence behind each number: [results/resu
 
 | Not completed | Why | Evidence missing | Effect on the result |
 |---|---|---|---|
-| No setup time was taken with a stopwatch reading that could be scored. | The testers noted clock times. One stopwatch-style time ("about 3:00") sits exactly on a band edge and the exact reading was not passed on. | Exact minutes and seconds for all six setups. | Three setup times are scored as estimates at the slowest possible time. Three are NOT VERIFIED. Times in this pilot are examples, not measurements. |
-| Coinbase Wallet's Chrome extension was not tested. | The tester used the web app in the browser. | A hands-on log for the extension. | The sixth scorecard is a partial check of the web app with low evidence coverage. Its adjusted score is marked as not reliable. |
+| No setup time was taken with a stopwatch reading that could be scored. | The testers noted clock times. One stopwatch-style time ("about 3:00") sits exactly on a band edge and the exact reading was not passed on. | Exact minutes and seconds for all six setups. | Three setup times are scored as estimates at the slowest possible time. Three are NOT VERIFIED (Coinbase Wallet on both platforms, MetaMask on the iPhone). Times in this pilot are examples, not measurements. |
+| For the Coinbase Wallet Chrome extension, the setup time was not measured. | The tester's time came from an earlier test of the Coinbase exchange website, which is a different product. The extension log arrived after the other five. | Minutes and seconds from "Add to Chrome" to the first receiving address. | U1 of that scorecard is NOT VERIFIED (10 points). |
 | No tester saw a fee screen. | The wallets were new and empty, as the brief requires. | What the sending and swap screens show before confirming. | Fee results rest on the providers' help pages (labelled PUBLIC FACT) or are NOT VERIFIED. |
 | On the MetaMask iPhone app, the route the wallet offers first (social login) was not run under test conditions. | The tester timed the recovery-phrase route. | Setup time, backup guidance and backup check on the social login. | 20 points of that scorecard are NOT VERIFIED. The recovery-phrase route is shown as an unscored observation. |
 | Two logs are incomplete: the Coinbase Wallet iPhone log was entered from the tester's notes, and the Phantom iPhone log text ended after the fee screens. | The full texts did not reach the scoring before testing closed. | Interface rating and some details for both; German and steps to help for Phantom. | Those items are NOT VERIFIED and lower the evidence coverage of the two scorecards. |
@@ -75,10 +75,12 @@ The full list of open items per log is in [results/results.md, section 8](result
 - Second route, not scored: A second wallet was created with a recovery phrase (under "More Options"). On that route the backup was enforced, the iCloud backup was pushed over writing the words down, it was confirmed with a password, and there was no word quiz.
 - What a beginner would struggle with, in the tester's words: Exchange and wallet are easy to confuse: the tester first opened a Coinbase exchange account with an ID and tax ID check (about 14 minutes) before reaching the wallet. The store name "Trade to Win" does not say wallet first. The recovery phrase is hidden under "More Options". With e-mail login it is unclear who holds the keys. The app is strongly focused on trading: perpetuals with up to 40x, predictions, meme coins. German is only partly translated. Help only links out to help.coinbase.com.
 
-**Coinbase Wallet, desktop browser (web app)** ([log](logs/coinbase-wallet-webapp.md))
+**Coinbase Wallet, Chrome extension** ([log](logs/coinbase-wallet-extension.md))
 
-- There is no dedicated Receive tab, so the list of coins offered under Receive could not be recorded.
-- The start area is an Explore section with meme coins and tokenized stocks.
+- The wallet was created with a Google sign-in and then gave a 12-word recovery phrase to write down. The log does not say whether another way to create the wallet was offered first. The scorecard is scored on the route the tester ran.
+- Mobile app and extension differ: the extension's Receive list still offers Dogecoin and Litecoin. The official page says the app dropped them on 15 August 2026, and the official article on unsupported assets says that change "only affects the Coinbase Wallet app". The observation and the official pages fit together.
+- Bitcoin is offered under Receive in the extension. The official network page names Bitcoin for the mobile app only, so for the extension this rests on the observation.
+- What a beginner would struggle with, in the tester's words: Changing the language.
 
 **MetaMask, mobile app** ([log](logs/metamask-mobile.md))
 
@@ -123,7 +125,7 @@ The full list of open items per log is in [results/results.md, section 8](result
 | Wallet | Platform | Raw score | Coverage-adjusted score | Evidence coverage | Usability | Networks and coins | Fees | Support |
 |---|---|---:|---:|---:|---|---|---|---|
 | Coinbase Wallet | Mobile app | 48.75 of 97 | 66.8 | 75% | 5.5 of 17 checked | 13.75 of 20 checked | 17 of 19 checked | 12.5 of 17 checked |
-| Coinbase Wallet | Desktop browser (web app) | 33.25 of 100 | 71.5 (not reliable: low coverage) | 46% | 5.5 of 10 checked | 13.25 of 15.5 checked | 2 of 4 checked | 12.5 of 17 checked |
+| Coinbase Wallet | Chrome extension | 48.75 of 100 | 84.8 (not reliable: low coverage) | 58% | 18 of 20 checked | 14.25 of 16.5 checked | 2 of 4 checked | 14.5 of 17 checked |
 | MetaMask | Mobile app | 62.75 of 100 | 87.8 | 72% | 14 of 15 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
 | MetaMask | Chrome extension | 74.25 of 100 | 81.1 | 92% | 25.5 of 35 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
 | Phantom | Mobile app | 51 of 97 | 62.2 | 85% | 9 of 22 checked | 13 of 20 checked | 20 of 25 checked | 9 of 15 checked |
@@ -148,7 +150,7 @@ The full list of open items per log is in [results/results.md, section 8](result
   - Hands-on test, per wallet and platform, as recorded by the testers:
 
 <!-- score.py:minutes:start -->
-| Wallet | Mobile app: minutes | Desktop browser: minutes |
+| Wallet | Mobile app: minutes | Chrome extension: minutes |
 |---|---:|---:|
 | Coinbase Wallet | not recorded | not recorded |
 | MetaMask | 5 | 10 |

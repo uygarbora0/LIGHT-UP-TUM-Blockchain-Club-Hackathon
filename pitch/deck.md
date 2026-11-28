@@ -68,20 +68,20 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 | Wallet | Platform | Raw score | Adjusted | Evidence coverage |
 |---|---|---:|---:|---:|
 | Coinbase Wallet | Mobile app | 48.75 of 97 | 66.8 | 75% |
-| Coinbase Wallet | Desktop browser (web app) | 33.25 of 100 | 71.5 | 46% |
+| Coinbase Wallet | Chrome extension | 48.75 of 100 | 84.8 | 58% |
 | MetaMask | Mobile app | 62.75 of 100 | 87.8 | 72% |
 | MetaMask | Chrome extension | 74.25 of 100 | 81.1 | 92% |
 | Phantom | Mobile app | 51 of 97 | 62.2 | 85% |
 | Phantom | Chrome extension | 58.5 of 97 | 64.3 | 94% |
 <!-- score.py:compact:end -->
 
-- **Backup:** MetaMask in Chrome enforced it and quizzed the words. The login-based setups (Coinbase Wallet on the iPhone, Phantom on the iPhone and in Chrome) showed no backup step.
-- **Receive lists** matched the official network pages for all 7 coins checked.
+- **Backup:** the Chrome extensions of MetaMask and Coinbase Wallet enforced it and checked the words. Coinbase Wallet and Phantom on the iPhone, and Phantom in Chrome, showed no backup step.
+- **Receive lists** matched the official pages in 5 of 6 tests. The Coinbase Wallet extension still offers Dogecoin and Litecoin, which the app dropped in August.
 <!-- score.py:topweak:start -->
 - **Highest raw score of the 6 tested scorecards: MetaMask, Chrome extension, 74.25 of 100.** It still loses points on time from download to first receiving address (4 of 10) and support in German (2.5 of 5).
 <!-- score.py:topweak:end -->
 
-<span class="small">Raw: unchecked items earn nothing. Coverage: share of points checked. Adjusted: result on what was checked. Coinbase Wallet in the browser was tested as the web app, not the extension. Evidence: results/results.md.</span>
+<span class="small">Raw: unchecked items earn nothing. Coverage: share of points checked. Adjusted: result on what was checked. Evidence: results/results.md.</span>
 
 ---
 
@@ -105,10 +105,10 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 - **Clock times, not a stopwatch.** Estimates are scored at the slowest time the clock times allow. <!-- score.py:times:start --> 3 of 6 setup times are scored, all as estimates. 3 are not scored at all. <!-- score.py:times:end -->
 - **One tester per platform.** Fair inside a platform, not across platforms.
 - **Empty wallets: no tester saw a fee screen.** Fee results rest on the providers' help pages or stay "not verified".
-- **Coinbase Wallet in the browser:** only the web app, and only in part. Its Chrome extension was not tested.
+- **Coinbase Wallet extension:** tested, but its setup time was not measured.
 - **Not tested:** support response time, Android, security.
 <!-- score.py:limits:start -->
-- **Hands-on logs received: 6 of 6.** Evidence coverage of the tested scorecards runs from 46% (Coinbase Wallet, desktop browser (web app)) to 94% (Phantom, Chrome extension). The rest is not verified.
+- **Hands-on logs received: 6 of 6.** Evidence coverage of the tested scorecards runs from 58% (Coinbase Wallet, Chrome extension) to 94% (Phantom, Chrome extension). The rest is not verified.
 <!-- score.py:limits:end -->
 
 ---
