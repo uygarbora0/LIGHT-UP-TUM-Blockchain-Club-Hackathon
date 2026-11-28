@@ -327,4 +327,4 @@ Scoring rules and points are not changed after wallet results are known. Any lat
 
 | Date and time (CET) | Change | Reason |
 |---|---|---|
-| 2026-11-28 13:50 | Version 1.0-pilot fixed. | First version. |
+| 2026-11-28 13:44 | Version 1.0-pilot fixed. | First version. |
