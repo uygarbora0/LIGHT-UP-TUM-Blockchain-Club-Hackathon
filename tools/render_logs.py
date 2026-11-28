@@ -164,6 +164,12 @@ def render(log):
         add("| Backup option the wallet pushed | %s |" % show(second.get("backup_option_pushed")))
         add("| Did the wallet check the backup with a word quiz? | %s |" % show(second.get("backup_verification")))
         add("| Note | %s |" % show(second.get("note")))
+    if log.get("other_observations"):
+        add("")
+        add("## Other observations (not scored)")
+        add("")
+        for text in log["other_observations"]:
+            add("- %s" % show(text))
     add("")
     add("## Overall impression")
     add("")

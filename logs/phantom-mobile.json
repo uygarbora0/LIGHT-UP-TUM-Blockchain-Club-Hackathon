@@ -1,0 +1,67 @@
+{
+  "form_version": "1.0",
+  "track": "Software Wallets (Track 2)",
+  "wallet": "phantom",
+  "platform": "mobile",
+  "tester": "mobile tester",
+  "date": "2026-11-28",
+  "device_os": "iPhone 12, iOS 27.2.1",
+  "browser_version": null,
+  "app_version": "26.43.1",
+  "store_product_name": "Phantom (as written by the tester; version read under Settings, About Phantom)",
+  "test_order": 2,
+  "start_time": "about 14:05",
+  "end_time": "about 14:10 (setup), plus a short look around at 15:03 to 15:04",
+  "total_minutes": 5,
+  "entry_source": "Header, timing, backup, Receive list and fee screens are from the tester's log. The log text that was passed on ended after the fee screens, so the German interface, the number of steps to help and the interface rating are open. The other observations are from the tester's notes as passed on by the team.",
+  "steps": [
+    {"step": "Download", "minutes": null, "observation": null, "stuck": null},
+    {"step": "Installation", "minutes": null, "observation": null, "stuck": null},
+    {"step": "Wallet creation", "minutes": null, "observation": "One wallet, created with a social login. The welcome screen offers only \"Continue with Apple\", \"Continue with Google\" or \"Import Wallet\" (import a recovery phrase or private key, or connect a Ledger). There is no option to create a new recovery phrase yourself.", "stuck": null},
+    {"step": "Backup guidance", "minutes": 0, "observation": "No backup step during setup. The wallet is tied to the Apple or Google login. A 24-word recovery phrase exists and can be viewed later under Account, \"Show Recovery Phrase\". There was no prompt for it during setup. It was not written down. The wallet did not check any backup.", "stuck": null},
+    {"step": "First receiving address", "minutes": null, "observation": "About 5 minutes after the install tap, taken slowly. From clock times of about 14:05 to about 14:10, no stopwatch. Receive, \"Change Network\" lists: Solana, Ethereum, Bitcoin Taproot, Bitcoin Native Segwit, Robinhood Chain, BNB Chain, Arc, Base, Polygon, HyperEVM \"Lite\". There is a separate \"Cash\" balance with its own receive QR code. Not offered: XRP, XLM, DOGE, LTC.", "stuck": "Two Bitcoin address types (Taproot and Native Segwit) with no explanation of the difference."},
+    {"step": "Finding the sending fee display", "minutes": null, "observation": "Blocked: empty wallet.", "stuck": null},
+    {"step": "Finding the swap fee", "minutes": null, "observation": "Blocked: empty wallet.", "stuck": null},
+    {"step": "Switching the interface to German", "minutes": null, "observation": null, "stuck": null},
+    {"step": "Finding customer support", "minutes": null, "observation": "Help is an AI chat bot that states its answers may be inaccurate. The number of taps to reach it is not recorded.", "stuck": null}
+  ],
+  "scored": {
+    "time_to_address_seconds": null,
+    "time_estimate_max_seconds": 360,
+    "time_estimate_note": "about 5 min (clock times about 14:05 to about 14:10, taken slowly, no stopwatch)",
+    "backup_seconds": 0,
+    "interruptions": "none",
+    "onboarding_method": "email_or_social_login",
+    "backup_guidance": "none",
+    "backup_skip_offered": "yes",
+    "backup_verification": "not_applicable",
+    "ui_clarity": null,
+    "send_fee_display": "blocked_empty_wallet",
+    "custom_fee": "blocked_empty_wallet",
+    "swap_fee_display": "blocked_empty_wallet",
+    "german_ui": null,
+    "german_how": null,
+    "in_app_help": null,
+    "help_steps": null,
+    "receive_list": {"BTC": "yes", "ETH": "yes", "SOL": "yes", "XRP": "no", "XLM": "no", "DOGE": "no", "LTC": "no"}
+  },
+  "noted": {
+    "backup_options_offered": "none",
+    "backup_option_pushed": "other",
+    "backup_method_used": "none"
+  },
+  "other_observations": [
+    "Backup check: the tester answered \"no\", the wallet checked nothing. It is recorded as not applicable because the tested route shows no recovery phrase, the same rule as for the other login-based setup.",
+    "The option the wallet pushed was the Apple or Google login: these are the only two main buttons on the welcome screen.",
+    "The profile is public by default (username, followers, trading volume), and the app suggests linking X or TikTok. This is a privacy question for a future security section.",
+    "The app includes prediction features: \"Predict\" with live football and a 1-minute BTC \"Up or Down\" timer. The home screen is focused on trading.",
+    "Two Bitcoin address types are offered, Taproot and Native Segwit, without an explanation of the difference.",
+    "Help is an AI chat bot that states its answers may be inaccurate."
+  ],
+  "impression": {
+    "worked_well": null,
+    "beginner_struggle": null,
+    "problems": "None reported. No interruptions.",
+    "could_not_test": "Sending fee, adjustable fee and swap costs: blocked by the empty wallet."
+  }
+}

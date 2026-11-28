@@ -44,7 +44,7 @@ Every data point also carries one evidence type: OBSERVATION (a tester saw it, i
 | MetaMask, mobile app | No hands-on log | [TODO — HUMAN OBSERVATION REQUIRED] | Raw 52.25 of 100 · adjusted 85.7 · coverage 61% | 12 items not verified (39 points). One timed run, one tester. |
 | MetaMask, chrome extension, version not recorded | Hands-on log [logs/metamask-extension.md](logs/metamask-extension.md), 2026-11-28 | first receiving address after about 10 min (clock times 14:50 to 15:00, no stopwatch) (estimate); backup: enforced; backup checked: yes; interface: clear; sending fee: not recorded; swap costs: not recorded; German: not found by tester; help: found more or website | Raw 74.25 of 100 · adjusted 81.1 · coverage 92% | 6 items not verified (8.5 points). One timed run, one tester. |
 | MetaMask, public facts | 53 facts from 18 official pages, opened 2026-11-28 ([data/public_facts.csv](data/public_facts.csv)) | mobile app: 20 built-in networks, 13 of 20 top assets covered; chrome extension: 20 built-in networks, 13 of 20 top assets covered | Feeds criteria U5, U6, N1, N2, F1 to F3, S1 to S3 | 7 facts could not be verified |
-| Phantom, mobile app | No hands-on log | [TODO — HUMAN OBSERVATION REQUIRED] | Raw 45 of 100 · adjusted 69.2 · coverage 65% | 6 items not verified (35 points). One timed run, one tester. |
+| Phantom, mobile app, version 26.43.1 | Hands-on log [logs/phantom-mobile.md](logs/phantom-mobile.md), 2026-11-28 | first receiving address after about 5 min (clock times about 14:05 to about 14:10, taken slowly, no stopwatch) (estimate); backup: none; backup checked: not applicable; interface: not recorded; sending fee: blocked empty wallet; swap costs: blocked empty wallet; German: not recorded; help: not recorded | Raw 51 of 97 · adjusted 62.2 · coverage 85% | 3 items not verified (15 points). One timed run, one tester. |
 | Phantom, chrome extension | No hands-on log | [TODO — HUMAN OBSERVATION REQUIRED] | Raw 42 of 100 · adjusted 71.2 (not reliable: low coverage) · coverage 59% | 7 items not verified (41 points). One timed run, one tester. |
 | Phantom, public facts | 46 facts from 13 official pages, opened 2026-11-28 ([data/public_facts.csv](data/public_facts.csv)) | mobile app: 9 built-in networks, 11 of 20 top assets covered; chrome extension: 9 built-in networks, 11 of 20 top assets covered | Feeds criteria U5, U6, N1, N2, F1 to F3, S1 to S3 | 3 facts could not be verified |
 <!-- score.py:observations:end -->
@@ -62,7 +62,7 @@ Details for every criterion, with the evidence behind each number: [results/resu
 | Coinbase Wallet | Chrome extension | 27.75 of 100 | 76.0 (not reliable: low coverage) | 36% | 3 of 5 checked | 13.25 of 15.5 checked | 2 of 4 checked | 9.5 of 12 checked |
 | MetaMask | Mobile app | 52.25 of 100 | 85.7 | 61% | 6.5 of 10 checked | 15.25 of 17 checked | 19 of 19 checked | 11.5 of 15 checked |
 | MetaMask | Chrome extension | 74.25 of 100 | 81.1 | 92% | 25.5 of 35 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
-| Phantom | Mobile app | 45 of 100 | 69.2 | 65% | 3 of 5 checked | 13 of 20 checked | 20 of 25 checked | 9 of 15 checked |
+| Phantom | Mobile app | 51 of 97 | 62.2 | 85% | 9 of 22 checked | 13 of 20 checked | 20 of 25 checked | 9 of 15 checked |
 | Phantom | Chrome extension | 42 of 100 | 71.2 (not reliable: low coverage) | 59% | 3 of 5 checked | 13 of 20 checked | 17 of 19 checked | 9 of 15 checked |
 <!-- score.py:overview:end -->
 
@@ -88,9 +88,9 @@ Details for every criterion, with the evidence behind each number: [results/resu
 |---|---:|---:|
 | Coinbase Wallet | [TODO — HUMAN OBSERVATION REQUIRED] | [TODO — HUMAN OBSERVATION REQUIRED] |
 | MetaMask | [TODO — HUMAN OBSERVATION REQUIRED] | 10 |
-| Phantom | [TODO — HUMAN OBSERVATION REQUIRED] | [TODO — HUMAN OBSERVATION REQUIRED] |
+| Phantom | 5 | [TODO — HUMAN OBSERVATION REQUIRED] |
 
-Recorded: 1 of 6 tests, 10 minutes in total, 10 minutes per test on average.
+Recorded: 2 of 6 tests, 15 minutes in total, 7.5 minutes per test on average.
 <!-- score.py:minutes:end -->
 
 - **Estimated effort for a full update and assumptions (ESTIMATE):** per wallet, two hands-on tests (mobile and extension) at the average time above, about 7 minutes of unattended agent research, about 15 minutes for a person to open and check the sources behind anything that changed, and under 1 minute to run `python score.py`. Assumptions: the matrix stays as it is, the tester already has the phone and browser ready, and one person checks the sources. Checking sources was faster today (about 5 minutes for all three) because it was done by the same tool that had just collected them; a careful person will need longer.

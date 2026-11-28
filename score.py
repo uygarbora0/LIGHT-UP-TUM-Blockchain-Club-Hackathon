@@ -989,6 +989,8 @@ def observation_summary(wallet, platform, log):
     if isinstance(second, dict) and second.get("note"):
         lines.append("- Second route, also tried by the tester (OBSERVATION, not scored; the score follows the "
                      "route the wallet offers first): %s" % cell(second["note"]))
+    for text in log.get("other_observations") or []:
+        lines.append("- Other observation (not scored): %s" % cell(text))
     impression = log.get("impression") or {}
     for key, label in (("worked_well", "What worked well"), ("beginner_struggle", "What a beginner would struggle with"),
                        ("problems", "Problems"), ("could_not_test", "Could not be tested")):
