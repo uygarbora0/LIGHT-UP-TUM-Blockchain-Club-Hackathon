@@ -6,6 +6,8 @@
 
 **Scope.** Of the four items under "What to submit" in the track brief, items 2 and 3 apply to Focus B and are answered here. Item 1 (scope, inclusion rules and provider list, Focus C) and item 4 (explanation texts tested on a peer, Focus A) were not part of our topic and were not done. The three wallets were chosen by the team for the pilot. They are not the result of inclusion rules.
 
+**What was actually tested.** Five full hands-on tests: Coinbase Wallet on the iPhone, and MetaMask and Phantom each on the iPhone and as a Chrome extension. The sixth scorecard, Coinbase Wallet in the desktop browser, is a partial check of the web app; the Chrome extension of Coinbase Wallet was not tested. Two references to the Coinbase exchange (its app and its website) came up during testing. The exchange is a different product, and nothing from it is scored.
+
 ## Proposed change
 
 The full list, with a decision for each of the 24 hardware-wallet criteria (keep, adapt or drop), is in [MATRIX.md, section 6](MATRIX.md#6-from-the-hardware-wallet-matrix-to-this-one).
@@ -45,11 +47,73 @@ Every data point also carries one evidence type: OBSERVATION (a tester saw it, i
 | MetaMask, Chrome extension, version not recorded | Hands-on log [logs/metamask-extension.md](logs/metamask-extension.md), 2026-11-28 | first receiving address after about 10 min (clock times 14:50 to 15:00, no stopwatch) (estimate); backup: enforced; backup checked: yes; interface: clear; sending fee: not recorded; swap costs: not recorded; German: not found by tester; help: found more or website | Raw 74.25 of 100 · adjusted 81.1 · coverage 92% | 6 items not verified (8.5 points). One timed run, one tester. |
 | MetaMask, public facts | 53 facts from 18 official pages, opened 2026-11-28 ([data/public_facts.csv](data/public_facts.csv)) | mobile app: 20 built-in networks, 13 of 20 top assets covered; Chrome extension: 20 built-in networks, 13 of 20 top assets covered | Feeds criteria U5, U6, N1, N2, F1 to F3, S1 to S3 | 7 facts could not be verified |
 | Phantom, mobile app, version 26.43.1 | Hands-on log [logs/phantom-mobile.md](logs/phantom-mobile.md), 2026-11-28 | first receiving address after about 5 min (clock times about 14:05 to about 14:10, taken slowly, no stopwatch) (estimate); backup: none; backup checked: not applicable; interface: not recorded; sending fee: blocked empty wallet; swap costs: blocked empty wallet; German: not recorded; help: not recorded | Raw 51 of 97 · adjusted 62.2 · coverage 85% | 3 items not verified (15 points). One timed run, one tester. |
-| Phantom, Chrome extension | No hands-on log | [TODO — HUMAN OBSERVATION REQUIRED] | Raw 42 of 100 · adjusted 71.2 (not reliable: low coverage) · coverage 59% | 7 items not verified (41 points). One timed run, one tester. |
+| Phantom, Chrome extension, version not recorded | Hands-on log [logs/phantom-extension.md](logs/phantom-extension.md), 2026-11-28 | first receiving address after about 10 min (from clock times, no stopwatch; the whole test ran 15:30 to 15:45) (estimate); backup: none; backup checked: not applicable; interface: clear; sending fee: blocked empty wallet; swap costs: blocked empty wallet; German: available, extent not specified (scored as partly, the lower result); help: found 3 or fewer | Raw 58.5 of 97 · adjusted 64.3 · coverage 94% | 1 items not verified (6 points). One timed run, one tester. |
 | Phantom, public facts | 46 facts from 13 official pages, opened 2026-11-28 ([data/public_facts.csv](data/public_facts.csv)) | mobile app: 9 built-in networks, 11 of 20 top assets covered; Chrome extension: 9 built-in networks, 11 of 20 top assets covered | Feeds criteria U5, U6, N1, N2, F1 to F3, S1 to S3 | 3 facts could not be verified |
 <!-- score.py:observations:end -->
 
 Details for every criterion, with the evidence behind each number: [results/results.md](results/results.md).
+
+**What was not completed, and what it means for the result.**
+
+| Not completed | Why | Evidence missing | Effect on the result |
+|---|---|---|---|
+| No setup time was taken with a stopwatch reading that could be scored. | The testers noted clock times. One stopwatch-style time ("about 3:00") sits exactly on a band edge and the exact reading was not passed on. | Exact minutes and seconds for all six setups. | Three setup times are scored as estimates at the slowest possible time. Three are NOT VERIFIED. Times in this pilot are examples, not measurements. |
+| Coinbase Wallet's Chrome extension was not tested. | The tester used the web app in the browser. | A hands-on log for the extension. | The sixth scorecard is a partial check of the web app with low evidence coverage. Its adjusted score is marked as not reliable. |
+| No tester saw a fee screen. | The wallets were new and empty, as the brief requires. | What the sending and swap screens show before confirming. | Fee results rest on the providers' help pages (labelled PUBLIC FACT) or are NOT VERIFIED. |
+| On the MetaMask iPhone app, the route the wallet offers first (social login) was not run under test conditions. | The tester timed the recovery-phrase route. | Setup time, backup guidance and backup check on the social login. | 20 points of that scorecard are NOT VERIFIED. The recovery-phrase route is shown as an unscored observation. |
+| Two logs are incomplete: the Coinbase Wallet iPhone log was entered from the tester's notes, and the Phantom iPhone log text ended after the fee screens. | The full texts did not reach the scoring before testing closed. | Interface rating and some details for both; German and steps to help for Phantom. | Those items are NOT VERIFIED and lower the evidence coverage of the two scorecards. |
+| The extension version is missing in two logs (MetaMask, Phantom). | Not noted by the tester. | Version numbers. | No effect on points. A later re-test cannot be matched to an exact version. |
+| Support response time, Android and security were not tested. | Out of scope for one afternoon and for Focus B. | Everything about them. | Not part of any score. |
+
+The full list of open items per log is in [results/results.md, section 8](results/results.md).
+
+**Unscored observations from the testers.** They earn no points. Several concern privacy or where the backup is stored and belong in a future security section. This list is filled in by `score.py` from the logs.
+
+<!-- score.py:findings:start -->
+**Coinbase Wallet, mobile app** ([log](logs/coinbase-wallet-mobile.md))
+
+- Second route, not scored: A second wallet was created with a recovery phrase (under "More Options"). On that route the backup was enforced, the iCloud backup was pushed over writing the words down, it was confirmed with a password, and there was no word quiz.
+- What a beginner would struggle with, in the tester's words: Exchange and wallet are easy to confuse: the tester first opened a Coinbase exchange account with an ID and tax ID check (about 14 minutes) before reaching the wallet. The store name "Trade to Win" does not say wallet first. The recovery phrase is hidden under "More Options". With e-mail login it is unclear who holds the keys. The app is strongly focused on trading: perpetuals with up to 40x, predictions, meme coins. German is only partly translated. Help only links out to help.coinbase.com.
+
+**Coinbase Wallet, desktop browser (web app)** ([log](logs/coinbase-wallet-webapp.md))
+
+- There is no dedicated Receive tab, so the list of coins offered under Receive could not be recorded.
+- The start area is an Explore section with meme coins and tokenized stocks.
+
+**MetaMask, mobile app** ([log](logs/metamask-mobile.md))
+
+- Second route, not scored: The tester timed the recovery-phrase route: "Create a new wallet", then "Use Secret Recovery Phrase". About 5 minutes from clock times of about 15:25 to about 15:30, no stopwatch, including writing down the 12 words and the quiz. It was the second wallet created in the app, so the time does not start at the install tap. Backup: prompted, the phrase screen appears during setup; "Remind me later" allows postponing. Backup check: yes, a word-order quiz that resets and reshuffles on a mistake.
+- Backup options offered: the 12 words written down by hand, or a social login (Google, Apple, Telegram) where the recovery phrase can be viewed later in the app.
+- The option the wallet pushed was the social login: three large white buttons. "Use Secret Recovery Phrase" is a grey button below "or".
+- On the recovery-phrase route the backup can be postponed with "Remind me later".
+- The Addresses page is long, and the same address appears for 9 networks. The token list shows "Ethereum" several times, once per network.
+- The app contains trading and prediction features: a 5-minute BTC "Up or Down" prediction, perpetuals, RWAs and sports. Home shows "Fund your wallet", top traders with "Follow" and meme coins. The setup survey lists perpetuals and prediction markets next to sending and receiving.
+- A "Money" account shows yield offers (up to 5.7% APY in mUSD, "Earn 12% APR"), a card and a rewards opt-in for partner campaigns.
+- Prices are shown in US$ by default. Other base currencies can be selected.
+- German is full on the mobile app and was switched in the app. The tester of the Chrome extension of the same wallet did not find a language option.
+- What a beginner would struggle with, in the tester's words: The app pushes social login over the recovery phrase, and with social login the phrase is only visible later, so it is easy never to write it down. Even on the recovery-phrase route the backup can be postponed with "Remind me later". If the quiz is wrong it resets and reshuffles, which can be frustrating. The Addresses page is long, and the same address appears for 9 networks. The app shows a lot beyond a simple wallet: trading, predictions, yield offers and rewards. Prices default to US$, not euros. Contact support only links out to the website.
+
+**MetaMask, Chrome extension** ([log](logs/metamask-extension.md))
+
+- What a beginner would struggle with, in the tester's words: The difference between "Buy" and "Receive".
+
+**Phantom, mobile app** ([log](logs/phantom-mobile.md))
+
+- Backup check: the tester answered "no", the wallet checked nothing. It is recorded as not applicable because the tested route shows no recovery phrase, the same rule as for the other login-based setup.
+- The option the wallet pushed was the Apple or Google login: these are the only two main buttons on the welcome screen.
+- The profile is public by default (username, followers, trading volume), and the app suggests linking X or TikTok. This is a privacy question for a future security section.
+- The app includes prediction features: "Predict" with live football and a 1-minute BTC "Up or Down" timer. The home screen is focused on trading.
+- Two Bitcoin address types are offered, Taproot and Native Segwit, without an explanation of the difference.
+- Help is an AI chat bot that states its answers may be inaccurate.
+
+**Phantom, Chrome extension** ([log](logs/phantom-extension.md))
+
+- Backup check: the wallet checked nothing. It is recorded as not applicable because the tested route (Google login) shows no recovery phrase, the same rule as for the other login-based setups.
+- The Receive list in the extension showed 8 networks and no HyperEVM. The mobile app of the same wallet listed HyperEVM as well. The score still counts HyperEVM from the official network page, because the Receive rule covers only the seven checklist coins.
+- The log does not say whether another way to create the wallet was offered before the Google login. The scorecard is scored on the route the tester ran.
+- What a beginner would struggle with, in the tester's words: Possibly finding the way through some of the settings.
+
+<!-- score.py:findings:end -->
 
 ## What readers see
 
@@ -63,7 +127,7 @@ Details for every criterion, with the evidence behind each number: [results/resu
 | MetaMask | Mobile app | 62.75 of 100 | 87.8 | 72% | 14 of 15 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
 | MetaMask | Chrome extension | 74.25 of 100 | 81.1 | 92% | 25.5 of 35 checked | 15.25 of 17.5 checked | 19 of 19 checked | 14.5 of 20 checked |
 | Phantom | Mobile app | 51 of 97 | 62.2 | 85% | 9 of 22 checked | 13 of 20 checked | 20 of 25 checked | 9 of 15 checked |
-| Phantom | Chrome extension | 42 of 100 | 71.2 (not reliable: low coverage) | 59% | 3 of 5 checked | 13 of 20 checked | 17 of 19 checked | 9 of 15 checked |
+| Phantom | Chrome extension | 58.5 of 97 | 64.3 | 94% | 14.5 of 32 checked | 13 of 20 checked | 17 of 19 checked | 14 of 20 checked |
 <!-- score.py:overview:end -->
 
 - **Raw score:** points earned. What we could not check earns nothing.
@@ -86,11 +150,11 @@ Details for every criterion, with the evidence behind each number: [results/resu
 <!-- score.py:minutes:start -->
 | Wallet | Mobile app: minutes | Desktop browser: minutes |
 |---|---:|---:|
-| Coinbase Wallet | [TODO — HUMAN OBSERVATION REQUIRED] | [TODO — HUMAN OBSERVATION REQUIRED] |
+| Coinbase Wallet | not recorded | not recorded |
 | MetaMask | 5 | 10 |
-| Phantom | 5 | [TODO — HUMAN OBSERVATION REQUIRED] |
+| Phantom | 5 | 15 |
 
-Recorded: 3 of 6 tests, 20 minutes in total, 6.67 minutes per test on average.
+Recorded: 4 of 6 tests, 35 minutes in total, 8.75 minutes per test on average.
 <!-- score.py:minutes:end -->
 
 - **Estimated effort for a full update and assumptions (ESTIMATE):** per wallet, two hands-on tests (mobile and extension) at the average time above, about 7 minutes of unattended agent research, about 15 minutes for a person to open and check the sources behind anything that changed, and under 1 minute to run `python score.py`. Assumptions: the matrix stays as it is, the tester already has the phone and browser ready, and one person checks the sources. Checking sources was faster today (about 5 minutes for all three) because it was done by the same tool that had just collected them; a careful person will need longer.

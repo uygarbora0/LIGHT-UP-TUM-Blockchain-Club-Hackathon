@@ -74,6 +74,10 @@ An observation. It comes before what the provider's website says.
 | Backup option the wallet pushed | [TODO — HUMAN OBSERVATION REQUIRED] |
 | Backup method used | [TODO — HUMAN OBSERVATION REQUIRED] |
 
+## Out of scope (not scored)
+
+- Reference, not scored: setup time, wallet creation and backup were observed on the Coinbase exchange website, not in the wallet web app. They are not used for this scorecard and stay NOT VERIFIED.
+
 ## Other observations (not scored)
 
 - There is no dedicated Receive tab, so the list of coins offered under Receive could not be recorded.

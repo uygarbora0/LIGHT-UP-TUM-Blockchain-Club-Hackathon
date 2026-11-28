@@ -95,7 +95,10 @@ NETWORK_BANDS = [(1, 1.25), (2, 2.5), (3, 3.75), (4, 5), (5, 6.25), (10, 7.5), (
 MAP_BACKUP_GUIDANCE = {"enforced": (7, SCORED), "prompted": (4, SCORED), "skippable": (2, SCORED), "none": (0, SCORED)}
 MAP_BACKUP_VERIFICATION = {"yes": (3, SCORED), "no": (0, ABSENT), "not_applicable": (None, NA)}
 MAP_UI = {"clear": (5, SCORED), "acceptable": (2.5, SCORED), "not_clear": (0, SCORED)}
-MAP_GERMAN_UI = {"full": (5, SCORED), "partly": (2.5, SCORED), "not_available": (0, ABSENT)}
+MAP_GERMAN_UI = {"full": (5, SCORED), "partly": (2.5, SCORED), "not_available": (0, ABSENT),
+                 # German is there, but the tester did not say how complete: scored as the lower result.
+                 "available_extent_not_specified": (2.5, SCORED)}
+DISPLAY = {"available_extent_not_specified": "available, extent not specified (scored as partly, the lower result)"}
 MAP_SEND_FEE = {"shown_on_confirm": (10, SCORED), "only_in_details": (5, SCORED), "not_shown": (0, SCORED)}
 MAP_SWAP_DISPLAY = {"itemized": (6, SCORED), "total_only": (3, SCORED), "not_shown": (0, SCORED),
                     "no_swap_function": (None, NA)}
@@ -178,6 +181,8 @@ def mmss(seconds):
 
 
 def words(value):
+    if isinstance(value, str) and value in DISPLAY:
+        return DISPLAY[value]
     return str(value).replace("_", " ")
 
 
@@ -803,7 +808,17 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
                     "not recorded" if value is None else words(value) for value in cells)))
     add("")
 
-    add("## 7. Missing evidence")
+    add("## 7. Out of scope and not scored")
+    add("")
+    add("- %s" % NOT_TESTED_NOTE)
+    for wallet, wallet_name in WALLETS:
+        for platform, platform_name in platforms_of(wallet):
+            log = logs[(wallet, platform)]
+            for text in ([] if log is None else log.get("out_of_scope") or []):
+                add("- %s, %s: %s" % (wallet_name, low(platform_name), cell(text)))
+    add("")
+
+    add("## 8. Missing evidence")
     add("")
     if problems:
         for line in problems:
@@ -812,7 +827,7 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
         add("- None. All six logs are present and complete.")
     add("")
 
-    add("## 8. Sources")
+    add("## 9. Sources")
     add("")
     add("Every public fact used above, with the date we opened the page. Full table: `data/public_facts.csv`.")
     add("")
@@ -830,14 +845,21 @@ def build_report(cards, logs, problems, facts, assets, conflicts, agreed):
     add("Asset list: %s (snapshot %s)" % (assets[0]["source_url"], assets[0]["snapshot_utc"]))
     add("")
 
-    add("## 9. Limits of this pilot")
+    add("## 10. Limits of this pilot")
     add("")
-    add("- Three wallets, one timed run per wallet and platform. One run is an example, not an average.")
+    add("- Three wallets, one run per wallet and platform. One run is an example, not an average.")
+    unscored_times = sum(1 for parts in cards.values() if by_criterion(parts, "U1")[0]["outcome"] == NV)
+    add("- No stopwatch reading reached the scoring. The scored setup times are estimates from clock times and "
+        "are scored at the slowest time those allow. %d of 6 setup times are not scored at all." % unscored_times)
+    add("- The route rule (score the route the wallet offers first) leaves backup results unverified where the "
+        "tester ran a different route, and two extension logs do not say which route was offered first.")
+    add("- Coinbase Wallet in the desktop browser was checked only as the web app and only in part. Its Chrome "
+        "extension was not tested.")
     add("- One tester per platform. Results inside a platform are comparable; results across platforms are not.")
     add("- Each tester set up three wallets in a row. Later setups can be faster because of practice. "
         "The order is in each log.")
-    add("- Wallets were new and empty. Screens that need a balance could not always be opened. Where that "
-        "happened, the result comes from the provider's documentation or is marked NOT VERIFIED.")
+    add("- Wallets were new and empty. No tester could open a fee screen. Fee results come from the "
+        "providers' documentation or are marked NOT VERIFIED.")
     add("- Support response time was not tested.")
     add("- Security is not rated here.")
     add("")
@@ -884,7 +906,8 @@ def pitch_lines(cards, logs):
     tested = [(wallet, platform, label) for wallet, _n in WALLETS for platform, label in platforms_of(wallet)
               if logs[(wallet, platform)] is not None]
     blocks = {"topweak": ["- No hands-on test is in yet."], "limits": ["- No hands-on test is in yet."],
-              "effort": ["no hands-on time recorded yet"]}
+              "effort": ["no hands-on time recorded yet"], "times": ["No setup time is scored yet."],
+              "say_top": ["No hands-on test is in yet."], "say_coverage": ["No hands-on test is in yet."]}
     if not tested:
         return blocks
     best = max(tested, key=lambda key: totals(cards[(key[0], key[1])])["earned"])
@@ -902,6 +925,14 @@ def pitch_lines(cards, logs):
     blocks["topweak"] = ["- **Highest raw score of the %d tested scorecards: %s, %s, %s of %s.** It still loses "
                          "points on %s." % (len(tested), WALLET_NAME[best[0]], low(best[2]), fmt(t["earned"]),
                                              fmt(t["applicable"]), weak)]
+    spoken = {"U1": "setup time", "U2": "backup guidance", "U3": "the backup check", "U4": "interface clarity",
+              "U5": "German in the app", "U6": "platforms", "N1": "the number of networks",
+              "N2": "coverage of the top 20 assets", "F1": "the sending fee display", "F2": "swap fee transparency",
+              "F3": "the adjustable fee", "S1": "support channels", "S2": "support in German",
+              "S3": "help articles", "S4": "help inside the app"}
+    spoken_weak = " and ".join(spoken[criterion] for _lost, criterion, _text in lost[:2]) or "nothing we could check"
+    blocks["say_top"] = ["The highest raw score is %s, %s, with %s of %s. It still loses points on %s." % (
+        WALLET_NAME[best[0]], low(best[2]), fmt(t["earned"]), fmt(t["applicable"]), spoken_weak)]
     coverage = [(totals(cards[(wallet, platform)])["coverage"], WALLET_NAME[wallet], low(label))
                 for wallet, platform, label in tested]
     lowest = min(coverage)
@@ -909,6 +940,11 @@ def pitch_lines(cards, logs):
     blocks["limits"] = ["- **Hands-on logs received: %d of 6.** Evidence coverage of the tested scorecards runs from "
                         "%.0f%% (%s, %s) to %.0f%% (%s, %s). The rest is not verified." % (
                             len(tested), lowest[0], lowest[1], lowest[2], highest[0], highest[1], highest[2])]
+    unscored_times = sum(1 for wallet, platform, _label in tested
+                         if by_criterion(cards[(wallet, platform)], "U1")[0]["outcome"] == NV)
+    blocks["times"] = ["%d of 6 setup times are scored, all as estimates. %d are not scored at all."
+                       % (6 - unscored_times - (6 - len(tested)), unscored_times + (6 - len(tested)))]
+    blocks["say_coverage"] = ["Evidence coverage runs from %.0f to %.0f percent." % (lowest[0], highest[0])]
     minutes = [logs[(wallet, platform)].get("total_minutes") for wallet, platform, _label in tested]
     minutes = [value for value in minutes if isinstance(value, (int, float)) and not isinstance(value, bool)]
     if minutes:
@@ -986,13 +1022,36 @@ def minutes_table(logs):
                 recorded.append(value)
                 cells.append(fmt(value))
             else:
-                cells.append("[TODO — HUMAN OBSERVATION REQUIRED]")
+                cells.append("not recorded")
         lines.append("| %s | %s |" % (wallet_name, " | ".join(cells)))
     if recorded:
         lines.append("")
         lines.append("Recorded: %d of 6 tests, %s minutes in total, %s minutes per test on average." % (
             len(recorded), fmt(sum(recorded)), fmt(sum(recorded) / len(recorded))))
     return lines
+
+
+def findings_lines(logs):
+    """Unscored observations from the testers, for the submission write-up."""
+    lines = []
+    for wallet, wallet_name in WALLETS:
+        for platform, platform_name in platforms_of(wallet):
+            log = logs[(wallet, platform)]
+            if log is None:
+                continue
+            texts = list(log.get("other_observations") or [])
+            second = log.get("second_route")
+            if isinstance(second, dict) and second.get("note"):
+                texts.insert(0, "Second route, not scored: " + second["note"])
+            struggle = (log.get("impression") or {}).get("beginner_struggle")
+            if struggle:
+                texts.append("What a beginner would struggle with, in the tester's words: " + struggle)
+            if texts:
+                lines.append("**%s, %s** ([log](logs/%s-%s.md))" % (wallet_name, low(platform_name), wallet, platform))
+                lines.append("")
+                lines.extend("- %s" % cell(text) for text in texts)
+                lines.append("")
+    return lines or ["No unscored observations recorded."]
 
 
 MARKER = "<!-- score.py:%s:%s -->"
@@ -1092,6 +1151,7 @@ def main():
     blocks = {"overview": overview_table(cards), "compact": compact_table(cards, logs),
               "observations": observations_table(cards, logs, facts), "minutes": minutes_table(logs)}
     blocks.update(pitch_lines(cards, logs))
+    blocks["findings"] = findings_lines(logs)
     for target in (ROOT / "SUBMISSION.md", ROOT / "pitch" / "deck.md", ROOT / "pitch" / "PITCH_SCRIPT.md"):
         if inject(target, blocks):
             print("Updated the generated parts of %s" % target.relative_to(ROOT).as_posix())
@@ -1102,7 +1162,7 @@ def main():
                 wallet_name, platform_name, fmt(t["earned"]), fmt(t["applicable"]),
                 "-" if t["adjusted"] is None else "%.1f" % t["adjusted"], t["coverage"]))
     if problems:
-        print("  %d piece(s) of evidence missing; see section 5 of the results." % len(problems))
+        print("  %d piece(s) of evidence missing; see section 8 of the results." % len(problems))
     return 0
 
 

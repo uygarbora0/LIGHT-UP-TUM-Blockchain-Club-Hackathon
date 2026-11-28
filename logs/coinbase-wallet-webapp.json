@@ -15,15 +15,60 @@
   "total_minutes": null,
   "entry_source": "Coinbase Wallet was tested in the desktop browser as the web app, not as the Chrome extension. Only fresh observations of the web app are recorded. The time to the first address, the way the wallet was created and the backup were carried over from a test of the Coinbase exchange website and do not count for this product, so they are left open (NOT VERIFIED).",
   "steps": [
-    {"step": "Download", "minutes": null, "observation": "Nothing was installed: this is a web app in the browser.", "stuck": null},
-    {"step": "Installation", "minutes": null, "observation": null, "stuck": null},
-    {"step": "Wallet creation", "minutes": null, "observation": null, "stuck": null},
-    {"step": "Backup guidance", "minutes": null, "observation": null, "stuck": null},
-    {"step": "First receiving address", "minutes": null, "observation": "No dedicated Receive tab. There is an Explore section with meme coins and tokenized stocks, and a separate address page with a QR code. The time to reach it was not measured for this product.", "stuck": "No dedicated Receive tab."},
-    {"step": "Finding the sending fee display", "minutes": null, "observation": "Blocked: empty wallet. The network fee could not be seen either.", "stuck": null},
-    {"step": "Finding the swap fee", "minutes": null, "observation": "Blocked: empty wallet.", "stuck": null},
-    {"step": "Switching the interface to German", "minutes": null, "observation": "No language option found.", "stuck": "No language option found."},
-    {"step": "Finding customer support", "minutes": null, "observation": "Help Center reached in 3 to 4 clicks. It has a virtual assistant and categories.", "stuck": null}
+    {
+      "step": "Download",
+      "minutes": null,
+      "observation": "Nothing was installed: this is a web app in the browser.",
+      "stuck": null
+    },
+    {
+      "step": "Installation",
+      "minutes": null,
+      "observation": null,
+      "stuck": null
+    },
+    {
+      "step": "Wallet creation",
+      "minutes": null,
+      "observation": null,
+      "stuck": null
+    },
+    {
+      "step": "Backup guidance",
+      "minutes": null,
+      "observation": null,
+      "stuck": null
+    },
+    {
+      "step": "First receiving address",
+      "minutes": null,
+      "observation": "No dedicated Receive tab. There is an Explore section with meme coins and tokenized stocks, and a separate address page with a QR code. The time to reach it was not measured for this product.",
+      "stuck": "No dedicated Receive tab."
+    },
+    {
+      "step": "Finding the sending fee display",
+      "minutes": null,
+      "observation": "Blocked: empty wallet. The network fee could not be seen either.",
+      "stuck": null
+    },
+    {
+      "step": "Finding the swap fee",
+      "minutes": null,
+      "observation": "Blocked: empty wallet.",
+      "stuck": null
+    },
+    {
+      "step": "Switching the interface to German",
+      "minutes": null,
+      "observation": "No language option found.",
+      "stuck": "No language option found."
+    },
+    {
+      "step": "Finding customer support",
+      "minutes": null,
+      "observation": "Help Center reached in 3 to 4 clicks. It has a virtual assistant and categories.",
+      "stuck": null
+    }
   ],
   "scored": {
     "time_to_address_seconds": null,
@@ -43,7 +88,15 @@
     "german_how": "Looked for a language option, could not find one.",
     "in_app_help": "found_more_or_website",
     "help_steps": null,
-    "receive_list": {"BTC": null, "ETH": null, "SOL": null, "XRP": null, "XLM": null, "DOGE": null, "LTC": null}
+    "receive_list": {
+      "BTC": null,
+      "ETH": null,
+      "SOL": null,
+      "XRP": null,
+      "XLM": null,
+      "DOGE": null,
+      "LTC": null
+    }
   },
   "noted": {
     "backup_options_offered": null,
@@ -59,5 +112,8 @@
     "beginner_struggle": null,
     "problems": null,
     "could_not_test": "Sending fee, network fee and swap costs: blocked by the empty wallet. Setup time, wallet creation and backup: not tested freshly for this product."
-  }
+  },
+  "out_of_scope": [
+    "Reference, not scored: setup time, wallet creation and backup were observed on the Coinbase exchange website, not in the wallet web app. They are not used for this scorecard and stay NOT VERIFIED."
+  ]
 }

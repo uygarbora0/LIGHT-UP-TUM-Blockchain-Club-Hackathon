@@ -87,6 +87,10 @@ The score follows the route the wallet offers first. The tester also tried a sec
 | Did the wallet check the backup with a word quiz? | no |
 | Note | A second wallet was created with a recovery phrase (under "More Options"). On that route the backup was enforced, the iCloud backup was pushed over writing the words down, it was confirmed with a password, and there was no word quiz. |
 
+## Out of scope (not scored)
+
+- Reference, not scored: before the wallet test, about 14 minutes went into opening a Coinbase exchange account in the Coinbase exchange app, including an ID and tax ID check. The exchange is a different product from the wallet. Nothing from it is scored; it is recorded only because a beginner can confuse the two.
+
 ## Overall impression
 
 - User interface: [TODO — HUMAN OBSERVATION REQUIRED]

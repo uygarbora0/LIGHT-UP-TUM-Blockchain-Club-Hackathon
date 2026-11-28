@@ -63,6 +63,7 @@ READABLE = {
     "not_found_2min": "not found in 2 minutes",
     "not_applicable": "not applicable (no recovery phrase)",
     "not_clear": "not clear",
+    "available_extent_not_specified": "available, extent not specified by the tester (scored as partly)",
     "not_found_by_tester": "not found by the tester (looked, could not find the option)",
     "not_available": "not available",
     "recovery_phrase": "recovery phrase",
@@ -166,6 +167,12 @@ def render(log):
         add("| Backup method used | %s |" % show(second.get("backup_method_used")))
         add("| Did the wallet check the backup with a word quiz? | %s |" % show(second.get("backup_verification")))
         add("| Note | %s |" % show(second.get("note")))
+    if log.get("out_of_scope"):
+        add("")
+        add("## Out of scope (not scored)")
+        add("")
+        for text in log["out_of_scope"]:
+            add("- %s" % show(text))
     if log.get("other_observations"):
         add("")
         add("## Other observations (not scored)")

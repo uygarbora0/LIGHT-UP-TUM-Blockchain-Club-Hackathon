@@ -72,13 +72,13 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 | MetaMask | Mobile app | 62.75 of 100 | 87.8 | 72% |
 | MetaMask | Chrome extension | 74.25 of 100 | 81.1 | 92% |
 | Phantom | Mobile app | 51 of 97 | 62.2 | 85% |
-| Phantom | Chrome extension | hands-on test not in yet | - | - |
+| Phantom | Chrome extension | 58.5 of 97 | 64.3 | 94% |
 <!-- score.py:compact:end -->
 
-- **Backup:** MetaMask in Chrome enforced it and quizzed the words. The login-based setups of Coinbase Wallet and Phantom on the iPhone showed no backup step.
+- **Backup:** MetaMask in Chrome enforced it and quizzed the words. The login-based setups (Coinbase Wallet on the iPhone, Phantom on the iPhone and in Chrome) showed no backup step.
 - **Receive lists** matched the official network pages for all 7 coins checked.
 <!-- score.py:topweak:start -->
-- **Highest raw score of the 5 tested scorecards: MetaMask, Chrome extension, 74.25 of 100.** It still loses points on time from download to first receiving address (4 of 10) and support in German (2.5 of 5).
+- **Highest raw score of the 6 tested scorecards: MetaMask, Chrome extension, 74.25 of 100.** It still loses points on time from download to first receiving address (4 of 10) and support in German (2.5 of 5).
 <!-- score.py:topweak:end -->
 
 <span class="small">Raw: unchecked items earn nothing. Coverage: share of points checked. Adjusted: result on what was checked. Coinbase Wallet in the browser was tested as the web app, not the extension. Evidence: results/results.md.</span>
@@ -89,7 +89,7 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 
 - **The matrix** (MATRIX.md): criteria, time bands, points, evidence rules.
 - **The log form** and **one script**: `python score.py` turns logs and sources into the results page.
-- **Effort per wallet:** a hands-on test took <!-- score.py:effort:start --> about 7 minutes on average (recorded for 3 of 6 tests) <!-- score.py:effort:end -->, plus about 7 minutes of unattended fact collection and a source check by a person.
+- **Effort per wallet:** a hands-on test took <!-- score.py:effort:start --> about 9 minutes on average (recorded for 4 of 6 tests) <!-- score.py:effort:end --> plus about 7 minutes of unattended fact collection and a source check by a person.
 - **Update triggers we found in today's sources:**
   - Phantom ended Monad and Sui support in August and September 2026.
   - Coinbase Wallet became "Base App" and then Coinbase Wallet again, and dropped Dogecoin and Litecoin.
@@ -97,14 +97,18 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 
 ---
 
+<!-- _class: dense -->
+
 # Limits: what this pilot does not show
 
-- **Three wallets, one timed run each.** An example, not an average.
+- **Three wallets, one run each.** An example, not an average.
+- **Clock times, not a stopwatch.** Estimates are scored at the slowest time the clock times allow. <!-- score.py:times:start --> 3 of 6 setup times are scored, all as estimates. 3 are not scored at all. <!-- score.py:times:end -->
 - **One tester per platform.** Fair inside a platform, not across platforms.
-- **Empty wallets.** Some fee screens would not open. Those results rest on the providers' help pages or stay "not verified".
+- **Empty wallets: no tester saw a fee screen.** Fee results rest on the providers' help pages or stay "not verified".
+- **Coinbase Wallet in the browser:** only the web app, and only in part. Its Chrome extension was not tested.
 - **Not tested:** support response time, Android, security.
 <!-- score.py:limits:start -->
-- **Hands-on logs received: 5 of 6.** Evidence coverage of the tested scorecards runs from 46% (Coinbase Wallet, desktop browser (web app)) to 92% (MetaMask, Chrome extension). The rest is not verified.
+- **Hands-on logs received: 6 of 6.** Evidence coverage of the tested scorecards runs from 46% (Coinbase Wallet, desktop browser (web app)) to 94% (Phantom, Chrome extension). The rest is not verified.
 <!-- score.py:limits:end -->
 
 ---

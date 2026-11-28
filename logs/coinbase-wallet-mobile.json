@@ -15,15 +15,60 @@
   "total_minutes": null,
   "entry_source": "Entered from the tester's notes as passed on by the team. The tester's full log text was not available when this file was written, so every field the notes do not state is left open.",
   "steps": [
-    {"step": "Download", "minutes": null, "observation": "Store name is \"Coinbase Wallet: Trade to Win\". Before the wallet test, about 14 minutes went into opening a Coinbase exchange account, including an ID and tax ID check. That is the exchange, not the wallet, and is not part of the timed run.", "stuck": "Exchange app and wallet app are easy to mix up."},
-    {"step": "Installation", "minutes": null, "observation": null, "stuck": null},
-    {"step": "Wallet creation", "minutes": null, "observation": "Two wallets were created. Route offered first: e-mail login. Second route: recovery phrase, found under \"More Options\".", "stuck": "The recovery-phrase route is hidden under \"More Options\". With e-mail login it is unclear who holds the keys."},
-    {"step": "Backup guidance", "minutes": null, "observation": "E-mail login route: no backup guidance seen. Recovery-phrase route: backup was enforced, iCloud backup was pushed over writing the words down, it was confirmed with a password, and there was no word quiz.", "stuck": null},
-    {"step": "First receiving address", "minutes": null, "observation": "Reached on the e-mail login route after about 3 minutes. The exact stopwatch reading is still open. Receive offers BTC, ETH and SOL. It does not offer XRP, XLM, DOGE or LTC.", "stuck": null},
-    {"step": "Finding the sending fee display", "minutes": null, "observation": null, "stuck": null},
-    {"step": "Finding the swap fee", "minutes": null, "observation": "Blocked: empty wallet. A referral offer mentions a \"10% discount on swap fees\" and there is a Trader Status page. So swap fees exist, but no amount was visible.", "stuck": "No fee amount visible without a balance."},
-    {"step": "Switching the interface to German", "minutes": null, "observation": "German is only partly translated.", "stuck": null},
-    {"step": "Finding customer support", "minutes": null, "observation": "Help only links out to help.coinbase.com.", "stuck": null}
+    {
+      "step": "Download",
+      "minutes": null,
+      "observation": "Store name is \"Coinbase Wallet: Trade to Win\". Before the wallet test, about 14 minutes went into opening a Coinbase exchange account, including an ID and tax ID check. That is the exchange, not the wallet, and is not part of the timed run.",
+      "stuck": "Exchange app and wallet app are easy to mix up."
+    },
+    {
+      "step": "Installation",
+      "minutes": null,
+      "observation": null,
+      "stuck": null
+    },
+    {
+      "step": "Wallet creation",
+      "minutes": null,
+      "observation": "Two wallets were created. Route offered first: e-mail login. Second route: recovery phrase, found under \"More Options\".",
+      "stuck": "The recovery-phrase route is hidden under \"More Options\". With e-mail login it is unclear who holds the keys."
+    },
+    {
+      "step": "Backup guidance",
+      "minutes": null,
+      "observation": "E-mail login route: no backup guidance seen. Recovery-phrase route: backup was enforced, iCloud backup was pushed over writing the words down, it was confirmed with a password, and there was no word quiz.",
+      "stuck": null
+    },
+    {
+      "step": "First receiving address",
+      "minutes": null,
+      "observation": "Reached on the e-mail login route after about 3 minutes. The exact stopwatch reading is still open. Receive offers BTC, ETH and SOL. It does not offer XRP, XLM, DOGE or LTC.",
+      "stuck": null
+    },
+    {
+      "step": "Finding the sending fee display",
+      "minutes": null,
+      "observation": null,
+      "stuck": null
+    },
+    {
+      "step": "Finding the swap fee",
+      "minutes": null,
+      "observation": "Blocked: empty wallet. A referral offer mentions a \"10% discount on swap fees\" and there is a Trader Status page. So swap fees exist, but no amount was visible.",
+      "stuck": "No fee amount visible without a balance."
+    },
+    {
+      "step": "Switching the interface to German",
+      "minutes": null,
+      "observation": "German is only partly translated.",
+      "stuck": null
+    },
+    {
+      "step": "Finding customer support",
+      "minutes": null,
+      "observation": "Help only links out to help.coinbase.com.",
+      "stuck": null
+    }
   ],
   "scored": {
     "time_to_address_seconds": null,
@@ -41,7 +86,15 @@
     "german_how": null,
     "in_app_help": "found_more_or_website",
     "help_steps": null,
-    "receive_list": {"BTC": "yes", "ETH": "yes", "SOL": "yes", "XRP": "no", "XLM": "no", "DOGE": "no", "LTC": "no"}
+    "receive_list": {
+      "BTC": "yes",
+      "ETH": "yes",
+      "SOL": "yes",
+      "XRP": "no",
+      "XLM": "no",
+      "DOGE": "no",
+      "LTC": "no"
+    }
   },
   "noted": {
     "backup_options_offered": null,
@@ -61,5 +114,8 @@
     "beginner_struggle": "Exchange and wallet are easy to confuse: the tester first opened a Coinbase exchange account with an ID and tax ID check (about 14 minutes) before reaching the wallet. The store name \"Trade to Win\" does not say wallet first. The recovery phrase is hidden under \"More Options\". With e-mail login it is unclear who holds the keys. The app is strongly focused on trading: perpetuals with up to 40x, predictions, meme coins. German is only partly translated. Help only links out to help.coinbase.com.",
     "problems": "About 14 minutes spent on the Coinbase exchange account before the wallet test. Not part of the timed run.",
     "could_not_test": "Swap fee amount: blocked by the empty wallet. Fees exist (referral offer of a \"10% discount on swap fees\", Trader Status page), but no amount was visible."
-  }
+  },
+  "out_of_scope": [
+    "Reference, not scored: before the wallet test, about 14 minutes went into opening a Coinbase exchange account in the Coinbase exchange app, including an ID and tax ID check. The exchange is a different product from the wallet. Nothing from it is scored; it is recorded only because a beginner can confuse the two."
+  ]
 }
