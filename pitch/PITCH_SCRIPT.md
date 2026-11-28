@@ -5,7 +5,7 @@ The sentences between the `score.py` markers are written by `python score.py` fr
 - Team ClaudesPlan · Software Wallets, Track 2, Focus B
 - Slot: 5 minutes. Target: **4:30**, which leaves 30 seconds of room.
 - Deck: [deck.pdf](deck.pdf), 7 slides.
-- Length: about 650 spoken words. That is 4:30 at a calm 145 words a minute. It has not been timed aloud yet.
+- Length: about 665 spoken words. That is about 4:35 at a calm 145 words a minute. It has not been timed aloud yet.
 
 | Slide | Topic | Target | Running total |
 |---|---|---:|---:|
