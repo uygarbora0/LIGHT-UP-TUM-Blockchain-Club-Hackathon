@@ -21,7 +21,7 @@ style: |
 footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-28 · not a security rating, not a recommendation"
 ---
 
-# One real setup, timed
+# One real setup, from our test log
 
 <div class="big">
 
@@ -77,11 +77,11 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 
 - **Backup:** the Chrome extensions of MetaMask and Coinbase Wallet enforced it and checked the words. Coinbase Wallet and Phantom on the iPhone, and Phantom in Chrome, showed no backup step.
 - **Receive lists** matched the official pages in 5 of 6 tests. The Coinbase Wallet extension still offers Dogecoin and Litecoin, which the app dropped in August.
-<!-- score.py:topweak:start -->
-- **Highest raw score of the 6 tested scorecards: MetaMask, Chrome extension, 74.25 of 100.** It still loses points on time from download to first receiving address (4 of 10) and support in German (2.5 of 5).
-<!-- score.py:topweak:end -->
+<!-- score.py:weak_each:start -->
+- **Every wallet loses points.** Coinbase Wallet: backup guidance, mobile app (0 of 7). MetaMask: setup time, Chrome extension (4 of 10). Phantom: backup guidance, mobile app (0 of 7). Highest raw score: MetaMask, Chrome extension, 74.25 of 100.
+<!-- score.py:weak_each:end -->
 
-<span class="small">Raw: unchecked items earn nothing. Coverage: share of points checked. Adjusted: result on what was checked. Evidence: results/results.md.</span>
+<span class="small">Raw: unchecked items earn nothing. Adjusted: result on what was checked. Scores apply to our criteria only. Evidence: results/results.md.</span>
 
 ---
 

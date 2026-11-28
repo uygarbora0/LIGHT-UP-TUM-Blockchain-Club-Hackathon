@@ -21,7 +21,10 @@ LIGHT UP rates hardware wallets but has no comparison of software wallets yet, a
 | Public facts with source and access date | [data/public_facts.csv](data/public_facts.csv) |
 | The fixed list of top 20 assets | [data/asset_universe.csv](data/asset_universe.csv) |
 | Scoring script | [score.py](score.py) |
-| Pitch deck and script | [pitch/deck.pdf](pitch/deck.pdf), [pitch/PITCH_SCRIPT.md](pitch/PITCH_SCRIPT.md) |
+| Pitch deck (PDF) and its source | [pitch/deck.pdf](pitch/deck.pdf), [pitch/deck.md](pitch/deck.md) |
+| Pitch script with likely questions | [pitch/PITCH_SCRIPT.md](pitch/PITCH_SCRIPT.md) |
+| Short description for the submission form | [pitch/SUBMISSION_FORM.txt](pitch/SUBMISSION_FORM.txt) |
+| Helpers: log renderer and safety check | [tools/render_logs.py](tools/render_logs.py), [tools/prepush_check.py](tools/prepush_check.py) |
 | Official challenge brief | [brief/](brief/) |
 
 ## Run the scoring

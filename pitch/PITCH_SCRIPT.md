@@ -9,7 +9,7 @@ The sentences between the `score.py` markers are written by `python score.py` fr
 
 | Slide | Topic | Target | Running total |
 |---|---|---:|---:|
-| 1 | One real setup, timed | 0:25 | 0:25 |
+| 1 | One real setup, from our test log | 0:25 | 0:25 |
 | 2 | The problem | 0:30 | 0:55 |
 | 3 | Our method, with the source re-check example | 0:50 | 1:45 |
 | 4 | Results | 1:05 | 2:50 |
@@ -19,7 +19,7 @@ The sentences between the `score.py` markers are written by `python score.py` fr
 
 ---
 
-## Slide 1 · One real setup, timed · 0:25
+## Slide 1 · One real setup, from our test log · 0:25
 
 **Say:**
 "This afternoon one of us installed Phantom on an iPhone. About five minutes later, the first receiving address was on screen. In those five minutes there was no backup step at all. The recovery phrase exists, but the tester only found it later, in the account settings. That is one line from our test log. We are ClaudesPlan, and we built a software wallet comparison from scratch."
@@ -65,7 +65,7 @@ The highest raw score is MetaMask, Chrome extension, with 74.25 of 100. It still
 
 A higher score means better on these criteria. It does not mean safer, and it is not a recommendation."
 
-**Key message:** Six scorecards, with the weak points visible, also for the best one.
+**Key message:** Six scorecards, with weak points visible for every wallet, also for the one with the highest score.
 
 **Transition:** "What can LIGHT UP do with this?"
 
@@ -107,3 +107,22 @@ And we found real reasons to re-check. Phantom ended support for two networks in
 - Read the script aloud once with a timer. If it runs over 4:40, drop the middle paragraph of slide 4 (the three numbers are on the slide) or the Coinbase sentence on slide 5.
 - Every number said aloud must be the same as in the deck and in `results/results.md`. The generated sentences take care of the scores.
 - Answers for the Q&A are in `results/results.md`: each scorecard has its own strengths, weaknesses and unverified items.
+
+---
+
+## Likely questions
+
+**Why did you not test the fees?**
+The brief asks for new, empty wallets and no real transactions, and with an empty wallet no tester could open a fee screen. So fee results come from the providers' own help pages, labelled as public facts, or stay not verified. The next round should test with a small balance.
+
+**Why is MetaMask's adjusted score so high compared with its raw score?**
+<!-- score.py:say_adjusted:start -->
+The adjusted score counts only what we could check. MetaMask, mobile app, has the highest adjusted score, 87.8, but only 72 percent of its points were checked, and its raw score is 62.75 of 100. That is why raw score and coverage always stand next to the adjusted score.
+<!-- score.py:say_adjusted:end -->
+On the MetaMask iPhone app, setup time and backup of the route the wallet offers first were not tested, so those points are unchecked, not lost.
+
+**How can LIGHT UP reuse this?**
+Take MATRIX.md as the rating rules, give testers the log form, put the public facts with source and date into the CSV file, and run `python score.py`. Per wallet, a hands-on test took <!-- score.py:effort:start --> x <!-- score.py:effort:end --> plus about seven minutes of unattended fact collection and a source check by a person.
+
+**Why does Coinbase Wallet have two different network lists, app and extension?**
+They behave like two product generations. The official help page says the app dropped Dogecoin, Litecoin and other networks on 15 August 2026, and that this change only affects the app. Our tester still saw Dogecoin and Litecoin in the extension. We score each platform on its own evidence and list the difference in the results.

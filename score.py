@@ -913,7 +913,8 @@ def pitch_lines(cards, logs):
               if logs[(wallet, platform)] is not None]
     blocks = {"topweak": ["- No hands-on test is in yet."], "limits": ["- No hands-on test is in yet."],
               "effort": ["no hands-on time recorded yet"], "times": ["No setup time is scored yet."],
-              "say_top": ["No hands-on test is in yet."], "say_coverage": ["No hands-on test is in yet."]}
+              "say_top": ["No hands-on test is in yet."], "say_coverage": ["No hands-on test is in yet."],
+              "say_adjusted": ["No hands-on test is in yet."], "weak_each": ["- No hands-on test is in yet."]}
     if not tested:
         return blocks
     best = max(tested, key=lambda key: totals(cards[(key[0], key[1])])["earned"])
@@ -931,6 +932,14 @@ def pitch_lines(cards, logs):
     blocks["topweak"] = ["- **Highest raw score of the %d tested scorecards: %s, %s, %s of %s.** It still loses "
                          "points on %s." % (len(tested), WALLET_NAME[best[0]], low(best[2]), fmt(t["earned"]),
                                              fmt(t["applicable"]), weak)]
+    top_adjusted = max(tested, key=lambda key: totals(cards[(key[0], key[1])])["adjusted"] or 0)
+    ta = totals(cards[(top_adjusted[0], top_adjusted[1])])
+    blocks["say_adjusted"] = [
+        "The adjusted score counts only what we could check. %s, %s, has the highest adjusted score, %.1f, but only "
+        "%.0f percent of its points were checked, and its raw score is %s of %s. That is why raw score and "
+        "coverage always stand next to the adjusted score." % (
+            WALLET_NAME[top_adjusted[0]], low(top_adjusted[2]), ta["adjusted"], ta["coverage"],
+            fmt(ta["earned"]), fmt(ta["applicable"]))]
     spoken = {"U1": "setup time", "U2": "backup guidance", "U3": "the backup check", "U4": "interface clarity",
               "U5": "German in the app", "U6": "platforms", "N1": "the number of networks",
               "N2": "coverage of the top 20 assets", "F1": "the sending fee display", "F2": "swap fee transparency",
@@ -939,6 +948,24 @@ def pitch_lines(cards, logs):
     spoken_weak = " and ".join(spoken[criterion] for _lost, criterion, _text in lost[:2]) or "nothing we could check"
     blocks["say_top"] = ["The highest raw score is %s, %s, with %s of %s. It still loses points on %s." % (
         WALLET_NAME[best[0]], low(best[2]), fmt(t["earned"]), fmt(t["applicable"]), spoken_weak)]
+    # the biggest loss of checked points for every wallet, so no wallet is shown without a weak point
+    per_wallet = []
+    for wallet, wallet_name in WALLETS:
+        worst = None
+        for platform, label in platforms_of(wallet):
+            if logs[(wallet, platform)] is None:
+                continue
+            for criterion, _name, _maximum in CRITERIA:
+                ct = totals(by_criterion(cards[(wallet, platform)], criterion))
+                if ct["verified"] and ct["earned"] < ct["verified"]:
+                    gap = ct["verified"] - ct["earned"]
+                    if worst is None or gap > worst[0]:
+                        worst = (gap, criterion, label, ct)
+        if worst is not None:
+            per_wallet.append("%s: %s, %s (%s of %s)" % (wallet_name, spoken[worst[1]], low(worst[2]),
+                                                         fmt(worst[3]["earned"]), fmt(worst[3]["verified"])))
+    blocks["weak_each"] = ["- **Every wallet loses points.** %s. Highest raw score: %s, %s, %s of %s." % (
+        ". ".join(per_wallet), WALLET_NAME[best[0]], low(best[2]), fmt(t["earned"]), fmt(t["applicable"]))]
     coverage = [(totals(cards[(wallet, platform)])["coverage"], WALLET_NAME[wallet], low(label))
                 for wallet, platform, label in tested]
     lowest = min(coverage)
