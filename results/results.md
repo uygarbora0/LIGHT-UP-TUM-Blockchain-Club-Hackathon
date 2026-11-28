@@ -152,7 +152,9 @@ Asset list: `data/asset_universe.csv` (CoinGecko, top 20 by market capitalisatio
 | rename note base docs | mobile | Base App renamed back to Coinbase Wallet | VERIFIED | https://docs.base.org/sdks/migrated-products (accessed 2026-11-28) | Base docs: Base App status Renamed; "Renamed to Coinbase Wallet. The app is not retired." |
 | rename note download page | all | stale page still says Base App | VERIFIED | https://www.coinbase.com/wallet/downloads (accessed 2026-11-28) | Contradiction: download page titled "Download Base" still states "Coinbase Wallet is now Base App"; calls extension "Coinbase Wallet extension". |
 | rename note privacy policy | all | formerly known as Base App | VERIFIED | https://wallet.coinbase.com/privacy-policy (accessed 2026-11-28) | Privacy policy (last updated 9/8/2026): Coinbase Wallet formerly known as Base App; Coinbase Wallet Account formerly Base Account. |
+| source recheck networks page | all | same text on second fetch | VERIFIED | https://help.coinbase.com/en/wallet/getting-started/what-types-of-crypto-does-wallet-support (accessed 2026-11-28) | Fetched 13:47 and again 14:05 CET with a browser user agent: identical text, banner about 15 August 2026 present. A client without a browser user agent gets HTTP 403. |
 | third party provider fees | all | aggregator fee possible plus network fee | VERIFIED | https://help.coinbase.com/en/wallet/getting-started/dex-swap (accessed 2026-11-28) | Swaps routed through DEX aggregators who may charge a fee, reflected in destination token amount; network fees paid to miners. |
+| wallet type limits | all | smart wallet evm only | VERIFIED | https://help.coinbase.com/en/wallet/getting-started/what-types-of-crypto-does-wallet-support (accessed 2026-11-28) | Table on the page: Smart wallet (passkey): EVM-compatible networks only. Email/social log-in and mnemonic wallets: EVM-compatible networks, Solana and Bitcoin. |
 
 #### Coinbase Wallet · Mobile app
 
@@ -571,6 +573,7 @@ Hands-on log: **missing**. No observation was recorded for this scorecard, so ev
 | bnb chain limits | all | limited feature set | VERIFIED | https://help.phantom.com/articles/get-started-with-bnb-chain-in-phantom-56014782628883 (accessed 2026-11-28) | Hold, send, receive, buy, swap supported; not supported: app connections, NFTs, Ledger accounts, gasless sends, opBNB, Beacon Chain. |
 | community channels | all | social only | VERIFIED | https://phantom.com/security (accessed 2026-11-28) | Footer links to X, LinkedIn, Instagram, Reddit, YouTube, TikTok; no forum or Discord link seen. Contact article names no community channel. |
 | custom fee solana swaps | all | own value | VERIFIED | https://help.phantom.com/hc/en-us/articles/27085326202515-Adjust-swap-settings-in-Phantom (accessed 2026-11-28) | Swaps on Solana: priority fee and tip are automatic by default; user can set own value between 0.00001 and 1 SOL. |
+| gasless solana fee | all | flat fee amount not published | VERIFIED | https://help.phantom.com/articles/41191481594643 (accessed 2026-11-28) | Gasless transactions on Solana 'include a flat fee', deducted from the token used; automatic when eligible (at least $0.30, verified token). No amount or percentage stated. |
 | latest version extension | extension | 26.43.0 | VERIFIED | https://clients2.google.com/service/update2/crx?response=updatecheck&acceptformat=crx3&prodversion=130.0&x=id%3Dbfnaelmomeimhlpmgjnjophhpkkoljpa%26uc (accessed 2026-11-28) | From Google's Chrome Web Store update-check service for the extension ID, not the listing page (listing blocked by consent redirect). |
 | latest version mobile | mobile | 26.43.1 | VERIFIED | https://apps.apple.com/us/app/phantom-crypto-wallet/id1598432977 (accessed 2026-11-28) | App Store version history shows 26.43.1, released 3 days before access date. |
 | network removed monad | all | removed 2026-08-26 | VERIFIED | https://help.phantom.com/articles/38674346854931 (accessed 2026-11-28) | "Phantom ended its support for Monad network on August 26, 2026." Monad assets can no longer be viewed, sent or swapped. |
@@ -812,6 +815,7 @@ Every public fact used above, with the date we opened the page. Full table: `dat
 - https://clients2.google.com/service/update2/crx?response=updatecheck&acceptformat=crx3&prodversion=130.0&x=id%3Dbfnaelmomeimhlpmgjnjophhpkkoljpa%26uc (accessed 2026-11-28)
 - https://github.com/phantom (accessed 2026-11-28)
 - https://help.phantom.com/articles/38674346854931 (accessed 2026-11-28)
+- https://help.phantom.com/articles/41191481594643 (accessed 2026-11-28)
 - https://help.phantom.com/articles/44032849295379 (accessed 2026-11-28)
 - https://help.phantom.com/articles/53868478441491 (accessed 2026-11-28)
 - https://help.phantom.com/articles/5985106844435 (accessed 2026-11-28)
