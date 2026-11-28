@@ -3,64 +3,121 @@ marp: true
 paginate: true
 size: 16:9
 style: |
-  section { font-family: "Segoe UI", Arial, sans-serif; font-size: 26px; padding: 44px 64px; color: #1c2430; background: #ffffff; }
-  h1 { font-size: 42px; color: #14324f; margin-bottom: 0.3em; }
-  table { font-size: 20px; border-collapse: collapse; margin-top: 0.4em; }
-  th { background: #14324f; color: #ffffff; padding: 6px 12px; }
-  td { padding: 6px 12px; border-bottom: 1px solid #c9d2db; }
-  strong { color: #14324f; }
-  .big { font-size: 36px; line-height: 1.3; color: #14324f; }
-  .small { font-size: 18px; color: #4a5a6a; }
-  .box { background: #eef3f8; border-left: 6px solid #14324f; padding: 10px 18px; font-size: 22px; margin-top: 0.5em; }
-  footer { font-size: 15px; color: #6b7785; }
-  section.dense { font-size: 21px; padding-top: 34px; }
-  section.dense h1 { font-size: 36px; margin-bottom: 0.2em; }
-  section.dense table { font-size: 18px; margin-top: 0.2em; }
-  section.dense td, section.dense th { padding: 3px 12px; }
-  section.dense .small { font-size: 16px; }
-footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-28 · not a security rating, not a recommendation"
+  section { background:#0e0e0e; color:#f5f5f5; font-family:'Space Grotesk','Inter','Segoe UI',Arial,sans-serif; padding:56px 72px; font-size:26px; }
+  h1 { color:#ffffff; font-size:52px; font-weight:700; margin:0 0 18px; line-height:1.1; }
+  h2 { color:#ffffff; font-size:40px; font-weight:700; margin:0 0 16px; }
+  h6 { color:#F2703A; font-size:15px; letter-spacing:2px; text-transform:uppercase; font-weight:600; margin:0 0 6px; }
+  strong { color:#F2703A; }
+  a { color:#F2703A; }
+  table { border-collapse:collapse; font-size:20px; width:100%; }
+  th { background:#1c1c1c; color:#F2703A; text-align:left; padding:8px 10px; border-bottom:2px solid #F2703A; }
+  td { background:#161616; padding:7px 10px; border-bottom:1px solid #2a2a2a; }
+  blockquote { background:#1a1a1a; border:1px solid #2e2e2e; border-left:4px solid #F2703A; border-radius:10px; padding:14px 20px; margin:12px 0; color:#e8e8e8; font-style:normal; }
+  .big { color:#F2703A; font-size:72px; font-weight:700; line-height:1; }
+  .cards { display:flex; gap:18px; }
+  .card { flex:1; background:#1a1a1a; border:1px solid #2e2e2e; border-radius:12px; padding:18px 20px; }
+  section::after { color:#777; font-size:14px; }
+  footer { color:#888; font-size:14px; }
+  table { display:table; margin:10px 0; }
+  section table th, section table td { border:0; border-bottom:1px solid #2a2a2a; }
+  section table th { border-bottom:2px solid #F2703A; }
+  h1 strong { color:#F2703A; }
+  section.dense .card { font-size:20px; padding:14px 18px; }
+  section.tight { font-size:19px; padding:26px 64px 44px; }
+  section.tight h1 { font-size:34px; margin-bottom:6px; }
+  section.tight table { font-size:17px; margin:4px 0; }
+  section.tight td, section.tight th { padding:3px 10px; }
+  section.tight ul { margin:4px 0; }
+  section.tight li { margin:2px 0; }
+  section.tight .small { font-size:14px; }
+  code { background:#1c1c1c; color:#f5f5f5; }
+  .card { font-size:22px; }
+  .card p { margin:0 0 6px; }
+  .card ul { margin:6px 0 0; padding-left:22px; }
+  .small { font-size:17px; color:#9a9a9a; }
+  .sub { font-size:22px; color:#bdbdbd; }
+  section.dense { font-size:21px; padding:36px 64px 48px; }
+  section.dense h1 { font-size:38px; margin-bottom:10px; }
+  section.dense table { font-size:18px; margin:6px 0; }
+  section.dense td, section.dense th { padding:4px 10px; }
+  section.dense .small { font-size:15px; }
+  section.dense blockquote { padding:10px 18px; margin:8px 0; }
+footer: 'ClaudesPlan · LIGHT UP × TUM Blockchain Club Hackathon · 28 Nov 2026 · not a security rating, not a recommendation'
 ---
+
+###### Opening
 
 # One real setup, from our test log
 
-<div class="big">
+<span class="sub">Software Wallets · Focus B: Usability, features and pilot</span>
 
-**Phantom, iPhone app:** about 5 minutes from install to the first receiving address. Backup step during setup: **none**. A 24-word recovery phrase exists. The tester only found it later, under Account.
+**Phantom, iPhone app:**
 
-</div>
+<span class="big">about 5 minutes</span> from install to the first receiving address.
+
+> Backup step during setup: **none**. A 24-word recovery phrase exists. The tester only found it later, under Account.
 
 <span class="small">Source: hands-on log logs/phantom-mobile.md, 2026-11-28. Time from clock times, no stopwatch. A software wallet comparison, built from scratch. Team ClaudesPlan: Luka, Fırat, Uygar.</span>
 
 ---
 
+###### The gap
+
 # The problem
 
-- Many beginners start with an **app or a browser extension**, not with a device.
-- LIGHT UP tests 44 hardware wallets. There is **no software wallet comparison** yet.
-- The hardware matrix gives **60 of 100 points to security**, and part of it needs a device: secure element, touchscreen, cable.
-- So a beginner cannot yet look up: how fast am I set up, does the app make me back up, what will it cost me, who helps me?
+<div class="cards">
+<div class="card">
+
+Many beginners start with an **app or a browser extension**, not with a device.
+
+</div>
+<div class="card">
+
+LIGHT UP tests <span class="big">44</span> hardware wallets. There is **no software wallet comparison** yet.
+
+</div>
+<div class="card">
+
+The hardware matrix gives **60 of 100 points to security**, and part of it needs a device: secure element, touchscreen, cable.
+
+</div>
+</div>
+
+> So a beginner cannot yet look up: how fast am I set up, does the app make me back up, what will it cost me, who helps me?
 
 ---
 
-# Our method: 100 points, every one traceable
+<!-- _class: dense -->
+
+###### How we rate
+
+# Our method: **100 points**, every one traceable
 
 | Usability | Networks and coins | Fees | Support |
 |:---:|:---:|:---:|:---:|
 | **35** | **20** | **25** | **20** |
 | setup time, backup, clarity, German, platforms | built-in networks, top 20 assets | sending fee shown, swap fee, adjustable fee | channels, German, help articles, in-app help |
 
-- From LIGHT UP's 24 hardware criteria: **6 kept, 11 adapted, 7 dropped**. Security stays a separate topic.
-- **People test, agents collect.** Each result is an *observation*, a *public fact* with source and date, or *not verified*. "Not verified" never counts as "missing".
+<div class="cards">
+<div class="card">
 
-<div class="box">
-
-**Why source and date?** A second check read a different network list for Coinbase Wallet than our data. We re-opened the exact URL, quoted the live page and settled it in minutes.
+From LIGHT UP's 24 hardware criteria: **6 kept, 11 adapted, 7 dropped**. Security stays a separate topic.
 
 </div>
+<div class="card">
+
+**People test, agents collect.** Each result is an *observation*, a *public fact* with source and date, or *not verified*. "Not verified" never counts as "missing".
+
+</div>
+</div>
+
+> **Why source and date?** A second check read a different network list for Coinbase Wallet than our data. We re-opened the exact URL, quoted the live page and settled it in minutes.
 
 ---
 
-<!-- _class: dense -->
+<!-- _class: tight -->
+
+###### Results
 
 # Results: three wallets, two platforms
 
@@ -85,19 +142,41 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 
 ---
 
+<!-- _class: dense -->
+
+###### For LIGHT UP
+
 # What LIGHT UP can use on Monday
 
-- **The matrix** (MATRIX.md): criteria, time bands, points, evidence rules.
-- **The log form** and **one script**: `python score.py` turns logs and sources into the results page.
-- **Effort per wallet:** a hands-on test took <!-- score.py:effort:start --> about 9 minutes on average (recorded for 4 of 6 tests) <!-- score.py:effort:end --> plus about 7 minutes of unattended fact collection and a source check by a person.
-- **Update triggers we found in today's sources:**
-  - Phantom ended Monad and Sui support in August and September 2026.
-  - Coinbase Wallet became "Base App" and then Coinbase Wallet again, and dropped Dogecoin and Litecoin.
-  - A tool can flag such changes. A person checks the screens.
+<div class="cards">
+<div class="card">
+
+**The matrix** (MATRIX.md): criteria, time bands, points, evidence rules.
+
+</div>
+<div class="card">
+
+**The log form** and **one script**: `python score.py` turns logs and sources into the results page.
+
+</div>
+<div class="card">
+
+**Effort per wallet:** a hands-on test took <!-- score.py:effort:start --> about 9 minutes on average (recorded for 4 of 6 tests) <!-- score.py:effort:end --> plus about 7 minutes of unattended fact collection and a source check by a person.
+
+</div>
+</div>
+
+**Update triggers we found in today's sources:**
+- Phantom ended Monad and Sui support in August and September 2026.
+- Coinbase Wallet became "Base App" and then Coinbase Wallet again, and dropped Dogecoin and Litecoin.
+
+> A tool can flag such changes. A person checks the screens.
 
 ---
 
 <!-- _class: dense -->
+
+###### Limits
 
 # Limits: what this pilot does not show
 
@@ -113,14 +192,25 @@ footer: "ClaudesPlan · Software Wallets, Track 2, Focus B · test date 2026-11-
 
 ---
 
+###### Next steps
+
 # Conclusion
+
+<div class="cards">
+<div class="card">
 
 **Adopt now**
 - A software wallet matrix with measured criteria: setup time and backup guidance.
 - Three numbers per scorecard: raw score, evidence coverage, adjusted score.
 - A log form and a script, so every rating links to a log or a dated source.
 
+</div>
+<div class="card">
+
 **Improve in the next round**
 - Three timed runs per wallet, different testers, Android too.
 - Fee screens with a small balance. Support response time.
 - A security section, including where the backup is stored. Then the weights go to the community.
+
+</div>
+</div>
